@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>المحاضرة 2: Network Fundamentals &amp; Models — ملخص شبكات الحاسب</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+<script defer="" src="labs.js"></script></head>
+<body>
+<div class="read-progress"></div>
+<!-- Glassmorphic Topbar -->
+<header class="topbar">
+<div class="topbar-start">
+<button aria-label="فتح الفهرس" class="icon-btn menu-toggle" id="menu-toggle" type="button">☰</button>
+<a class="brand" href="index.html">
+<span class="brand-dot">N</span>
+<span class="brand-text">Networks Study Hub</span>
+</a>
+<nav aria-label="المحاضرات" class="nav-links">
+<a class="nav-link" href="index.html">الرئيسية</a>
+<a class="nav-link active" href="lecture-02-network-fundamentals-and-models.html">المحاضرة 2</a>
+<a class="nav-link" href="lecture-03-application-layer.html">المحاضرة 3</a>
+</nav>
+</div>
+<div class="topbar-end">
+<div aria-label="وضع المذاكرة" class="mode-switch" role="group">
+<button class="mode-opt active" data-mode="bilingual" type="button">ثنائي AR+EN</button>
+<button class="mode-opt" data-mode="en-only" type="button">حفظ EN فقط</button>
+</div>
+<button aria-label="طباعة" class="icon-btn" id="print-btn" title="طباعة أو حفظ PDF" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
+</button>
+<button aria-label="تبديل الوضع الليلي" class="icon-btn" id="theme-toggle" type="button"></button>
+</div>
+</header>
+<!-- Fixed Sidebar with Instant Filter + Scroll-Spy -->
+<aside aria-label="فهرس المحاضرة الثانية" class="sidebar" id="sidebar">
+<input aria-label="بحث في أقسام المحاضرة" class="sidebar-search" id="toc-search" placeholder="ابحث سريعًا: OSI, MAC, Checksum, ARP..." type="search"/>
+<div class="sidebar-scroll">
+<p class="rail-title">المحاضرة 2 — الأقسام</p>
+<nav>
+<ul class="toc-list" data-filterable="">
+<li><a href="#s1"><span class="toc-num">01</span>عناصر الاتصال وتعريف الشبكة</a></li>
+<li><a href="#s2"><span class="toc-num">02</span>مكونات الشبكة والأجهزة والوسائط</a></li>
+<li><a href="#s3"><span class="toc-num">03</span>أنواع الشبكات (LAN/MAN/WAN)</a></li>
+<li><a href="#s4"><span class="toc-num">04</span>النماذج المرجعية والبروتوكولات</a></li>
+<li><a href="#s5"><span class="toc-num">05</span>طبقات OSI العليا (L7–L5)</a></li>
+<li><a href="#s6"><span class="toc-num">06</span>طبقتا Transport و Network</a></li>
+<li><a href="#s7"><span class="toc-num">07</span>Data Link و Physical والأخطاء</a></li>
+<li><a href="#s8"><span class="toc-num">08</span>نموذج TCP/IP والمقارنة مع OSI</a></li>
+<li><a href="#s9"><span class="toc-num">09</span>التغليف و PDU و Peer-to-Peer</a></li>
+<li><a href="#s10"><span class="toc-num">10</span>العنونة (IP / MAC / Port / ipconfig)</a></li>
+<li><a href="#s-lab"><span class="toc-num">⚡</span>معمل المحاكاة التفاعلي</a></li><li><a href="#s-zatoona"><span class="toc-num">★</span>الزتونة الموسّعة للمقالي</a></li>
+<li><a href="#s-qa"><span class="toc-num">?</span>أسئلة المراجعة</a></li>
+</ul>
+</nav>
+<hr class="sidebar-divider" style="border:0;border-top:1px solid var(--line);margin:16px 0;"/>
+<p class="rail-title">التنقل بين المحاضرات</p>
+<nav>
+<ul class="toc-list">
+<li><a href="index.html">🏠 الفهرس الرئيسي</a></li>
+<li><a class="active" href="lecture-02-network-fundamentals-and-models.html">📘 المحاضرة 2: Fundamentals &amp; Models</a></li>
+<li><a href="lecture-03-application-layer.html">📗 المحاضرة 3: Application Layer</a></li>
+</ul>
+</nav>
+</div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<!-- Main Content -->
+<div class="page-wrapper">
+<main class="doc-sheet">
+<!-- Hero Banner -->
+<header class="doc-hero">
+<span class="hero-kicker">Lecture 2 · Network Fundamentals &amp; Models</span>
+<h1><bdi>Communicating over the Network: Fundamentals &amp; Models</bdi></h1>
+<p class="hero-sub">ملخص سريع بصياغة إنجليزي جاهزة للمقالي + سطر فهم بالعامية. اضغط <strong>شرح تفصيلي</strong> بجانب أي عنوان لفتح نافذة الشرح الأكاديمي العائمة (Why → What → How + المراجع).</p>
+<div class="hero-meta">
+<span class="pill">📄 <bdi>LEC 2.pdf</bdi> (46 ص)</span>
+<span class="pill">📄 <bdi>Network_lecture_2_2026.pdf.pdf</bdi> (40 ص)</span>
+<span class="pill">🎓 10 نوافذ شرح تفصيلي عائمة</span>
+</div>
+</header>
+<!-- ==================== SECTION 01 ==================== -->
+<section class="topic-section" id="s1">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 01 <span class="dot-sep">·</span> LEC 2.pdf ص 1–5</div><h2><bdi>Elements of Communication &amp; Network Definition</bdi></h2></div><button class="deep-btn" data-deep="deep-s1" data-title="لماذا نحتاج Encoding؟ وكيف تتحول البيانات إلى شبكة؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s1">
+<p><span class="deep-tag">لماذا؟ Why</span> الذاكرة داخل الـ <bdi>Web Server</bdi> بتخزّن الصفحة كـ <bdi>Logical Bits (0s &amp; 1s)</bdi>؛ لكن سلك النحاس أو الهواء ما بيفهمش "صفر وواحد" كفكرة مجردة — الوسط الفيزيائي (<bdi>Physical Channel</bdi>) ما بينقلش غير <strong>طاقة فيزيائية متغيّرة مع الزمن (<bdi>Electromagnetic / Electrical / Optical Signals</bdi>)</strong>. بدون مرحلة تحويل (<bdi>Encoding</bdi>) وبث (<bdi>Transmitting</bdi>)، البيانات محبوسة جوه الجهاز ومستحيل تعبر المسافة للجهاز التاني.</p>
+<p><span class="deep-tag">ما هو وكيف يعمل؟ What &amp; How</span> ده بالظبط أصل <strong><bdi>Shannon–Weaver Communication Model</bdi></strong>: الـ <bdi>Message Source</bdi> بيولّد الـ <bdi>Message</bdi>، ثم الـ <bdi>Encoder</bdi> يطبّق <bdi>Line Coding / Modulation</bdi> لتحويل البِتّات إلى <bdi>Signal</bdi> محمية ضد الـ <bdi>Noise</bdi> ومحافظة على الـ <bdi>Clock Synchronization</bdi>، ثم الـ <bdi>Transmitter</bdi> (دائرة الإرسال على الـ <bdi>NIC</bdi>) يضخ الجهد الكهربائي أو النبضة الضوئية على الـ <bdi>Channel</bdi>. عند الطرف الآخر يحدث العكس تمامًا بترتيب معكوس (<bdi>Receiver → Decoder → Destination</bdi>).</p>
+<p><span class="deep-tag">الربط بالواقع Real-World</span> لما نوسّع الفكرة من مجرد "جهازين بسلك" (<bdi>Point-to-Point</bdi>) إلى عشرات الأجهزة في شركة، لو وصلنا كل جهاز بكل جهاز هنحتاج <code>N(N−1)/2</code> كابل (كارثة تكلفة وصيانة!). هنا ظهرت الـ <bdi>LAN</bdi> (تجميع الأجهزة عبر <bdi>Switch</bdi>)، ولما احتاجت فروع الشركات تكلم بعضها ظهرت الـ <bdi>Internetwork</bdi> (ربط عدة <bdi>LANs</bdi> عبر <bdi>Routers</bdi>). عشان كده الـ <bdi>Data Network</bdi> اتولدت فعليًا من <em>Business Need</em> (مشاركة قواعد البيانات المركزية والطابعات والـ <bdi>VoIP</bdi> بدل العزل والتكرار).</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 1 (Sec. 1.1–1.2); Stallings, Data and Computer Communications (10th ed.), Ch. 1 (Simplified Communications Model).</div>
+</template>
+<div class="flow-strip">
+          Message Source —(Message)→ Encoder —(Signal)→ Transmitter → Transmission Medium ("The Channel") → Receiver —(Signal)→ Decoder —(Message)→ Message Destination
+        </div>
+<p class="ar-lead">الـ <bdi>Signal</bdi> بتبدأ <strong>بعد الـ <bdi>Encoder</bdi></strong> (اللي بيحوّل الـ <bdi>Message</bdi> لإشارة) وتنتهي <strong>عند الـ <bdi>Decoder</bdi></strong> (اللي بيرجّعها لأصلها).</p>
+<figure>
+<div class="diagram-frame">
+<img alt="Elements of Communication" src="images/lec2_p03_communication_elements.png"/>
+</div>
+<figcaption>الشكل (1): عناصر نموذج الاتصال وتطبيقه بين Web Server و Laptop — المصدر: <bdi>LEC 2.pdf</bdi>، ص 3</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Element</th><th>Exam Role &amp; Diagram Walkthrough</th></tr></thead>
+<tbody>
+<tr><td><strong><bdi>Message Source</bdi></strong></td><td><div class="en-block">Originates the message (Web Server).</div><span class="ar-hint">مصدر الرسالة (السيرفر اللي عليه صفحة الويب).</span></td></tr>
+<tr><td><strong><bdi>Encoder / Decoder</bdi></strong></td><td><div class="en-block">Encoder converts Message → Signal; Decoder reverses Signal → Message.</div><span class="ar-hint">تحويل الرسالة لإشارة عند الإرسال والعكس عند الاستقبال.</span></td></tr>
+<tr><td><strong><bdi>Transmitter / Receiver</bdi></strong></td><td><div class="en-block">Sends / receives signal on the channel (NIC cards in the diagram).</div><span class="ar-hint">كارت الشبكة (<bdi>NIC</bdi>) بيحط الإشارة على الكابل ويستقبلها الناحية التانية.</span></td></tr>
+<tr><td><strong><bdi>Transmission Medium</bdi></strong></td><td><div class="en-block">"The Channel" carrying the signal (red cable).</div><span class="ar-hint">القناة اللي بتمشي فيها الإشارة (الكابل الأحمر في الرسمة).</span></td></tr>
+<tr><td><strong><bdi>Message Destination</bdi></strong></td><td><div class="en-block">Final recipient displaying the message (Laptop).</div><span class="ar-hint">الجهاز النهائي اللي بيعرض الصفحة للمستخدم.</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-def">
+<div class="callout-label">📘 DEFINITION — Network</div>
+<div class="en-block">Group of components or <u>devices</u> which are <u>connected</u> together to give the user a certain <u>service</u> (application).</div>
+<span class="ar-hint">مجموعة أجهزة متصلة ببعض لتقديم خدمة/تطبيق للمستخدم (احفظ الـ 3 كلمات: <bdi>devices + connected + service</bdi>).</span>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="LANs connected by Internetwork" src="images/lec2_p04_network_internetwork.png"/>
+</div>
+<figcaption>الشكل (2): شبكتين <bdi>LAN</bdi> (أجهزة + <bdi>Switch</bdi>) متصلتين عبر <bdi>Internetwork</bdi> (مجموعة <bdi>Routers</bdi>) — المصدر: <bdi>LEC 2.pdf</bdi>، ص 4</figcaption>
+</figure>
+<h3><bdi>Importance of Networks</bdi> — أهمية شبكات البيانات</h3>
+<div class="en-block">Core concept: <u>Data network is a result of business need.</u></div>
+<ul class="en-list">
+<li><strong>Easy access and sharing of information.</strong><span class="ar-hint">سهولة الوصول للبيانات والملفات ومشاركتها.</span></li>
+<li><strong>Sharing of expensive devices and network resources.</strong><span class="ar-hint">مشاركة الأجهزة الغالية (برنترات/سيرفرات) لتقليل التكلفة.</span></li>
+<li><strong>Modern Technologies</strong> (IP telephony, Video Conferencing, etc.).<span class="ar-hint">دعم التقنيات الحديثة زي مكالمات الـ <bdi>IP</bdi> واجتماعات الفيديو.</span></li>
+</ul>
+</section>
+<!-- ==================== SECTION 02 ==================== -->
+<section class="topic-section" id="s2">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 02 <span class="dot-sep">·</span> LEC 2 ص 6–10، 42–43، 45 | 2026 ص 4</div><h2><bdi>Network Components, Devices &amp; Media</bdi></h2></div><button class="deep-btn" data-deep="deep-s2" data-title="التدرّج الهندسي من Repeater و Hub إلى Switch ثم Router + مفاضلة وسائط النقل" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s2">
+<p><span class="deep-tag">لماذا تعددت الأجهزة؟ Why</span> كل جهاز وسيط (<bdi>Intermediary Device</bdi>) اتصمم لحل مشكلة هندسية محددة عند طبقة معينة في <bdi>OSI</bdi>:</p>
+<p><strong>1. مشكلة ضعف الإشارة ← <bdi>Repeater &amp; Hub (Layer 1)</bdi>:</strong> الإشارة الكهربائية في الكابل بتضعف مع المسافة (<bdi>Attenuation</bdi>). الـ <bdi>Repeater</bdi> بيعيد توليد الإشارة (<bdi>Signal Regeneration</bdi>)، والـ <bdi>Hub</bdi> عبارة عن <bdi>Multi-port Repeater</bdi>. <em>العيب القاتل:</em> لأنه شغال في L1 بس، مش بيفهم أي عناوين، فأي بِت يوصله على بورت بيكرره على <strong>كل البورتات التانية</strong> (<bdi>Flooding</bdi>)، وده بيخلي كل الأجهزة في <strong><bdi>Single Collision Domain</bdi></strong> (تصادمات مستمرة وهبوط حاد في الأداء).</p>
+<p><strong>2. مشكلة التصادمات ← <bdi>Bridge &amp; Switch (Layer 2)</bdi>:</strong> عشان نقسم الـ <bdi>Collision Domain</bdi>، طوّرنا الـ <bdi>Switch</bdi> اللي بيفهم طبقة <bdi>Data Link</bdi> وبيبني جدول داخلي (<bdi>MAC Address Table / CAM Table</bdi>) يربط كل <bdi>Port</bdi> بـ <bdi>MAC Address</bdi> الجهاز المتوصل عليه؛ فيبعت الـ <bdi>Frame</bdi> للبورت المقصود فقط (<bdi>Selective Forwarding</bdi>)، وبكده كل بورت بقى <bdi>Collision Domain</bdi> مستقل.</p>
+<p><strong>3. مشكلة ربط شبكات مختلفة وعزل الـ Broadcast ← <bdi>Router (Layer 3)</bdi>:</strong> السويتش ما يقدرش يوقف رسائل الـ <bdi>Broadcast</bdi> (زي <bdi>ARP</bdi>) ولا يقدر يربط شبكة إيثرنت بشبكة <bdi>WAN</bdi> مختلفة. الـ <bdi>Router</bdi> بيقرأ الـ <bdi>IP Header</bdi>، يفصل الـ <bdi>Broadcast Domains</bdi>، ويستخدم <bdi>Routing Table</bdi> لاختيار أفضل مسار عبر الشبكات.</p>
+<p><span class="deep-tag">مفاضلة وسائط النقل Media Trade-offs</span> في المشاريع الحقيقية مفيش وسط "أفضل مطلقًا": <strong><bdi>Copper (UTP)</bdi></strong> رخيص وسهل التركيب لكنه محدود بحوالي <code>100 m</code> ويتأثر بالتداخل الكهرومغناطيسي (<bdi>EMI</bdi>)؛ <strong><bdi>Fiber Optics</bdi></strong> ينقل نبضات ضوء بسرعات عالية جدًا لمسافات كيلومترات ومنيع تمامًا ضد الـ <bdi>EMI</bdi> (مثالي لربط المباني والمصانع) لكنه أغلى في المعدات والتركيب؛ <strong><bdi>Wireless</bdi></strong> يمنحك حرية الحركة (<bdi>Mobility</bdi>) لكنه وسط مشترك عرضة للتداخل وتحديات الـ <bdi>Security</bdi>.</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 7 (Transmission Media) &amp; Ch. 17 (Connecting Devices); Tanenbaum, Computer Networks (5th ed.), Ch. 2 &amp; Ch. 4.</div>
+</template>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Main Component</th><th>Definition &amp; Examples (للحفظ)</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>1. <bdi>End Devices (Hosts)</bdi></strong></td>
+<td>
+<div class="en-block">Source or destination of a message; source of network-aware applications (HTTP, FTP, SMTP, POP3, Telnet).<br/>Examples: Computers (workstations, laptops, file/web servers), Network printers, VoIP phones, Security cameras, Mobile handheld devices (barcode scanners, PDAs).</div>
+<span class="ar-hint">الأجهزة الطرفية اللي بتبدأ أو تستقبل الرسالة، وبيتقال عليها <bdi>Hosts</bdi>.</span>
+</td>
+</tr>
+<tr>
+<td><strong>2. <bdi>Intermediary / Network Devices</bdi></strong></td>
+<td>
+<div class="en-block">Interconnect computers and individual networks.<br/>• <strong>Network Access Devices:</strong> Hubs, Switches, Wireless Access Points (provide connectivity to network).<br/>• <strong>Internetworking Devices:</strong> Routers (connect individual networks).<br/>• <strong>Security Devices:</strong> Firewalls.<br/>• Also: Repeaters, Bridges, NIC, Modems.</div>
+<span class="ar-hint">الأجهزة الوسيطة في النص: الـ <bdi>Switch/Hub</bdi> يربط الأجهزة بالشبكة، والـ <bdi>Router</bdi> يربط الشبكات ببعضها، والـ <bdi>Firewall</bdi> للحماية.</span>
+</td>
+</tr>
+<tr>
+<td><strong>3. <bdi>Connectivity (Network Media)</bdi></strong></td>
+<td>
+<div class="en-block">Provides the physical channel over which messages travel (OSI Physical Layer):<br/>• <strong>Metallic wires (Copper):</strong> electrical impulses.<br/>• <strong>Fiber optics:</strong> pulses of light (infrared or visible light).<br/>• <strong>Wireless:</strong> electromagnetic waves.</div>
+<span class="ar-hint">وسائط النقل اللي بتمشي عليها الإشارة: نحاس (نبضات كهربا)، فايبر (نبضات ضوء)، وايرلس (موجات كهرومغناطيسية).</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Intermediary Devices" src="images/lec2_p08_intermediary_devices.png"/>
+</div>
+<figcaption>الشكل (3): الأجهزة الوسيطة: <bdi>Switch/Hub</bdi> داخل كل <bdi>LAN</bdi> و <bdi>Routers</bdi> في المنتصف لربط الشبكات — المصدر: <bdi>LEC 2.pdf</bdi>، ص 8</figcaption>
+</figure>
+<div class="callout callout-exam">
+<div class="callout-label">⚠️ EXAM FOCUS — Media Selection Considerations (5 Factors)</div>
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>Distance</strong> it can carry the signal.</li>
+<li><strong>Environment</strong> it works in.</li>
+<li><strong>Bandwidth</strong> (amount of data &amp; speed).</li>
+<li><strong>Cost of medium</strong> and installation.</li>
+<li><strong>Cost of connectors</strong> and equipment.</li>
+</ul>
+<span class="ar-hint">الـ 5 عوامل اللي بتحدد تختار أي كابل/وسيط: المسافة، البيئة، السرعة (<bdi>Bandwidth</bdi>)، تكلفة الوسيط والتركيب، وتكلفة الموصلات والمعدات.</span>
+</div>
+<h3><bdi>Network Devices Capabilities (OSI Layer Mapping)</bdi> — قدرات الأجهزة حسب طبقات OSI</h3>
+<figure>
+<div class="diagram-frame">
+<img alt="Network devices capabilities across OSI layers" src="images/lec2_p43_devices_osi_layers.png"/>
+</div>
+<figcaption>الشكل (4): كل جهاز شغال لحد أنهي طبقة في <bdi>OSI</bdi> — المصدر: <bdi>LEC 2.pdf</bdi> ص 43 و <bdi>Network_lecture_2_2026</bdi> ص 4</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>OSI Layer</th><th>Devices Operating at This Layer</th></tr></thead>
+<tbody>
+<tr><td><strong>Layer 1 (<bdi>Physical</bdi>)</strong></td><td><div class="en-block">Repeater, Hub (10BASE-T / 100BASE-T Hub), Cables.</div><span class="ar-hint">أجهزة بتتعامل مع الإشارة والـ <bdi>Bits</bdi> بس (من غير فهم لعناوين).</span></td></tr>
+<tr><td><strong>Layer 2 (<bdi>Data Link</bdi>)</strong></td><td><div class="en-block">Bridge, Workgroup Switch, NIC Card (L1–L2).</div><span class="ar-hint">أجهزة بتفهم الـ <bdi>MAC Address</bdi> والـ <bdi>Frames</bdi> (والـ <bdi>NIC</bdi> بيغطي L1 و L2).</span></td></tr>
+<tr><td><strong>Layer 3 (<bdi>Network</bdi>)</strong></td><td><div class="en-block">Router.</div><span class="ar-hint">الراوتر بيفهم الـ <bdi>IP Address</bdi> ويعمل <bdi>Routing</bdi> بين الشبكات.</span></td></tr>
+<tr><td><strong>Layers 1–7 (All)</strong></td><td><div class="en-block">Host (End Device: PC / Server).</div><span class="ar-hint">جهاز المستخدم (<bdi>Host</bdi>) بيشغّل كل الـ 7 طبقات من <bdi>Application</bdi> لحد <bdi>Physical</bdi>.</span></td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Common Data Network Symbols" src="images/lec2_p45_network_symbols.png"/>
+</div>
+<figcaption>الشكل (5): رموز الشبكات القياسية (<bdi>Router, Switch, Hub, Firewall, AP, WAN/LAN/Wireless Media</bdi>) — المصدر: <bdi>LEC 2.pdf</bdi>، ص 45 (وانظر ص 42)</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 03 ==================== -->
+<section class="topic-section" id="s3">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 03 <span class="dot-sep">·</span> LEC 2.pdf ص 11–14</div><h2><bdi>Network Types: LAN, MAN, WAN &amp; Internet</bdi></h2></div><button class="deep-btn" data-deep="deep-s3" data-title="لماذا يختلف التصميم الإداري والتقني بين LAN و MAN و WAN؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s3">
+<p><span class="deep-tag">المبدأ الهندسي Core Principle</span> التصنيف إلى <bdi>LAN / MAN / WAN</bdi> مش مجرد "مسافة بالمتر والكيلومتر" — الفرق الجوهري هو <strong>الملكية والإدارة (<bdi>Ownership &amp; Administration</bdi>)</strong> و<strong>اقتصاديات البنية التحتية</strong>.</p>
+<p><span class="deep-tag">المقارنة المعمارية</span> في الـ <strong><bdi>LAN</bdi></strong>، المؤسسة تمتلك الكابلات والسويتشات بالكامل داخل مبنى أو حرم جامعي، فتقدر تركّب <bdi>1/10 Gbps Ethernet</bdi> بتكلفة منخفضة و <bdi>Latency</bdi> قليل جدًا. في الـ <strong><bdi>MAN</bdi></strong>، بنربط عدة فروع داخل نفس المدينة عبر حلقات ألياف ضوئية عالية السعة (<bdi>Metro Ethernet / SONET / SDH</bdi>) تصل إلى <code>40 Gbps</code>. أما في الـ <strong><bdi>WAN</bdi></strong> (زي ربط فرع القاهرة بفرع الإسكندرية)، مستحيل الشركة تحفر الطريق الصحراوي لمد كابل خاص بها! لذلك بتستأجر سعات ووصلات من مزوّد خدمة اتصالات (<bdi>ISP / Telecom Carrier</bdi>) عبر تقنيات مثل <bdi>Leased Lines, DSL, Frame Relay, ATM</bdi>، وده سبب إن سرعات الوصلات التقليدية للـ <bdi>WAN</bdi> أقل وتكلفتها لكل <bdi>Mbps</bdi> أعلى من الـ <bdi>LAN</bdi>.</p>
+<p><span class="deep-tag">كيف يتكوّن الإنترنت؟</span> الـ <strong><bdi>Internet</bdi></strong> ليس شبكة واحدة عملاقة، بل <em>Network of Networks</em> (<bdi>Global Mesh</bdi>) مكوّنة من آلاف الشبكات المستقلة (<bdi>Autonomous Systems — AS</bdi>) وشبكات مزودي الخدمة (<bdi>Tier-1 / Tier-2 / Tier-3 ISPs</bdi>) المترابطة ببروتوكولات موحدة (<bdi>TCP/IP</bdi> و <bdi>BGP</bdi>).</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 1 (Sec. 1.2.2–1.2.3); Kurose &amp; Ross, Computer Networking: A Top-Down Approach (8th ed.), Ch. 1 (Sec. 1.2–1.3).</div>
+</template>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Type</th><th>Scope &amp; Definition</th><th>Speed (في المحاضرة)</th><th>Technologies</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><bdi>LAN</bdi></strong><br/><small>Local Area Network</small></td>
+<td><div class="en-block">Single geographical area / common organizational structure (business, campus, region).</div><span class="ar-hint">شبكة محلية في مكان واحد (شركة أو جامعة).</span></td>
+<td><div class="en-block">High: up to <code>10 Gbps</code></div></td>
+<td><div class="en-block">Ethernet, Fast Ethernet, GigaEthernet, 10Gigabit Ethernet, ATM.</div></td>
+</tr>
+<tr>
+<td><strong><bdi>MAN</bdi></strong><br/><small>Metropolitan Area Network</small></td>
+<td><div class="en-block">Group of interconnected LANs within a small / city-sized area.</div><span class="ar-hint">مجموعة <bdi>LANs</bdi> متوصلة ببعض على مستوى مدينة.</span></td>
+<td><div class="en-block">Very high: up to <code>40 Gbps</code></div></td>
+<td><div class="en-block">Metro Ethernet, ATM over SONET &amp; SDH.</div></td>
+</tr>
+<tr>
+<td><strong><bdi>WAN</bdi></strong><br/><small>Wide Area Network</small></td>
+<td><div class="en-block">Group of LANs separated by large geographic distance connected together.</div><span class="ar-hint">بتربط <bdi>LANs</bdi> بعيدة عن بعض جغرافيًا (زي القاهرة وإسكندرية).</span></td>
+<td><div class="en-block">Slower: up to <code>155 Mbps</code> &amp; <code>622 Mbps</code></div></td>
+<td><div class="en-block">Analog dial-up, Digital dial-up (ISDN), Leased lines, X.25, DSL, Frame-Relay, ATM.</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="WAN connecting Cairo site and Alex site" src="images/lec2_p13_wan_cairo_alex.png"/>
+</div>
+<figcaption>الشكل (6): ربط فرع القاهرة (<bdi>LAN</bdi>) وفرع الإسكندرية (<bdi>LAN</bdi>) عبر وصلة <bdi>WAN</bdi> بين راوترين — المصدر: <bdi>LEC 2.pdf</bdi>، ص 13</figcaption>
+</figure>
+<div class="callout callout-def">
+<div class="callout-label">📘 DEFINITION — The Internet</div>
+<div class="en-block">Defined as a <u>global mesh of interconnected networks</u>.</div>
+<span class="ar-hint">شبكة عالمية متشابكة (<bdi>global mesh</bdi>) من الشبكات المتصلة ببعضها. <em>(ملاحظة: صورتا ص 12 وص 14 فيهما تلف جزئي بالملف الأصلي فاستكفينا برسمة ص 13 السليمة).</em></span>
+</div>
+</section>
+<!-- ==================== SECTION 04 ==================== -->
+<section class="topic-section" id="s4">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 04 <span class="dot-sep">·</span> LEC 2 ص 15–21 | 2026 ص 1–3</div><h2><bdi>Reference Models, Protocols &amp; Standards</bdi></h2></div><button class="deep-btn" data-deep="deep-s4" data-title="لماذا لجأ المهندسون إلى Layered Architecture؟ وما الفرق بين OSI كمرجع و TCP/IP كواقع؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s4">
+<p><span class="deep-tag">لماذا؟ Why</span> في السبعينات ومنتصف التمانينات كانت كل شركة كبرى بتبني معمارية مغلقة (<bdi>Proprietary Architecture</bdi>) زي <bdi>IBM SNA</bdi> و <bdi>DECnet</bdi>؛ يعني لو اشتريت سيرفرات من <bdi>IBM</bdi> مستحيل تتواصل مع أجهزة من شركة تانية (<bdi>Vendor Lock-in / Interoperability Problem</bdi>). بالإضافة لكده، نقل رسالة عبر العالم مشكلة هندسية ضخمة بتجمع كهرباء، توجيه، تصحيح أخطاء، وتشفير — كتابتها كقطعة برمجية واحدة (<bdi>Monolithic Design</bdi>) مستحيلة الصيانة والتطوير.</p>
+<p><span class="deep-tag">كيف يعمل مبدأ الطبقات؟ How Layering Works</span> الحل الهندسي هو <strong><bdi>Modularity &amp; Abstraction (Information Hiding)</bdi></strong>: نقسّم المهمة لطبقات متتالية، وكل طبقة بتقدّم <strong><bdi>Service</bdi></strong> للطبقة اللي فوقها عبر <strong><bdi>Interface</bdi></strong> واضح (مثل <code>4-3 interface</code> في الشكل 7) ومخفية تفاصيل تنفيذها الداخلية. <em>النتيجة العملية:</em> لما بتفصل كابل الـ <bdi>Ethernet (IEEE 802.3)</bdi> وتقلب اللاب على <bdi>Wi-Fi (IEEE 802.11)</bdi>، المتصفح (<bdi>HTTP</bdi>) و <bdi>TCP/IP</bdi> مش بيحصلهم أي تعديل لأن التغيير انحصر في الطبقتين 1 و 2 فقط!</p>
+<p><span class="deep-tag">واقع الصناعة OSI vs. TCP/IP</span> منظمة <strong><bdi>ISO</bdi></strong> صمّمت <bdi>OSI</bdi> كنموذج نظري صارم قبل كتابة البروتوكولات، بينما الـ <strong><bdi>IETF</bdi></strong> طوّرت <bdi>TCP/IP</bdi> عمليًا عبر مستندات مفتوحة (<strong><bdi>RFCs</bdi></strong>) واختبرته على أرض الواقع (<bdi>ARPANET</bdi>). لذلك اليوم في الواقع العملي: <strong>الشبكات تعمل فعليًا بـ <bdi>TCP/IP Protocol Suite</bdi></strong>، لكننا نستخدم مصطلحات وأرقام <strong><bdi>OSI (Layer 2 Switch, Layer 3 Router, Layer 7 Firewall)</bdi></strong> كلغة هندسية موحّدة للتشخيص (<bdi>Troubleshooting</bdi>) والشرح.</p>
+<div class="deep-ref">References: Tanenbaum, Computer Networks (5th ed.), Ch. 1 (Sec. 1.3–1.4: Protocol Hierarchies &amp; Critique of OSI vs. TCP/IP); Forouzan (5th ed.), Ch. 2 (Sec. 2.1–2.3).</div>
+</template>
+<div class="callout callout-def">
+<div class="callout-label">📘 DEFINITIONS — Reference Model, Protocol &amp; Protocol Suite</div>
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>Reference Model:</strong> A framework (guideline) for network implementation &amp; troubleshooting; divides complex functions into simpler components. Types: <strong>OSI (Open System Interconnection)</strong> and <strong>TCP/IP (DoD Model)</strong>.<span class="ar-hint">إطار مرجعي بيقسّم وظايف الشبكة المعقدة لطبقات أبسط (توحيد معايير بين الشركات + سهولة الفهم واستكشاف الأعطال).</span></li>
+<li><strong>Interoperability Problem (Mid-1980s):</strong> Early vendors used proprietary H/W &amp; S/W standards → incompatible networks → solved by <strong>OSI-RM</strong> (open interconnection between multi-vendors).<span class="ar-hint">في التمانينات كل شركة كانت بتعمل معايير خاصة بيها فالأجهزة مابتكلمش بعض؛ الحل كان نموذج <bdi>OSI</bdi> الموحد.</span></li>
+<li><strong>Protocol:</strong> Rules that govern communications.<span class="ar-hint">القواعد اللي بتنظم التواصل بين الأجهزة.</span></li>
+<li><strong>Protocol Suite:</strong> A group of inter-related protocols necessary to perform a communication function (e.g., TCP/IP is an <strong>open standard</strong> — no one company controls it).<span class="ar-hint">مجموعة بروتوكولات مترابطة بتشتغل سوا، و <bdi>TCP/IP</bdi> معيار مفتوح مش مملوك لشركة واحدة.</span></li>
+</ul>
+</div>
+<div class="callout callout-exam">
+<div class="callout-label">⚠️ EXAM FOCUS — 4 Benefits of the OSI Model</div>
+<ol class="en-list" style="margin-bottom:0;">
+<li><strong>Standardizes</strong> network components → allows multiple vendor development &amp; support.</li>
+<li>Allows <strong>different types of network H/W &amp; S/W</strong> to communicate with each other.</li>
+<li><strong>Prevents changes in one layer from affecting other layers.</strong></li>
+<li>Divides network communication into <strong>smaller parts</strong> → easier to learn and understand.</li>
+</ol>
+<span class="ar-hint">احفظ الأربع مميزات دول زي اسمك! (ولاحظ في ص 18: الطبقات <code>L7–L3</code> تعتبر <strong>S/W</strong>، والطبقات <code>L2–L1</code> تعتبر <strong>S/W + H/W</strong>).</span>
+</div>
+<h3><bdi>Standards Organizations (IEEE vs. IETF)</bdi></h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Organization</th><th>Role</th><th>Examples</th></tr></thead>
+<tbody>
+<tr>
+<td><strong><bdi>IEEE</bdi></strong><br/><small>Institute of Electrical and Electronics Engineers</small></td>
+<td><div class="en-block">Develops standards in telecommunications, IT, and power generation.</div><span class="ar-hint">معايير الاتصالات وتكنولوجيا المعلومات والهاردوير.</span></td>
+<td><code>802.3</code> (Ethernet), <code>802.11</code> (WLAN)</td>
+</tr>
+<tr>
+<td><strong><bdi>IETF</bdi></strong><br/><small>Internet Engineering Task Force</small></td>
+<td><div class="en-block">Governs Internet standards &amp; TCP/IP via Working Groups using <strong>RFCs (Request for Comments)</strong>.</div><span class="ar-hint">معايير الإنترنت وبروتوكولات <bdi>TCP/IP</bdi> من خلال مستندات <bdi>RFCs</bdi>.</span></td>
+<td><code>TCP</code>, <code>IP</code>, <code>HTTP</code>, <code>FTP</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Interaction between layers in the OSI model" src="images/lec2_2026_p03_osi_interaction.png"/>
+</div>
+<figcaption>الشكل (7): التفاعل بين طبقات <bdi>OSI</bdi>: الطبقات العليا (4–7) تتواصل <bdi>Peer-to-Peer</bdi> مباشرةً بين الجهازين، بينما الأجهزة الوسيطة (<bdi>Intermediate Nodes</bdi>) تتعامل مع الطبقات 1–3 فقط عبر <bdi>Interfaces</bdi> — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 3</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 05 ==================== -->
+<section class="topic-section" id="s5">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 05 <span class="dot-sep">·</span> LEC 2 ص 22–24 | 2026 ص 6–11</div><h2><bdi>OSI Upper Layers: Application (L7), Presentation (L6), Session (L5)</bdi></h2></div><button class="deep-btn" data-deep="deep-s5" data-title="الترابط بين L7 و L6 و L5 — من ضغطة زر المستخدم حتى تهيئة الجلسة المشفّرة" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s5">
+<p><span class="deep-tag">لماذا فُصلت الطبقات العليا؟ Why</span> تخيّل إن جهاز <bdi>Windows</bdi> بيكلم سيرفر <bdi>Mainframe</bdi> أو <bdi>Linux</bdi>: الأول بيستخدم ترميز <bdi>ASCII/UTF-8</bdi> وترتيب بايتات <bdi>Little-Endian</bdi>، والتاني ممكن يستخدم ترميز مختلف أو محتاج البيانات مضغوطة ومشفّرة، وكمان المستخدم فاتح في نفس اللحظة 5 تابات على نفس الموقع ومحتاج كل جلسة تفضل معزولة عن التانية.</p>
+<p><span class="deep-tag">التسلسل الوظيفي How They Connect</span></p>
+<p>• <strong><bdi>L7 (Application)</bdi>:</strong> هي نقطة الالتقاء بين التطبيق وبروتوكولات الشبكة (<bdi>HTTPS, SMTP, FTP</bdi>) — خلي بالك إنها <strong>ليست</strong> برنامج الـ <bdi>Chrome</bdi> أو <bdi>Word</bdi> نفسه، بل البروتوكولات والـ <bdi>APIs</bdi> اللي التطبيق بيستدعيها للتواصل عبر الشبكة.<br/>
+            • <strong><bdi>L6 (Presentation)</bdi>:</strong> بتحل 3 مشاكل قبل النزول للشبكة: <strong><bdi>Translation</bdi></strong> (توحيد تمثيل البيانات <bdi>Syntax &amp; Semantics</bdi> زي <bdi>ASCII / JPG / JSON</bdi>)، ثم <strong><bdi>Compression</bdi></strong> (تقليل عدد البِتّات المرسلة لتوفير <bdi>Bandwidth</bdi>؛ لاحظ إن الضغط يتم <em>قبل</em> التشفير لأن البيانات المشفرة عشوائية ولا تقبل الضغط!)، ثم <strong><bdi>Encryption/Decryption</bdi></strong> عبر <bdi>SSL/TLS</bdi> لمنع التنصت (<bdi>Eavesdropping</bdi>).<br/>
+            • <strong><bdi>L5 (Session)</bdi>:</strong> بتدير الحوار المنطقي (<bdi>Dialog Control</bdi>: <bdi>Simplex / Half-duplex / Full-duplex</bdi>)، تتحقق من هويتك (<strong><bdi>Authentication</bdi></strong> = مين إنت؟) ثم صلاحياتك (<strong><bdi>Authorization</bdi></strong> = مسموحلك تعمل إيه؟)، وتحافظ على استمرارية الجلسة ووضع <bdi>Checkpoints</bdi> بحيث لو انقطع الخط أثناء تحميل ملف ضخم تستكمل من آخر نقطة بدل الإعادة من الصفر.</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 2 (Sec. 2.3.1: Layers in the OSI Model); Tanenbaum (5th ed.), Ch. 1 (Sec. 1.4.1).</div>
+</template>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Layer</th><th>Core Responsibilities (للحفظ في المقالي)</th><th>Protocols / Examples</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>Layer 7<br/><bdi>Application</bdi></strong></td>
+<td>
+<div class="en-block">Software on PCs representing the <strong>user interface to the network</strong>; supports user actions via protocols.</div>
+<span class="ar-hint">واجهة المستخدم مع الشبكة؛ كل فعل بيعمله المستخدم بيدعمه بروتوكول (تصفح ← HTTPS، ملفات ← FTP، إيميل ← SMTP).</span>
+</td>
+<td><code>HTTP/HTTPS</code>, <code>FTP</code>, <code>SMTP</code>, <code>POP3</code>, <code>Telnet</code></td>
+</tr>
+<tr>
+<td><strong>Layer 6<br/><bdi>Presentation</bdi></strong></td>
+<td>
+<div class="en-block">Presents data in the <strong>proper format</strong> via 3 core functions:<br/>1. <strong>Translation</strong> (e.g., <code>ABC 123</code> → Binary).<br/>2. <strong>Data Compression</strong> (reduces bit size for faster transfer).<br/>3. <strong>Encryption / Decryption</strong> (e.g., <strong>SSL — Secure Sockets Layer</strong>).</div>
+<span class="ar-hint">المترجم والضاغط والمشفّر بتاع البيانات قبل ما تتبعت عشان توصل بشكل مفهوم ومؤمّن.</span>
+</td>
+<td><code>ASCII</code>, <code>AVI</code>, <code>JPG</code>, <code>SSL</code></td>
+</tr>
+<tr>
+<td><strong>Layer 5<br/><bdi>Session</bdi></strong></td>
+<td>
+<div class="en-block">Ensures all info required to open a session is available &amp; gives orders for <strong>establishment, management, and termination</strong> of the session.<br/><strong>4 Key Pillars (from 2026 slide):</strong><br/>1. <strong>Transmission Mode:</strong> Simplex, Half-duplex, Full-duplex.<br/>2. <strong>Authentication</strong> (Login credentials).<br/>3. <strong>Authorization</strong> (Permissions — allowed vs. denied).<br/>4. <strong>Session Management</strong> (maintaining/separating active sessions).</div>
+<span class="ar-hint">بتدي أوامر فتح وإدارة وقفل الجلسة، وبتنظم اتجاه الإرسال وتسجيل الدخول والصلاحيات.</span>
+</td>
+<td>Login / Session Dialogs</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Presentation layer Translation Compression Encryption SSL" src="images/lec2_2026_p09_presentation_ssl.png"/>
+</div>
+<figcaption>الشكل (8): خطوات طبقة <bdi>Presentation</bdi>: البيانات (<bdi>ABC 123</bdi>) ← ترجمة لـ <bdi>Binary</bdi> ← ضغط (<bdi>Compression</bdi>) ← تشفير (<bdi>Encryption</bdi>) ← استلام وفك تشفير عبر <bdi>SSL</bdi> — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 9</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame">
+<img alt="Session layer 4 functions" src="images/lec2_2026_p11_session_layer.png"/>
+</div>
+<figcaption>الشكل (9): الوظائف الأربع لطبقة <bdi>Session</bdi>: <bdi>Transmission Mode</bdi>، <bdi>Authentication</bdi>، <bdi>Authorization</bdi>، و <bdi>Session Management</bdi> — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 11</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 06 ==================== -->
+<section class="topic-section" id="s6">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 06 <span class="dot-sep">·</span> LEC 2 ص 25–26 | 2026 ص 12–16</div><h2><bdi>Layer 4 (Transport) &amp; Layer 3 (Network)</bdi></h2></div><button class="deep-btn" data-deep="deep-s6" data-title="لماذا نحتاج Transport فوق Network؟ وكيف يعمل Segmentation و Flow Control و Routing؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s6">
+<p><span class="deep-tag">لماذا نحتاج Transport Layer؟ Why</span> طبقة الـ <strong><bdi>Network (IP)</bdi></strong> بتقدم خدمة اسمها <strong><bdi>Best-Effort Host-to-Host Delivery</bdi></strong> فقط: يعني بتوصل الـ <bdi>Packet</bdi> لحد باب الجهاز (الـ <bdi>IP</bdi>) بس، ومن غير أي ضمان إنها هتوصل سليمة أو بالترتيب أو حتى هتوصل أصلًا! هنا بتظهر <strong>4 مشاكل</strong> لو مفيش <bdi>Transport Layer</bdi>: (1) الجهاز فاتح <bdi>Chrome</bdi> و <bdi>WhatsApp</bdi> و <bdi>FTP</bdi> سوا — مين فيهم هياخد البيانات؟ ← الحل <strong><bdi>Port Numbers (Multiplexing/Demultiplexing)</bdi></strong>. (2) ملف حجمه <code>50 MB</code> مش هيدخل في فريم واحد (الحد الأقصى للـ Ethernet MTU هو <code>1500 Bytes</code>) ← الحل <strong><bdi>Segmentation &amp; Sequence Numbers</bdi></strong> لتقطيعه وإعادة ترتيبه عند المستقبل (<bdi>Desegmentation</bdi>). (3) سيرفر بيبعت بـ <code>100 Mbps</code> لموبايل قدرته <code>10 Mbps</code> فيحصل <bdi>Buffer Overflow</bdi> وتقع الباكتس ← الحل <strong><bdi>Flow Control</bdi></strong> (الـ <bdi>Sliding Window</bdi> في TCP). (4) ضياع باكت في الطريق ← الحل <strong><bdi>Acknowledgments &amp; Retransmission</bdi></strong> في <bdi>TCP</bdi>.</p>
+<p><span class="deep-tag">متى نختار TCP مقابل UDP في الواقع؟</span> الـ <bdi>TCP</bdi> يضمن عدم ضياع ولا بايت واحد (فمثالي لـ <bdi>HTTP, FTP, Email, Banking</bdi>) لكنه يدفع ثمن ذلك <bdi>Latency</bdi> أعلى بسبب الـ <bdi>3-Way Handshake</bdi> وإعادة الإرسال. أما في مكالمة فيديو (<bdi>VoIP / Live Gaming</bdi>) أو استعلام <bdi>DNS</bdi> سريع، لو باكت صوت ضاعت من 300ms ما يهمنيش أعيد إرسالها وأعطّل المكالمة — الأهم السرعة اللحظية، وهنا ينتصر <strong><bdi>UDP</bdi></strong>!</p>
+<p><span class="deep-tag">كيف تعمل Network Layer؟</span> بينما <bdi>Transport</bdi> لا يراها إلا الـ <bdi>End Hosts</bdi>، فإن <bdi>Network Layer</bdi> تعمل داخل <strong>كل راوتر على الطريق</strong>. بتفصل بين مهمتين: <strong><bdi>Logical Addressing (IP)</bdi></strong> (بنية هرمية مكوّنة من <bdi>Network ID + Host ID</bdi> تسمح للراوترات بالتوجيه لملايين الشبكات)، و<strong><bdi>Routing</bdi></strong> (تشغيل بروتوكولات مثل <bdi>RIP</bdi> الذي يحسب أقل عدد قفزات <bdi>Hop Count</bdi>، أو <bdi>OSPF</bdi> الذي يبني خريطة كاملة للشبكة ويحسب أسرع مسار بخوارزمية <bdi>Dijkstra</bdi>).</p>
+<div class="deep-ref">References: Kurose &amp; Ross (8th ed.), Ch. 3 (Sec. 3.1–3.5: Transport Layer) &amp; Ch. 4–5 (Network Layer &amp; Routing); Forouzan (5th ed.), Ch. 18 &amp; Ch. 23; RFC 791 (IP) &amp; RFC 793 (TCP).</div>
+</template>
+<h3>Layer 4 — <bdi>The Transport Layer</bdi></h3>
+<div class="en-block">Responsible for the <strong>actual mechanism</strong> of:</div>
+<ol class="en-list">
+<li><strong>Establishment of connection.</strong></li>
+<li><strong>Management of connection:</strong>
+            (1) <strong>Segmentation &amp; Desegmentation</strong> (using <code>port number</code> &amp; <code>sequence number</code>),
+            (2) <strong>Sequencing</strong> (ordering segments 1, 2, 3),
+            (3) <strong>End-to-end check</strong>,
+            (4) <strong>Error detection &amp; correction</strong>,
+            (5) <strong>Flow control (Transfer Rate)</strong> — matching sender speed to receiver capacity (e.g., PC <code>100 Mbps</code> slows down to <code>10 Mbps</code> to match Mobile <code>10 Mbps</code>).
+          </li>
+<li><strong>Termination of connection.</strong></li>
+<li><strong>Determine Protocol:</strong> choosing between <code>TCP</code> and <code>UDP</code>.</li>
+</ol>
+<p class="ar-lead">خلي بالك من الفرق الدقيق: الـ <bdi>Session</bdi> بتدي <strong>الأمر</strong> (<em>give orders</em>) بفتح وإدارة وقفل الاتصال، أما الـ <bdi>Transport</bdi> فهي اللي بتنفّذ <strong>الآلية الفعلية</strong> (<em>actual mechanism</em>).</p>
+<figure>
+<div class="diagram-frame">
+<img alt="Transport layer segmentation and flow control" src="images/lec2_2026_p13_transport_seg_flow.png"/>
+</div>
+<figcaption>الشكل (10): وظائف <bdi>Transport</bdi>: تقطيع البيانات (<bdi>Segmentation</bdi>) وترقيمها بـ <bdi>port/sequence number</bdi> وإعادة تجميعها (<bdi>Desegmentation</bdi>)، والتحكم في سرعة التدفق (<bdi>Flow Control: 100 Mbps → 10 Mbps</bdi>) — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 13</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Feature</th><th><bdi>TCP (Transmission Control Protocol)</bdi></th><th><bdi>UDP (User Datagram Protocol)</bdi></th></tr></thead>
+<tbody>
+<tr><td><strong>Connection</strong></td><td><div class="en-block">Connection-oriented transmission.</div><span class="ar-hint">بيفتح اتصال ويتأكد من استلام كل <bdi>Segment</bdi> قبل اللي بعده.</span></td><td><div class="en-block">Connectionless transmission.</div><span class="ar-hint">بيبعت على طول من غير ما يستنى تأكيد (<bdi>ACK</bdi>).</span></td></tr>
+<tr><td><strong>Reliability &amp; Speed</strong></td><td><div class="en-block">Reliable (acknowledgments &amp; retransmission).</div><span class="ar-hint">موثوق بس أبطأ نسبيًا.</span></td><td><div class="en-block">Unreliable, faster (low overhead).</div><span class="ar-hint">أسرع بكتير بس غير مضمون الوصول.</span></td></tr>
+</tbody>
+</table>
+</div>
+<h3>Layer 3 — <bdi>The Network Layer</bdi></h3>
+<ul class="en-list">
+<li><strong>End-to-end delivery</strong> (from original source to final destination across multiple networks).<span class="ar-hint">توصيل البيانات من المرسل الأصلي للمستقبل النهائي عبر شبكات مختلفة.</span></li>
+<li><strong>Logical addressing:</strong> adds Source IP (<code>IPs</code>) &amp; Receiver IP (<code>IPr</code>) to Data Segment → forms a <strong>Packet</strong>. Examples: <code>IPv4</code>, <code>IPv6</code>, <code>IPX</code>, <code>AppleTalk</code>.<span class="ar-hint">إضافة عناوين الـ <bdi>IP</bdi> عشان تتكوّن الـ <bdi>Packet</bdi>.</span></li>
+<li><strong>Routing:</strong> chooses the <strong>best path</strong> to destination. Protocols: <code>RIP</code> (Routing Information Protocol), <code>OSPF</code> (Open Shortest Path First), <code>IS-IS</code>, <code>EIGRP</code>.<span class="ar-hint">اختيار أفضل وأقصر مسار للوصول للهدف.</span></li>
+</ul>
+<figure>
+<div class="diagram-frame">
+<img alt="Network layer logical addressing and routing" src="images/lec2_2026_p16_network_layer.png"/>
+</div>
+<figcaption>الشكل (11): طبقة <bdi>Network</bdi>: تكوين الـ <bdi>Packet</bdi> (<code>IPr | IPs | Data Segment</code>) واختيار أفضل مسار (<bdi>Best road</bdi>) ببروتوكولات <bdi>RIP</bdi> و <bdi>OSPF</bdi> — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 16</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 07 ==================== -->
+<section class="topic-section" id="s7">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 07 <span class="dot-sep">·</span> LEC 2 ص 27–28 | 2026 ص 17–25، 27</div><h2><bdi>Layer 2 (Data Link) + Error Detection &amp; Layer 1 (Physical)</bdi></h2></div><button class="deep-btn" data-deep="deep-s7" data-title="لماذا يتغير الـ Frame عند كل وصلة؟ ولماذا يفشل Parity أحيانًا فتحتاج Checksum؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s7">
+<p><span class="deep-tag">لماذا يتغير الـ Frame؟ Why Framing Changes Per Hop</span> الـ <bdi>Physical Layer</bdi> ما تعرفش غير تيار متصل من الأصفار والوحايد (<bdi>Raw Bit Stream</bdi>). طبقة الـ <bdi>Data Link</bdi> بتعمل حاجتين جوهريتين على مستوى القفزة الواحدة (<bdi>Hop-to-Hop</bdi>): <strong><bdi>Framing</bdi></strong> (تحديد بداية ونهاية كل رسالة وإضافة <bdi>Header</bdi> فيه عناوين الـ <bdi>MAC</bdi> و <bdi>Trailer</bdi> لاكتشاف الأخطاء)، و<strong><bdi>Media Access Control (MAC)</bdi></strong> (تنظيم مين يتكلم إمتى على وسط مشترك زي الإيثرنت أو الواي فاي لمنع التصادم). لأن كل وصلة لها فيزياء مختلفة تمامًا (انظر الشكل 13: كابل <bdi>Ethernet</bdi> ← قمر صناعي <bdi>Satellite</bdi> ← لاسلكي <bdi>Wi-Fi</bdi>)، فالراوتر بيفك فريم الوصلة السابقة ويغلّف نفس الـ <bdi>IP Packet</bdi> داخل فريم جديد يناسب الوصلة التالية!</p>
+<p><span class="deep-tag">حقيقة عنوان MAC</span> عنوان الـ <bdi>MAC (48-bit = 6 Bytes = 12 Hex digits)</bdi> محروق في مصنع كارت الشبكة (<bdi>Burned-In Address</bdi>): أول 24 بت (6 خانات هيكسا) هي <strong><bdi>OUI</bdi></strong> (معرّف الشركة المصنّعة الممنوح من <bdi>IEEE</bdi>)، وآخر 24 بت هي رقم تسلسلي فريد للكارت.</p>
+<p><span class="deep-tag">لماذا Checksum أقوى من Parity؟</span> أثناء مرور الإشارة في الكابل، التداخل الكهرومغناطيسي (<bdi>EMI</bdi>) ممكن يقلب بت من <code>0</code> لـ <code>1</code>. <strong><bdi>Single-Bit Parity</bdi></strong> بيكتشف أي عدد <strong>فردي</strong> من الأخطاء (1، 3، 5 بتات مقلوبة) ببراعة وتكلفة بت واحد فقط؛ لكن لو حصل <strong><bdi>Burst Error</bdi></strong> وقلب <strong>بتّين مع بعض (عدد زوجي)</strong>، عدد الوحايد بيفضل زوجي والـ <bdi>Parity</bdi> بيعدّي الفريم الفاسد على إنه سليم! عشان كده بنلجأ لطرق أقوى مثل <strong><bdi>1's Complement Checksum</bdi></strong> (المستخدمة في <bdi>IP/TCP/UDP</bdi>) و <strong><bdi>CRC (Cyclic Redundancy Check)</bdi></strong> في <bdi>Ethernet Trailer (FCS)</bdi> لاكتشاف الأخطاء المتعددة بكفاءة أعلى بكتير.</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 9–10 (Data Link Layer &amp; Error Detection: Parity, Checksum, CRC); Kurose &amp; Ross (8th ed.), Ch. 6 (Sec. 6.1–6.2).</div>
+</template>
+<h3>Layer 2 — <bdi>The Data Link Layer</bdi></h3>
+<ol class="en-list">
+<li><strong>Hop-to-hop data delivery</strong> (node to next adjacent node).<span class="ar-hint">توصيل القفزة الواحدة (من جهاز للجهاز/الراوتر اللي لازق فيه).</span></li>
+<li><strong>Hop-to-hop physical addressing (MAC Address — Media Access Control):</strong> <code>48-bit</code> physical address burned on the <strong>NIC</strong>, written as <strong>12 Hexadecimal digits</strong> (each hex digit = <code>4 bits</code>, e.g., <code>00-B0-D0-63-C2-26</code>).<span class="ar-hint">عنوان فيزيائي ثابت على كارت الشبكة طوله 48 بت (12 خانة هيكسا × 4 بت).</span></li>
+<li><strong>Framing &amp; Media Access:</strong> encapsulates Packet with <strong>Header</strong> (<code>MACr | MACs</code>) and <strong>Trailer</strong> → forms a <strong>Frame</strong>. Frame headers/trailers change at every link type (Ethernet → Satellite → Wireless) while the IP Packet inside stays unchanged.<span class="ar-hint">كل وصلة بتحط هيدر وتريلر مناسبين لنوعها (إيثرنت ← قمر صناعي ← وايرلس)، بس الـ <bdi>IP Packet</bdi> جواهم ثابت.</span></li>
+<li><strong>Hop-to-hop error detection &amp; Hop-to-hop flow control.</strong></li>
+</ol>
+<figure>
+<div class="diagram-frame">
+<img alt="MAC Address 48 bits 12 hex digits on NIC" src="images/lec2_2026_p19_mac_address.png"/>
+</div>
+<figcaption>الشكل (12): تركيب عنوان <bdi>MAC</bdi> (48 بت = 12 خانة سداسي عشر × 4 بت) على كارت <bdi>NIC</bdi> — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 19</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame">
+<img alt="Data link framing across Ethernet, Satellite, and Wireless" src="images/lec2_2026_p20_datalink_framing.png"/>
+</div>
+<figcaption>الشكل (13): تغيّر <bdi>Frame Header/Trailer</bdi> على كل وسط نقل (<bdi>H1/T1 Ethernet → H2/T2 Satellite → H3/T3 Wireless</bdi>) بينما الـ <bdi>IP Packet</bdi> ثابت — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 20</figcaption>
+</figure>
+<h3><bdi>Error Detection Methods (Data Link Layer)</bdi> — مسائل وخطوات اكتشاف الأخطاء</h3>
+<div class="callout callout-example">
+<div class="callout-label">🧮 METHOD 1 — Parity Checking (Even Parity)</div>
+<ul class="en-list" style="margin-bottom:6px;">
+<li>Count the number of <code>1</code>s in the bit stream:</li>
+<li>If number of <code>1</code>s is <strong>even</strong> (e.g., <code>0110100010</code> → four <code>1</code>s) → <strong>Parity bit = <code>0</code></strong>.</li>
+<li>If number of <code>1</code>s is <strong>odd</strong> (e.g., <code>0110101010</code> → five <code>1</code>s) → <strong>Parity bit = <code>1</code></strong>.</li>
+<li>Receiver recounts parity; if sender parity <code>==</code> receiver parity → frame accepted.</li>
+</ul>
+<span class="ar-hint">بنعد الوحايد في البِتّات: لو عددهم زوجي نحط <bdi>Parity = 0</bdi>، ولو فردي نحط <bdi>Parity = 1</bdi> عشان المجموع يفضل زوجي.</span>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Parity Checking" src="images/lec2_2026_p21_parity_checking.png"/>
+</div>
+<figcaption>الشكل (14): فحص <bdi>Parity Checking</bdi> ومقارنة القيمة بين المرسل والمستقبل — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 21</figcaption>
+</figure>
+<div class="callout callout-example">
+<div class="callout-label">🧮 METHOD 2 — Checksum (1's Complement) — حل المسألة خطوة بخطوة</div>
+<ol class="en-list" style="margin-bottom:6px;">
+<li><strong>Step 1 (Sender):</strong> Given Data Frame = <code>010011100101</code>. Take its <strong>1's complement</strong> (flip every 0↔1) → Checksum = <code>101100011010</code>, and send both.</li>
+<li><strong>Step 2 (Receiver adds Data + Checksum):</strong>
+<pre><code>  Data Frame     : 010011100101
++ 1's Complement : 101100011010
+-------------------------------
+  Sum            : 111111111111</code></pre>
+</li>
+<li><strong>Step 3 (Receiver takes 1's complement of Sum):</strong> <code>111111111111</code> → <code>000000000000</code>.</li>
+<li><strong>Result:</strong> All zeros → <strong>No error → Receiver accepts the frame!</strong> (If any <code>1</code> appears → frame is discarded).</li>
+</ol>
+<span class="ar-hint">عند المستقبل نجمع البيانات + الـ <bdi>1's complement</bdi> بتاعها، لو طلع كله وحايد نقلبه يطلع كله أصفار ← إذن مفيش خطأ والفريم مقبول.</span>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Checksum 1s complement worked example" src="images/lec2_2026_p22_checksum_example.png"/>
+</div>
+<figcaption>الشكل (15): مسألة <bdi>Checksum</bdi> الأصلية من المحاضرة — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 22</figcaption>
+</figure>
+<h3>Layer 1 — <bdi>The Physical Layer</bdi></h3>
+<div class="en-block">Responsible for all physical properties of the network &amp; converting Frames into <strong>Bits → Signals</strong> over media (Copper electrical, Fiber optical, Air wireless):</div>
+<div class="flow-strip">1. Cable length  |  2. Cable type  |  3. Bit rate  |  4. Voltage levels  |  5. H/W interface types</div>
+<span class="ar-hint">مسؤولة عن كل الخصائص المادية والكهربائية: طول الكابل، نوعه، معدل البِتّات، مستويات الفولت، وأنواع الوصلات (<bdi>H/W interfaces</bdi>).</span>
+<figure>
+<div class="diagram-frame">
+<img alt="Full OSI 7-layer journey example" src="images/lec2_2026_p25_osi_full_journey.png"/>
+</div>
+<figcaption>الشكل (16): رحلة رسالة "Hi" كاملة من المرسل (سمير) للمستقبل (مدحت) عبر طبقات <bdi>OSI</bdi> السبع نزولًا (تغليف) وصعودًا (فك تغليف) — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 25 (وانظر ص 24 و 27)</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 08 ==================== -->
+<section class="topic-section" id="s8">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 08 <span class="dot-sep">·</span> LEC 2 ص 29–34 | 2026 ص 28–35</div><h2><bdi>TCP/IP Model, Key Protocols &amp; OSI Comparison</bdi></h2></div><button class="deep-btn" data-deep="deep-s8" data-title="لماذا اكتفى TCP/IP بـ 4 طبقات؟ وكيف تتعاون بروتوكولات IP و ARP و ICMP معًا؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s8">
+<p><span class="deep-tag">لماذا 4 طبقات؟ Why 4 Layers</span> مهندسو <bdi>DoD / ARPANET</bdi> لاحظوا عمليًا إن وظائف <bdi>Presentation</bdi> و <bdi>Session</bdi> بتعتمد بشدة على طبيعة كل تطبيق (مثلًا الـ <bdi>Browser</bdi> بيحتاج <bdi>TLS</bdi> و <bdi>Cookies</bdi> بينما استعلام <bdi>DNS</bdi> مش محتاج <bdi>Session</bdi> تقيلة)، فدمجوا الثلاث طبقات العليا في طبقة <strong><bdi>Application</bdi></strong> واحدة عشان كل تطبيق يختار اللي يحتاجه. وفي الأسفل، دمجوا L1 و L2 في <strong><bdi>Network Access</bdi></strong> لأن <bdi>IP</bdi> صُمّم ليعمل فوق <em>أي</em> تقنية رابط موجودة (Ethernet, Wi-Fi, PPP, ATM) بدون تقييدها.</p>
+<p><span class="deep-tag">علاقة البروتوكولات المساعدة في Internet Layer</span> الـ <strong><bdi>IP</bdi></strong> هو العمود الفقري للتوجيه لكنه أعمى عن العناوين الفيزيائية والأخطاء! لذلك بيستند على 3 مساعدين:<br/>
+            • <strong><bdi>ARP (RFC 826)</bdi>:</strong> جسر الترجمة بين L3 و L2؛ لما جهازك يعرف <bdi>IP</bdi> الراوتر بس محتاج الـ <bdi>MAC</bdi> بتاعه عشان يبني الـ <bdi>Ethernet Frame</bdi>، بيبعت <bdi>ARP Broadcast</bdi> ("مين صاحب الـ IP ده؟") ويرد عليه الراوتر بالـ <bdi>MAC</bdi> (وعشان كده بعض الكتب تحط ARP في L2 وبعضها بين L2 و L3).<br/>
+            • <strong><bdi>RARP</bdi>:</strong> كان يُستخدم قديمًا للأجهزة اللي بدون هارد ديسك (<bdi>Diskless Workstations</bdi>) لمعرفة الـ <bdi>IP</bdi> من الـ <bdi>MAC</bdi> بتاعها (واستُبدل عمليًا اليوم بـ <bdi>DHCP</bdi>).<br/>
+            • <strong><bdi>ICMP (RFC 792)</bdi>:</strong> لأن <bdi>IP</bdi> مفيهوش آلية إبلاغ عن الأعطال، بيجي <bdi>ICMP</bdi> يبلّغ المرسل لو الشبكة غير متاحة (<bdi>Destination Unreachable</bdi>) أو انتهى عمر الباكت (<bdi>TTL Exceeded</bdi>)، وهو اللي بيقوم عليه أمر <code>ping</code> و <code>traceroute</code>.</p>
+<p><span class="deep-tag">التفاعل عبر الراوترات (الشكل 18)</span> لاحظ في الرسمة إن جهاز "سمير A" وجهة الاستقبال بيشغّلوا الـ 4 طبقات كاملة، لكن <strong>الراوترين في المنتصف بيشتغلوا لحد <bdi>Internet Layer</bdi> فقط</strong>: يفك الـ <bdi>Ethernet Frame (Decapsulation)</bdi>، يقرأ الـ <bdi>IP</bdi> ويحدد المخرج، ثم يعيد تغليف الـ <bdi>IP Packet</bdi> داخل فريم جديد للـ <bdi>Fiber Cable (Encapsulation)</bdi> بدون ما يلمس الـ <bdi>TCP Header</bdi> أو البيانات أصلًا!</p>
+<div class="deep-ref">References: Forouzan (5th ed.), Ch. 2 (Sec. 2.2) &amp; Ch. 19; Kurose &amp; Ross (8th ed.), Ch. 4 &amp; Ch. 6 (ARP); RFC 826 (ARP) &amp; RFC 792 (ICMP).</div>
+</template>
+<figure>
+<div class="diagram-frame">
+<img alt="OSI vs TCP/IP Model Comparison" src="images/lec2_p29_osi_vs_tcpip.png"/>
+</div>
+<figcaption>الشكل (17): مقارنة طبقات <bdi>OSI</bdi> (7 طبقات) مع <bdi>TCP/IP</bdi> (4 طبقات) — أهم تطابق في <bdi>Transport</bdi> و <bdi>Network/Internet</bdi> — المصدر: <bdi>LEC 2</bdi> ص 29 / <bdi>2026</bdi> ص 28</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>TCP/IP Layer (4)</th><th>Maps to OSI (7)</th><th>Implemented Protocols &amp; Technologies (للحفظ)</th></tr></thead>
+<tbody>
+<tr>
+<td><strong>4. <bdi>Application</bdi></strong></td>
+<td>L7 Application<br/>L6 Presentation<br/>L5 Session</td>
+<td>
+<div class="en-block">• File Transfer: <code>TFTP♦</code>, <code>FTP♦</code>, <code>NFS</code><br/>• E-mail: <code>SMTP</code>  |  Remote Login: <code>Telnet♦</code>, <code>rlogin</code><br/>• Network Mgmt: <code>SNMP♦</code>  |  Name Mgmt: <code>DNS♦</code><br/><em>(♦ = used by the router)</em></div>
+</td>
+</tr>
+<tr>
+<td><strong>3. <bdi>Transport</bdi></strong></td>
+<td>L4 Transport</td>
+<td><div class="en-block"><code>TCP</code> (Connection-oriented, reliable), <code>UDP</code> (Connectionless, unreliable), <code>SCTP</code> (supports newer apps such as VoIP).</div></td>
+</tr>
+<tr>
+<td><strong>2. <bdi>Internet</bdi></strong></td>
+<td>L3 Network</td>
+<td><div class="en-block"><code>IP</code>, Routing protocols, <code>ICMP</code>, <code>ARP</code>, <code>RARP</code>.</div></td>
+</tr>
+<tr>
+<td><strong>1. <bdi>Network Access</bdi></strong></td>
+<td>L2 Data Link<br/>L1 Physical</td>
+<td><div class="en-block">• L2 LAN: <code>Ethernet</code>, <code>Token Ring</code>, <code>FDDI</code>.<br/>• L2 WAN: Point-to-Point (<code>HDLC</code>, <code>PPP</code>), <code>Frame Relay</code>, <code>X.25</code>, <code>ATM</code>.<br/>• Also listed: <code>ARP</code>, <code>RARP</code>, <code>Proxy ARP</code>.</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3><bdi>Key TCP/IP Protocols</bdi> — أهم البروتوكولات وتعريف كل واحد في سطر (ص 35)</h3>
+<div class="proto-grid">
+<div class="proto-item"><span class="proto-name">IP</span><div class="en-block">Connectionless, best-effort packet delivery.</div><span class="ar-hint">توصيل الـ <bdi>Packets</bdi> بأفضل جهد بدون ضمان.</span></div>
+<div class="proto-item"><span class="proto-name">TCP</span><div class="en-block">Reliable, connection-oriented delivery.</div><span class="ar-hint">توصيل موثوق مع فتح اتصال.</span></div>
+<div class="proto-item"><span class="proto-name">UDP</span><div class="en-block">Unreliable, connectionless delivery.</div><span class="ar-hint">توصيل سريع غير موثوق.</span></div>
+<div class="proto-item"><span class="proto-name">ARP</span><div class="en-block">Find a <strong>physical (MAC)</strong> address from an <strong>Internet (IP)</strong> address.</div><span class="ar-hint">معاك <bdi>IP</bdi> وعايز تجيب الـ <bdi>MAC</bdi>.</span></div>
+<div class="proto-item"><span class="proto-name">RARP</span><div class="en-block">Find an <strong>Internet (IP)</strong> address from a <strong>physical (MAC)</strong> address.</div><span class="ar-hint">العكس: معاك <bdi>MAC</bdi> وعايز تجيب الـ <bdi>IP</bdi>.</span></div>
+<div class="proto-item"><span class="proto-name">ICMP</span><div class="en-block">Query and error-reporting messages.</div><span class="ar-hint">رسائل الاستعلام والإبلاغ عن الأعطال (زي <bdi>Ping</bdi>).</span></div>
+<div class="proto-item"><span class="proto-name">SCTP</span><div class="en-block">Supports newer applications such as <strong>VoIP</strong>.</div><span class="ar-hint">بروتوكول نقل للتطبيقات الحديثة زي <bdi>VoIP</bdi>.</span></div>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="TCP/IP Same-Layer Interaction across routers" src="images/lec2_2026_p30_tcpip_same_layer.png"/>
+</div>
+<figcaption>الشكل (18): التفاعل في نفس الطبقة (<bdi>Same-Layer Interaction</bdi>) في <bdi>TCP/IP</bdi>: الراوتر يفك <bdi>Link Layer</bdi> ويقرأ <bdi>Internet Layer (IP)</bdi> ثم يعيد التغليف لوسط النقل التالي (<bdi>Fiber</bdi>) — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 30</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 09 ==================== -->
+<section class="topic-section" id="s9">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 09 <span class="dot-sep">·</span> LEC 2 ص 35–38 | 2026 ص 5، 26</div><h2><bdi>Encapsulation, Decapsulation, PDU &amp; Peer-to-Peer</bdi></h2></div><button class="deep-btn" data-deep="deep-s9" data-title="آلية الـ Encapsulation (مبدأ الأظرف المتداخلة) ولماذا تضع Data Link الـ FCS في الـ Trailer؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s9">
+<p><span class="deep-tag">المبدأ المعماري Principle</span> في التغليف (<bdi>Encapsulation</bdi>)، كل طبقة بتتعامل مع كامل وحدة البيانات القادمة من الطبقة الأعلى منها كـ <strong><bdi>Opaque Payload</bdi></strong> (صندوق مغلق لا يهمها محتواه)، وتضيف أمامه الـ <strong><bdi>Header</bdi></strong> الخاص بها فقط (تحكم وعناوين لنظيرتها على الطرف الآخر). ده يضمن استقلال الطبقات التام: طبقة <bdi>IP</bdi> لا تهتم هل جوه الـ <bdi>Payload</bdi> صفحة ويب ولا إيميل ولا صوت.</p>
+<p><span class="deep-tag">سؤال مهندسين ذكي</span> ليه <strong><bdi>Data Link (L2)</bdi></strong> هي الطبقة الوحيدة اللي بتضيف <strong><bdi>Trailer (FCS)</bdi></strong> في <em>آخر</em> الفريم مش في أوله؟ لأن كارت الشبكة (<bdi>NIC</bdi>) بيحسب قيمة اكتشاف الأخطاء (<bdi>CRC/FCS</bdi>) <strong>أثناء بث البِتّات على السلك في الوقت الحقيقي (<bdi>On-the-fly</bdi>)</strong>؛ فلو وضعها في الأول كان هيضطر يخزّن الفريم كله ويحسبها مرتين ويؤخر الإرسال، بينما وضعها في الآخر يسمح ببث الهيدر والبيانات فورًا ثم إلصاق ناتج الفحص في النهاية مباشرةً!</p>
+<p><span class="deep-tag">التواصل المنطقي مقابل الفعلي</span> في الـ <strong><bdi>Peer-to-Peer Communication</bdi></strong>، الـ <bdi>Transport Layer</bdi> عند المرسل تظن "منطقيًا" إنها بتبعت <bdi>Segment</bdi> مباشرةً لـ <bdi>Transport Layer</bdi> عند المستقبل؛ لكن <strong>فيزيائيًا</strong> المسار الوحيد الحقيقي هو النزول رأسيًا (<bdi>Encapsulation</bdi>) حتى <bdi>Physical Layer (Bits)</bdi> ← العبور عبر الكابل ← الصعود رأسيًا (<bdi>Decapsulation</bdi>) في ترتيب معكوس (<bdi>LIFO</bdi>) عند المستقبل.</p>
+<div class="deep-ref">References: Forouzan (5th ed.), Ch. 2 (Sec. 2.2.4: Encapsulation and Decapsulation); Kurose &amp; Ross (8th ed.), Ch. 1 (Sec. 1.5.2).</div>
+</template>
+<div class="callout callout-def">
+<div class="callout-label">📘 DEFINITIONS — Encapsulation, Decapsulation &amp; PDU</div>
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>Encapsulation:</strong> Process of adding control information (Headers &amp; Data Link Trailer) as data passes <strong>down</strong> through the layered model at the sender. <em>(Note: Application Header like HTTP may or may not exist.)</em><span class="ar-hint">تغليف البيانات بإضافة هيدر عند كل طبقة وإحنا نازلين من فوق لتحت عند المرسل (و <bdi>Data Link</bdi> بس اللي بتضيف <bdi>Trailer</bdi> كمان).</span></li>
+<li><strong>Decapsulation:</strong> Reverse process of removing headers/trailer as data moves <strong>up</strong> through the layers at the receiver.<span class="ar-hint">فك التغليف وإزالة الهيدرات وإحنا طالعين لفوق عند المستقبل.</span></li>
+<li><strong>Protocol Data Unit (PDU):</strong> The form (name) that a piece of data takes at any specific layer.<span class="ar-hint">الاسم اللي بتاخده وحدة البيانات في كل طبقة.</span></li>
+</ul>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="OSI Encapsulation and Decapsulation H7 to H2 T2" src="images/lec2_2026_p05_osi_encapsulation.png"/>
+</div>
+<figcaption>الشكل (19): التغليف (<bdi>H7..H2 + T2</bdi>) على الشمال، النقل كـ <bdi>Bits</bdi> عبر الوسط، ثم فك التغليف على اليمين — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 5</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame">
+<img alt="PDU names at each layer" src="images/lec2_p37_pdu_stack.png"/>
+</div>
+<figcaption>الشكل (20): تغيّر شكل واسم الـ <bdi>PDU</bdi> أثناء النزول في الـ <bdi>Stack</bdi> — المصدر: <bdi>LEC 2.pdf</bdi>، ص 37</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Layer (TCP/IP / OSI)</th><th>PDU Name (مهم جدًا)</th><th>Control Info Added</th></tr></thead>
+<tbody>
+<tr><td><strong>Application</strong> (L7–L5)</td><td><code>Data</code></td><td><div class="en-block">Application data (+ optional HTTP Header).</div></td></tr>
+<tr><td><strong>Transport</strong> (L4)</td><td><code>Segment</code></td><td><div class="en-block">Transport Header (TCP/UDP Port &amp; Seq numbers).</div></td></tr>
+<tr><td><strong>Internet / Network</strong> (L3)</td><td><code>Packet</code></td><td><div class="en-block">Network Header (Source &amp; Dest IP).</div></td></tr>
+<tr><td><strong>Network Access / Data Link</strong> (L2)</td><td><code>Frame</code></td><td><div class="en-block">Frame Header (MAC) + <strong>Frame Trailer</strong> (medium dependent).</div></td></tr>
+<tr><td><strong>Physical</strong> (L1)</td><td><code>Bits</code></td><td><div class="en-block"><code>1100010101...</code> physically transmitted as signals.</div></td></tr>
+</tbody>
+</table>
+</div>
+<p class="ar-lead"><strong>مفهوم <bdi>Peer-to-Peer</bdi> (<bdi>LEC 2</bdi> ص 38 / <bdi>2026</bdi> ص 26):</strong> كل طبقة على <bdi>Host A</bdi> بتتكلم <strong>منطقيًا</strong> مع نفس الطبقة المناظرة لها على <bdi>Host B</bdi> بنفس نوع الـ <bdi>PDU</bdi> (مثلًا <bdi>Transport ↔ Transport</bdi> بـ <bdi>Segments</bdi>، و <bdi>Network ↔ Network</bdi> بـ <bdi>Packets</bdi>).</p>
+</section>
+<!-- ==================== SECTION 10 ==================== -->
+<section class="topic-section" id="s10">
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 10 <span class="dot-sep">·</span> LEC 2 ص 39–41 | 2026 ص 36–39</div><h2><bdi>Addressing &amp; Naming Schemes (MAC, IP, Port &amp; Specific)</bdi></h2></div><button class="deep-btn" data-deep="deep-s10" data-title="لماذا نحتاج IP و MAC و Port معًا؟ ماذا ينهار لو اكتفينا بواحد فقط؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<template class="deep-tpl" id="deep-s10">
+<p><span class="deep-tag">لماذا لا يكفي MAC وحده للإنترنت؟ Why</span> عنوان الـ <strong><bdi>MAC</bdi></strong> هو عنوان <strong>مسطّح (<bdi>Flat Address</bdi>)</strong> زي رقم البطاقة الشخصية؛ لا يدل إطلاقًا على موقعك الجغرافي أو شبكتك! لو حاولنا توجيه الإنترنت بالـ <bdi>MAC</bdi> وحده، كل راوتر في العالم هيضطر يخزّن في جدول التوجيه بتاعه عناوين <strong>مليارات الأجهزة</strong> واحد واحد (مستحيل فيزيائيًا وذاكريًا). على العكس، الـ <strong><bdi>IP Address</bdi></strong> عنوان <strong>هرمي (<bdi>Hierarchical Address</bdi>)</strong> زي عنوان البريد (دولة ← مدينة ← شارع ← شقة)، فالراوتر بيبص على جزء الشبكة فقط (<bdi>Prefix Aggregation</bdi>) ويوجه ملايين الأجهزة بسطر واحد في جدول التوجيه.</p>
+<p><span class="deep-tag">إذن لماذا لا نستغني عن MAC؟</span> لأن كارت الشبكة (<bdi>NIC</bdi>) والسويتش بيعملوا تصفية سريعة جدًا في الهاردوير (<bdi>Layer 2 Silicon</bdi>) داخل الشبكة المحلية، كمان الجهاز أول ما يفتح قبل ما ياخد <bdi>IP</bdi> (أثناء <bdi>DHCP</bdi>) لازم يكون عنده هوية محلية فورية وهي الـ <bdi>MAC</bdi>! وتخيل الأمر زي مسافر طاير من القاهرة لنيويورك بترانزيت في باريس: <strong>وجهتك النهائية (القاهرة ← نيويورك) هي الـ <bdi>IP</bdi> الثابت</strong>، أما <strong>تذكرة كل رحلة على حدة (القاهرة→باريس ثم باريس→نيويورك) فهي الـ <bdi>MAC</bdi> اللي بيتغير عند كل راوتر/مطار!</strong></p>
+<p><span class="deep-tag">ودور الـ Port والـ Specific Address</span> بعد ما الـ <bdi>IP</bdi> يوصل للعمارة (الجهاز) والـ <bdi>MAC</bdi> يوصّله لكل محطة على الطريق، الـ <strong><bdi>Port Address (16-bit)</bdi></strong> هو رقم الشقة اللي بيوصل للبرنامج المحدد (<bdi>Process-to-Process</bdi>: مثلًا <code>a → j</code> في الشكل 23)، والـ <strong><bdi>Specific Address</bdi></strong> (زي <code>user@domain.com</code> أو <code>www.cisco.com</code>) هو الاسم البشري السهل الذي يترجم في النهاية لهذه العناوين.</p>
+<div class="deep-ref">References: Forouzan (5th ed.), Ch. 2 (Sec. 2.4: Addressing — Physical, Logical, Port, Specific); Kurose &amp; Ross (8th ed.), Ch. 6 (Sec. 6.4.1: Link-Layer Addressing and ARP).</div>
+</template>
+<figure>
+<div class="diagram-frame">
+<img alt="Encapsulation headers addressing labels" src="images/lec2_p39_addressing_headers.png"/>
+</div>
+<figcaption>الشكل (21): وظيفة العناوين جوه كل هيدر: <bdi>Physical</bdi> (Timing/Sync Bits) ← <bdi>Data Link</bdi> (Physical MAC) ← <bdi>Network</bdi> (Logical IP) ← <bdi>Transport</bdi> (Process Ports) — المصدر: <bdi>LEC 2</bdi> ص 39 / <bdi>2026</bdi> ص 36</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>4 Addresses in TCP/IP (ص 37)</th><th>Layer</th><th>Scope &amp; Behavior (مهم جدًا للامتحان)</th></tr></thead>
+<tbody>
+<tr><td><strong>1. <bdi>Physical Address (MAC)</bdi></strong></td><td>Data Link (L2)</td><td><div class="en-block">Hop-to-hop delivery inside a LAN; <strong>CHANGES at every router hop</strong>.</div><span class="ar-hint">يتغير مع كل راوتر يعدي عليه الفريم.</span></td></tr>
+<tr><td><strong>2. <bdi>Logical Address (IP)</bdi></strong></td><td>Network (L3)</td><td><div class="en-block">End-to-end delivery across networks; <strong>STAYS CONSTANT</strong> from source to destination.</div><span class="ar-hint">يفضل ثابت من أول المرسل لحد المستقبل النهائي.</span></td></tr>
+<tr><td><strong>3. <bdi>Port Address</bdi></strong></td><td>Transport (L4)</td><td><div class="en-block">Process-to-process delivery (identifies the exact running application/process, e.g., <code>a → j</code>).</div><span class="ar-hint">بيحدد أي برنامج تحديدًا على الجهاز هياخد البيانات (المتصفح ولا الإيميل).</span></td></tr>
+<tr><td><strong>4. <bdi>Specific Address</bdi></strong></td><td>Application (L7)</td><td><div class="en-block">User-friendly addresses (e.g., email address, URL).</div><span class="ar-hint">عناوين سهلة للإنسان زي الإيميل والـ <bdi>URL</bdi>.</span></td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Physical addresses change per hop while Logical addresses stay constant" src="images/lec2_2026_p38_physical_vs_logical.png"/>
+</div>
+<figcaption>الشكل (22): إثبات عملي للفرق بين <bdi>Physical</bdi> و <bdi>Logical</bdi>: العنوان المنطقي <code>A → P</code> ثابت في الـ 3 شبكات، بينما الفيزيائي يتغير عند كل راوتر: <code>10→20</code> في <bdi>LAN 1</bdi>، ثم <code>99→33</code> في <bdi>LAN 2</bdi>، ثم <code>66→95</code> في <bdi>LAN 3</bdi> — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 38 (وانظر <bdi>LEC 2</bdi> ص 40)</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame">
+<img alt="Port addresses a to j" src="images/lec2_2026_p39_port_addresses.png"/>
+</div>
+<figcaption>الشكل (23): دور الـ <bdi>Port Addresses</bdi>: الجهاز <code>A</code> عليه برامج <code>a, b, c</code> والجهاز <code>P</code> عليه <code>j, k</code>؛ طبقة <bdi>Transport</bdi> تضيف <code>a | j</code> عشان توصل للبرنامج <code>j</code> تحديدًا — المصدر: <bdi>Network_lecture_2_2026</bdi>، ص 39</figcaption>
+</figure>
+<div class="callout callout-example">
+<div class="callout-label">💻 PRACTICAL — Finding NIC IP &amp; MAC Address (CMD)</div>
+<ul class="en-list" style="margin-bottom:0;">
+<li><code>ipconfig</code> → shows basic IP info (IP Address, Subnet Mask, Default Gateway).</li>
+<li><code>ipconfig /all</code> → shows detailed info including <strong>Physical Address (MAC)</strong> (e.g., <code>00-20-E0-6B-17-62</code>), DHCP, and DNS servers.</li>
+</ul>
+<span class="ar-hint">لو سألك إزاي تجيب الـ <bdi>MAC Address</bdi> من الويندوز؟ تفتح <bdi>Run → cmd</bdi> وتكتب <code>ipconfig /all</code> وتدور على سطر <bdi>Physical Address</bdi>.</span>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="ipconfig and ipconfig /all output showing Physical Address" src="images/lec2_p41_ipconfig.png"/>
+</div>
+<figcaption>الشكل (24): مخرجات <code>ipconfig</code> و <code>ipconfig /all</code> وإظهار <bdi>Physical Address</bdi> — المصدر: <bdi>LEC 2.pdf</bdi>، ص 41</figcaption>
+</figure>
+</section>
+<!-- ==================== EXPANDED ZATOONA ==================== -->
+
+<section class="topic-section" id="s-lab">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">INTERACTIVE LAB</div>
+<h2>معمل محاكاة انتقال البيانات — <bdi>End-to-End Encapsulation &amp; Flow Control</bdi></h2>
+</div>
+</div>
+<p class="ar-lead">تتبّع رحلة طلب <code>GET /exam.pdf</code> خطوة بخطوة من <strong>Host A</strong> (سرعة <code>100 Mbps</code>) عبر <strong>Router R1</strong> إلى <strong>Host B</strong> (سرعة <code>10 Mbps</code>)، ولاحظ تغيّر الـ <bdi>PDU</bdi> وتبديل الـ <bdi>MAC</bdi> وثبات الـ <bdi>IP</bdi> وتأثير التبديل بين <code>TCP</code> و <code>UDP</code> على الـ <bdi>Flow Control</bdi>.</p>
+<div class="lab-shell" id="lab-lec2">
+<div class="lab-bar">
+<div aria-label="بروتوكول طبقة النقل" class="lab-tabs" role="group">
+<button class="lab-tab active" data-proto="TCP" type="button">TCP (Flow Control + Reliable)</button>
+<button class="lab-tab" data-proto="UDP" type="button">UDP (Connectionless, Fast)</button>
+</div>
+<div class="lab-controls">
+<button class="lab-btn" data-act="prev" type="button">→ السابق</button>
+<button class="lab-btn primary" data-act="next" type="button">التالي ←</button>
+<button class="lab-btn" data-act="play" type="button">▶ تشغيل</button>
+<button class="lab-btn" data-act="reset" type="button">↺ إعادة</button>
+</div>
+</div>
+<div class="lab-steps-rail"></div>
+<div class="lab-stage"></div>
+<div class="pdu-bar-wrap">
+<div class="pdu-bar-label"></div>
+<div class="pdu-blocks"></div>
+</div>
+<div class="lab-inspector">
+<div class="lab-meta-row"></div>
+<p class="lab-explain-en"></p>
+<p class="lab-explain-ar"></p>
+</div>
+</div>
+</section>
+<section class="topic-section" id="s-zatoona">
+<div class="sec-top"><div class="sec-heading-wrap"><h2>الزتونة الموسّعة للمقالي — <bdi>Complete Ready-to-Write English Exam Sheet</bdi></h2></div></div>
+<div class="table-wrap">
+<table>
+<thead><tr><th>OSI Layer</th><th>TCP/IP Layer</th><th>PDU</th><th>Address / Delivery</th><th>Devices</th><th>Key Protocols / Functions</th></tr></thead>
+<tbody>
+<tr><td><strong>7. Application</strong></td><td rowspan="3"><strong>Application</strong></td><td rowspan="3"><code>Data</code></td><td>Specific (URL/Email)</td><td rowspan="4">Host (PC/Server)</td><td>HTTP/S, FTP, SMTP, POP3, DNS, Telnet</td></tr>
+<tr><td><strong>6. Presentation</strong></td><td>—</td><td>Translation, Compression, Encryption (SSL), ASCII/JPG</td></tr>
+<tr><td><strong>5. Session</strong></td><td>—</td><td>Establish/Manage/Terminate orders, Duplex, AuthN/AuthZ</td></tr>
+<tr><td><strong>4. Transport</strong></td><td><strong>Transport</strong></td><td><code>Segment</code></td><td>Port (Process-to-Process)</td><td>TCP, UDP, SCTP; Segmentation, Sequencing, Flow Control</td></tr>
+<tr><td><strong>3. Network</strong></td><td><strong>Internet</strong></td><td><code>Packet</code></td><td>Logical IP (End-to-End, <strong>Constant</strong>)</td><td>Router</td><td>IPv4/v6, RIP, OSPF, ICMP, ARP, RARP</td></tr>
+<tr><td><strong>2. Data Link</strong></td><td rowspan="2"><strong>Network Access</strong></td><td><code>Frame</code></td><td>Physical MAC 48-bit (Hop-to-Hop, <strong>Changes</strong>)</td><td>Switch, Bridge, NIC</td><td>Framing (Header+Trailer), Media Access, Parity, Checksum</td></tr>
+<tr><td><strong>1. Physical</strong></td><td><code>Bits</code></td><td>Timing/Sync Bits</td><td>Hub, Repeater, Cables</td><td>Cable type/length, Bit rate, Voltage levels, H/W interfaces</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-zatoona" style="margin-bottom:0;">
+<div class="callout-label">📝 أهم 10 أسئلة مقالية متوقعة في الامتحان وإجاباتها النموذجية الجاهزة بالإنجليزي</div>
+<ol class="en-list" style="margin-bottom:0;">
+<li><strong>Define Network &amp; Importance of Data Networks:</strong> A group of components or <strong>devices</strong> <strong>connected</strong> together to give the user a certain <strong>service</strong> (application). Data network is a result of <strong>business need</strong>: (1) Easy access &amp; sharing of information, (2) Sharing expensive devices &amp; resources, (3) Modern technologies (IP telephony, Video Conferencing).</li>
+<li><strong>State the 4 main benefits of the OSI Reference Model:</strong> (1) Standardizes network components for multi-vendor development &amp; support, (2) Allows different network H/W &amp; S/W to communicate (solves interoperability), (3) Prevents changes in one layer from affecting other layers, (4) Divides complex communication into smaller parts making it easier to learn &amp; troubleshoot.</li>
+<li><strong>Compare LAN, MAN, and WAN:</strong> <strong>LAN</strong> spans a single building/campus, up to <code>10 Gbps</code> (Ethernet, Fast/Giga/10G Ethernet, ATM); <strong>MAN</strong> interconnects LANs within a city, up to <code>40 Gbps</code> (Metro Ethernet, SONET/SDH); <strong>WAN</strong> interconnects geographically separated LANs, slower <code>155–622 Mbps</code> (Dial-up, ISDN, Leased lines, X.25, DSL, Frame-Relay, ATM).</li>
+<li><strong>Explain the primary responsibilities of the Transport Layer (L4):</strong> Actual mechanism of: (1) Connection establishment, (2) Connection management — Segmentation &amp; Desegmentation, Sequencing (port &amp; sequence numbers), End-to-end check, Error detection &amp; correction, Flow control (matching transfer rate), (3) Connection termination, (4) Protocol selection (TCP vs. UDP).</li>
+<li><strong>Compare TCP vs. UDP:</strong> <strong>TCP</strong> is connection-oriented and reliable (uses acknowledgments, sequencing, flow control, error recovery; higher overhead). <strong>UDP</strong> is connectionless and unreliable (faster, lower overhead; best for real-time/quick traffic).</li>
+<li><strong>Compare Session Layer (L5) vs. Presentation Layer (L6):</strong> <strong>L6 (Presentation)</strong> formats data via Translation, Compression, and Encryption/Decryption (e.g., SSL, ASCII, JPG). <strong>L5 (Session)</strong> gives orders to establish, manage, and terminate sessions, handling Transmission Mode (Simplex/Half/Full-duplex), Authentication, Authorization, and Session Management.</li>
+<li><strong>Explain Logical (IP) vs. Physical (MAC) Addressing &amp; how they behave across routers:</strong> <strong>IP (L3)</strong> provides end-to-end logical addressing across networks and <strong>remains constant</strong> from source to destination. <strong>MAC (L2)</strong> is a 48-bit (12 hex digits) physical address on the NIC for hop-to-hop delivery inside a LAN and <strong>changes at every router hop</strong>.</li>
+<li><strong>Define Encapsulation, Decapsulation &amp; PDU:</strong> <strong>Encapsulation</strong> adds protocol headers (and L2 trailer) as data travels down the sender's stack; <strong>Decapsulation</strong> strips them moving up the receiver's stack. <strong>PDU</strong> is the data form at each layer: <code>Data → Segment → Packet → Frame → Bits</code>.</li>
+<li><strong>Explain how Even Parity Checking and 1's Complement Checksum detect errors:</strong> In <strong>Even Parity</strong>, parity bit = <code>0</code> if count of 1s is even and <code>1</code> if odd; receiver compares parity values. In <strong>Checksum</strong>, sender appends 1's complement of data; receiver sums Data + Checksum and takes 1's complement — if result is <strong>all zeros</strong>, accept frame; otherwise reject.</li>
+<li><strong>Differentiate between IEEE and IETF, and between ARP, RARP, ICMP, and SCTP:</strong> <strong>IEEE</strong> sets telecom/IT/L1–L2 standards (<code>802.3</code> Ethernet, <code>802.11</code> WLAN); <strong>IETF</strong> governs Internet/TCP-IP standards via <strong>RFCs</strong>. <strong>ARP</strong> resolves IP→MAC; <strong>RARP</strong> resolves MAC→IP; <strong>ICMP</strong> handles query/error reporting; <strong>SCTP</strong> supports newer apps like VoIP.</li>
+</ol>
+</div>
+</section>
+<!-- ==================== 18 PARETO EXAM QUESTIONS ==================== -->
+<section class="topic-section" id="s-qa">
+<div class="sec-top"><div class="sec-heading-wrap"><h2>أسئلة المراجعة</h2></div><button class="icon-btn" id="toggle-all-qa" type="button">إظهار كل الإجابات</button></div>
+<div class="qa-head-bar"><span class="qa-group-label">Part A — Multiple Choice</span></div>
+<div class="mcq-card" data-answer="B"><div class="mcq-prompt"><span class="q-badge">Q1</span><span> Which OSI layer is responsible for hop-to-hop delivery, MAC addressing, and adding BOTH a header and a trailer?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) Physical Layer</button><button class="mcq-opt" data-opt="B" type="button">B) Data Link Layer</button><button class="mcq-opt" data-opt="C" type="button">C) Network Layer</button><button class="mcq-opt" data-opt="D" type="button">D) Transport Layer</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: B) Data Link Layer (Layer 2)</strong></div>
+<p>Layer 2 encapsulates the Network Packet into a <strong>Frame</strong> by adding BOTH a <strong>Header</strong> (Source &amp; Destination MAC addresses for hop-to-hop delivery) and a <strong>Trailer</strong> (error-detection bits like FCS/CRC).</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A (Physical)?</strong> Deals only with raw bits, cables, and voltage signals—no headers or addresses.</li>
+<li><strong>Why not C (Network) or D (Transport)?</strong> They add headers only (IP header / TCP-UDP header), never a trailer.</li>
+</ul>
+<span class="ar-hint">طبقة الـ <bdi>Data Link</bdi> هي الطبقة الوحيدة اللي بتضيف <bdi>Header</bdi> (عناوين الـ MAC للقفزة الواحدة) و <bdi>Trailer</bdi> (لاكتشاف الأخطاء) سوا.</span></div></details></div>
+<div class="mcq-card" data-answer="C"><div class="mcq-prompt"><span class="q-badge">Q2</span><span> Which network device operates at Layer 1 and broadcasts incoming bits to all ports without filtering, creating a single collision domain?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) Router</button><button class="mcq-opt" data-opt="B" type="button">B) Switch</button><button class="mcq-opt" data-opt="C" type="button">C) Hub</button><button class="mcq-opt" data-opt="D" type="button">D) Bridge</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: C) Hub</strong></div>
+<p>A <strong>Hub</strong> is a Layer 1 multi-port repeater: it has zero intelligence about MAC or IP addresses, so any electrical bit arriving on one port is blindly repeated out of <strong>all other ports</strong>. As a result, all connected devices compete in a single <strong>Collision Domain</strong>.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not B (Switch) or D (Bridge)?</strong> Both operate at Layer 2 and filter frames using a MAC address table.</li>
+<li><strong>Why not A (Router)?</strong> Operates at Layer 3 and routes packets between different networks using IP addresses.</li>
+</ul>
+<span class="ar-hint">الـ <bdi>Hub</bdi> جهاز L1 بيكرر الإشارة لكل البورتات بدون فلترة؛ أما السويتش والبريدج (L2) فيقرأوا الـ <bdi>MAC</bdi>، والراوتر (L3) يقرأ الـ <bdi>IP</bdi>.</span></div></details></div>
+<div class="mcq-card" data-answer="B"><div class="mcq-prompt"><span class="q-badge">Q3</span><span> A PC sending at 100 Mbps adjusts its sending rate to 10 Mbps so it does not overwhelm a mobile phone. Which OSI layer &amp; function handles this?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) Session Layer — Dialog Control</button><button class="mcq-opt" data-opt="B" type="button">B) Transport Layer — Flow Control</button><button class="mcq-opt" data-opt="C" type="button">C) Network Layer — Routing</button><button class="mcq-opt" data-opt="D" type="button">D) Physical Layer — Bit Rate</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: B) Transport Layer — Flow Control</strong></div>
+<p><strong>Flow Control</strong> (Layer 4) prevents a fast sender (<code>100 Mbps</code> PC) from overflowing the receive buffer of a slower receiver (<code>10 Mbps</code> mobile) by dynamically regulating the transmission rate to match the receiver's capacity.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not D (Physical — Bit Rate)?</strong> Physical bit rate is the hardware speed of a link, not dynamic sender-to-receiver rate negotiation.</li>
+<li><strong>Why not A (Session) or C (Network)?</strong> Session manages login/dialog modes; Network handles IP addressing and path selection.</li>
+</ul>
+<span class="ar-hint">تنظيم سرعة الإرسال حسب قدرة المستقبل (عشان ما يحصلش <bdi>Buffer Overflow</bdi>) ده تعريف الـ <bdi>Flow Control</bdi> في طبقة <bdi>Transport</bdi>.</span></div></details></div>
+<div class="mcq-card" data-answer="C"><div class="mcq-prompt"><span class="q-badge">Q4</span><span> Which protocol finds a physical (MAC) address when only the destination Internet (IP) address is known?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) RARP</button><button class="mcq-opt" data-opt="B" type="button">B) ICMP</button><button class="mcq-opt" data-opt="C" type="button">C) ARP</button><button class="mcq-opt" data-opt="D" type="button">D) OSPF</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: C) ARP (Address Resolution Protocol)</strong></div>
+<p>When a host knows the destination (or next-hop router) <strong>IP address</strong> but needs its <strong>48-bit MAC address</strong> to build the Layer 2 Ethernet frame, it broadcasts an <strong>ARP Request</strong> on the LAN and receives the matching MAC in an ARP Reply.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A (RARP)?</strong> Does the exact opposite: finds an IP address from a known MAC address.</li>
+<li><strong>Why not B (ICMP) or D (OSPF)?</strong> ICMP sends error/diagnostic messages (like Ping); OSPF is a dynamic routing protocol.</li>
+</ul>
+<span class="ar-hint">احفظها ببساطة: <bdi>ARP</bdi> = معاك IP وبتدور على MAC؛ <bdi>RARP</bdi> = العكس (معاك MAC وبتدور على IP).</span></div></details></div>
+<div class="mcq-card" data-answer="B"><div class="mcq-prompt"><span class="q-badge">Q5</span><span> Which layer handles data translation (e.g., ASCII/binary), data compression, and encryption/decryption using SSL?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) Application Layer</button><button class="mcq-opt" data-opt="B" type="button">B) Presentation Layer</button><button class="mcq-opt" data-opt="C" type="button">C) Session Layer</button><button class="mcq-opt" data-opt="D" type="button">D) Transport Layer</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: B) Presentation Layer (Layer 6)</strong></div>
+<p>Layer 6 ensures data is in a usable, secure format before transmission via three core tasks: <strong>Translation</strong> (e.g., text to binary/ASCII), <strong>Data Compression</strong> (reducing bit count), and <strong>Encryption/Decryption</strong> (e.g., <strong>SSL</strong>).</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A (Application)?</strong> Provides user-facing network protocols (HTTP, FTP, SMTP) without handling encoding/encryption formatting.</li>
+<li><strong>Why not C (Session)?</strong> Handles session opening/closing, duplex mode, authentication, and authorization.</li>
+</ul>
+<span class="ar-hint">أول ما تلاقي الثلاثي <strong>Translation + Compression + Encryption (SSL)</strong> تختار <bdi>Presentation Layer</bdi> فورًا.</span></div></details></div>
+<div class="mcq-card" data-answer="B"><div class="mcq-prompt"><span class="q-badge">Q6</span><span> How many bits and hexadecimal digits compose a standard Ethernet MAC address on a NIC?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) 32 bits / 8 hex digits</button><button class="mcq-opt" data-opt="B" type="button">B) 48 bits / 12 hex digits</button><button class="mcq-opt" data-opt="C" type="button">C) 64 bits / 16 hex digits</button><button class="mcq-opt" data-opt="D" type="button">D) 48 bits / 6 hex digits</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: B) 48 bits / 12 hex digits</strong></div>
+<p>Every hexadecimal digit represents <strong>4 bits</strong> (<code>0</code>–<code>F</code>). A standard Ethernet MAC address (e.g., <code>00-B0-D0-63-C2-26</code>) consists of <strong>12 hex digits</strong> → <code>12 × 4 = 48 bits</code> (6 bytes).</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Trap to avoid:</strong> <code>32 bits</code> is an <strong>IPv4 address</strong>, NOT a MAC address! And <code>6</code> is the number of <em>bytes</em>, not hex digits.</li>
+</ul>
+<span class="ar-hint">خلّي بالك من الخلط الشائع: الـ <bdi>IPv4</bdi> طوله 32 بت، أما الـ <bdi>MAC</bdi> فطوله 48 بت (12 خانة هيكسا × 4 بت = 6 بايت).</span></div></details></div>
+<div class="mcq-card" data-answer="B"><div class="mcq-prompt"><span class="q-badge">Q7</span><span> In the Communication Model, between which two elements does data exist as a "Signal" rather than a "Message"?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) Message Source and Encoder</button><button class="mcq-opt" data-opt="B" type="button">B) Encoder and Decoder</button><button class="mcq-opt" data-opt="C" type="button">C) Decoder and Message Destination</button><button class="mcq-opt" data-opt="D" type="button">D) Transmitter and Message Source</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: B) Encoder and Decoder</strong></div>
+<p>Trace the exact data transformation in the Communication Model:<br/>
+<code>Source —(Message)→ Encoder —(Signal)→ Transmitter → Channel → Receiver —(Signal)→ Decoder —(Message)→ Destination</code>.<br/>
+    The <strong>Encoder</strong> converts the Message into a Signal, and the <strong>Decoder</strong> converts that Signal back into the original Message.</p>
+<span class="ar-hint">الـ <bdi>Signal</bdi> بتظهر بس في المسافة اللي بين الـ <bdi>Encoder</bdi> والـ <bdi>Decoder</bdi> (مرورًا بالمرسل والقناة والمستقبل).</span></div></details></div>
+<div class="mcq-card" data-answer="C"><div class="mcq-prompt"><span class="q-badge">Q8</span><span> Which organization develops Ethernet (802.3) and WLAN (802.11) standards, and which governs TCP/IP via RFCs?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) IETF (802.3/802.11) &amp; IEEE (RFCs)</button><button class="mcq-opt" data-opt="B" type="button">B) ISO (802.3) &amp; IETF (802.11)</button><button class="mcq-opt" data-opt="C" type="button">C) IEEE (802.3/802.11) &amp; IETF (RFCs)</button><button class="mcq-opt" data-opt="D" type="button">D) ITU (802.3) &amp; IEEE (RFCs)</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: C) IEEE (802.3/802.11) &amp; IETF (RFCs)</strong></div>
+<p><strong>IEEE</strong> (Institute of Electrical and Electronics Engineers) defines physical and link-layer standards such as <code>802.3</code> (Ethernet) and <code>802.11</code> (Wi-Fi/WLAN). <strong>IETF</strong> (Internet Engineering Task Force) governs Internet and TCP/IP protocol standards (TCP, IP, HTTP, FTP) published as <strong>RFCs (Request for Comments)</strong>.</p>
+<span class="ar-hint">اربطها دايمًا: أرقام <code>802.x</code> (كابلات وواي فاي) ← <strong>IEEE</strong>؛ مستندات <code>RFC</code> وبروتوكولات الإنترنت ← <strong>IETF</strong>.</span></div></details></div>
+<div class="mcq-card" data-answer="C"><div class="mcq-prompt"><span class="q-badge">Q9</span><span> What is the correct order of PDUs during Encapsulation from Application down to Physical?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) Data → Packet → Segment → Frame → Bits</button><button class="mcq-opt" data-opt="B" type="button">B) Data → Segment → Frame → Packet → Bits</button><button class="mcq-opt" data-opt="C" type="button">C) Data → Segment → Packet → Frame → Bits</button><button class="mcq-opt" data-opt="D" type="button">D) Bits → Frame → Packet → Segment → Data</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: C) Data → Segment → Packet → Frame → Bits</strong></div>
+<p>During <strong>Encapsulation</strong> (top-to-bottom at the sender):<br/>
+    Application = <code>Data</code> → Transport = <code>Segment</code> → Network/Internet = <code>Packet</code> → Data Link = <code>Frame</code> → Physical = <code>Bits</code>.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not D?</strong> Option D is the reverse order (<strong>Decapsulation</strong> at the receiver, bottom-to-top).</li>
+<li><strong>Why not A or B?</strong> Packet always comes <em>after</em> Segment and <em>before</em> Frame.</li>
+</ul>
+<span class="ar-hint">احفظ الترتيب من فوق لتحت بجملة سهلة: <strong>D-S-P-F-B</strong> (Data → Segment → Packet → Frame → Bits).</span></div></details></div>
+<div class="mcq-card" data-answer="B"><div class="mcq-prompt"><span class="q-badge">Q10</span><span> As an IP packet crosses from an Ethernet LAN to a Satellite link and then a Wireless LAN via two routers, what happens to the Frame headers and the IP packet?</span></div><div class="mcq-choices"><button class="mcq-opt" data-opt="A" type="button">A) Both IP packet and Frame headers stay identical</button><button class="mcq-opt" data-opt="B" type="button">B) Frame headers/trailers change at each link while the IP packet remains unchanged</button><button class="mcq-opt" data-opt="C" type="button">C) IP addresses change at each link while Frame headers stay identical</button><button class="mcq-opt" data-opt="D" type="button">D) Routers strip TCP headers and rebuild them at every link</button></div><details><summary>الإجابة ▾</summary><div class="qa-answer"><div class="en-block"><strong>Correct: B) Frame headers/trailers change at each link while the IP packet remains unchanged</strong></div>
+<p>Data Link framing is <strong>medium-dependent</strong>: Ethernet, Satellite, and Wi-Fi each require completely different Layer 2 frame formats and MAC headers. Therefore, each router strips the incoming frame (decapsulates L2), inspects the unchanged <strong>IP Packet</strong> (L3), and wraps it in a brand-new L2 frame suited for the next medium.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not C or D?</strong> End-to-end IP addresses stay constant, and routers never touch or rebuild Layer 4 TCP headers.</li>
+</ul>
+<span class="ar-hint">الراوتر بيفك ظرف الـ <bdi>Frame</bdi> القديم ويلبس نفس الـ <bdi>IP Packet</bdi> ظرف <bdi>Frame</bdi> جديد مناسب للكابل أو الوايرلس اللي بعده.</span></div></details></div>
+<div class="qa-head-bar"><span class="qa-group-label">Part B — Essay &amp; Comparison</span></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q11</span><span class="qa-q-body">Why did the networking industry face an interoperability problem in the mid-1980s, and how does the OSI layered model solve it?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer:</strong></div>
+<ol class="en-list">
+<li><strong>The Mid-1980s Problem:</strong> Early networking vendors built proprietary hardware and software standards (each company used its own closed architecture), making multi-vendor networks <strong>incompatible</strong> and unable to communicate.</li>
+<li><strong>How OSI-RM Solved It (4 Key Benefits):</strong>
+<br/>• <strong>Standardizes</strong> network components to allow multi-vendor development and support.
+        <br/>• Enables <strong>different hardware and software</strong> types to communicate openly.
+        <br/>• <strong>Isolates layers</strong> via clear interfaces so changes in one layer do not break other layers.
+        <br/>• <strong>Divides complex communication</strong> into 7 smaller parts, simplifying learning and troubleshooting.</li>
+</ol>
+<span class="ar-hint">النقطتين اللي لازم تكتبهم في السؤال ده: سبب المشكلة (معايير مغلقة غير متوافقة بين الشركات) + الأربع فوايد بتوع <bdi>OSI</bdi> اللي حلّوها.</span></div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q12</span><span class="qa-q-body">Differentiate clearly between the Session Layer (L5) and Transport Layer (L4) regarding connection management and their distinct sub-functions.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Session (L5) vs. Transport (L4):</strong></div>
+<ol class="en-list">
+<li><strong>Session Layer (Layer 5) — Gives Orders &amp; Controls Dialog:</strong>
+<br/>• Ensures all prerequisites for opening a session exist and <strong>gives orders</strong> for session establishment, management, and termination.
+        <br/>• Handles <strong>Transmission Mode</strong> (Simplex, Half-duplex, Full-duplex), <strong>Authentication</strong> (login), <strong>Authorization</strong> (permissions), and <strong>Session Management</strong>.</li>
+<li><strong>Transport Layer (Layer 4) — Executes the Actual Mechanism:</strong>
+<br/>• Performs the <strong>actual mechanism</strong> of connection establishment, management, and termination.
+        <br/>• Executes <strong>Segmentation &amp; Desegmentation</strong>, <strong>Sequencing</strong> (using Port &amp; Sequence numbers), <strong>End-to-End Check</strong>, <strong>Error Detection &amp; Correction</strong>, <strong>Flow Control</strong>, and chooses <strong>TCP</strong> (reliable, connection-oriented) vs. <strong>UDP</strong> (unreliable, connectionless).</li>
+</ol>
+<span class="ar-hint">الكلمة المفتاحية في الفرق: <strong>Session = Give Orders</strong> (بتنظم الحوار والصلاحيات)، أما <strong>Transport = Actual Mechanism</strong> (التنفيذ الفعلي للتقطيع والترتيب والتدفق).</span></div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q13</span><span class="qa-q-body">Why do networks need BOTH Logical (IP) and Physical (MAC) addresses—plus Port addresses? Explain the role of each.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Why All Three Addresses Are Essential:</strong></div>
+<ol class="en-list">
+<li><strong>Logical Address — IP (Layer 3):</strong> Hierarchical address enabling <strong>end-to-end delivery</strong> and routing across different networks. It <strong>stays constant</strong> from original sender to final destination. <em>(Without IP, flat MAC addresses could not scale for global Internet routing.)</em></li>
+<li><strong>Physical Address — MAC (Layer 2):</strong> Flat 48-bit (12 hex digits) address burned on the NIC for <strong>hop-to-hop delivery</strong> inside a local link/LAN. It <strong>changes at every router</strong> as the frame moves from one network to the next.</li>
+<li><strong>Port Address (Layer 4):</strong> Identifies the specific running application/process (<strong>process-to-process delivery</strong>), allowing one host to run web browsing, email, and file transfers simultaneously without mixing their data.</li>
+</ol>
+<span class="ar-hint">الخلاصة: <strong>IP</strong> يوصل للجهاز النهائي عبر الشبكات (ثابت)، <strong>MAC</strong> يوصّل لكل قفزة/راوتر (بيتغير)، و <strong>Port</strong> يوصّل للبرنامج المحدد جوه الجهاز.</span></div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q14</span><span class="qa-q-body">Compare OSI (7 layers) and TCP/IP (4 layers): show how the layers map to each other and identify where the key parallels lie.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — OSI (7 Layers) vs. TCP/IP (4 Layers):</strong></div>
+<div class="table-wrap" style="margin:8px 0;">
+<table>
+<thead><tr><th>OSI Model (7 Layers)</th><th>TCP/IP Model (4 Layers)</th><th>Mapping Note</th></tr></thead>
+<tbody>
+<tr><td>7. Application / 6. Presentation / 5. Session</td><td><strong>Application</strong></td><td>Top 3 OSI layers merged into 1 TCP/IP layer</td></tr>
+<tr><td>4. Transport</td><td><strong>Transport</strong></td><td><strong>Key parallel</strong> (1-to-1 match: TCP/UDP)</td></tr>
+<tr><td>3. Network</td><td><strong>Internet</strong></td><td><strong>Key parallel</strong> (1-to-1 match: IP/Routing)</td></tr>
+<tr><td>2. Data Link / 1. Physical</td><td><strong>Network Access</strong></td><td>Bottom 2 OSI layers merged into 1 TCP/IP layer</td></tr>
+</tbody>
+</table>
+</div>
+<div class="en-block"><strong>Key Parallels:</strong> Both models align most directly at the <strong>Transport</strong> and <strong>Network / Internet</strong> layers.</div></div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q15</span><span class="qa-q-body">List the 5 factors to consider when selecting network transmission media, and compare Copper, Fiber Optics, and Wireless signal types.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer:</strong></div>
+<p><strong>1) Five Media Selection Considerations:</strong> (1) <strong>Distance</strong> the medium can carry the signal, (2) <strong>Environment</strong> it operates in (e.g., interference/weather), (3) Required <strong>Bandwidth</strong>, (4) <strong>Cost of medium and installation</strong>, (5) <strong>Cost of connectors and equipment</strong>.</p>
+<p><strong>2) Comparison of Signal Types:</strong></p>
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>Metallic Wires (Copper):</strong> Encodes bits into patterns of <strong>electrical impulses</strong>.</li>
+<li><strong>Fiber Optics:</strong> Encodes bits into <strong>pulses of light</strong> (infrared or visible light ranges).</li>
+<li><strong>Wireless:</strong> Encodes bits into patterns of <strong>electromagnetic waves</strong>.</li>
+</ul></div></details></div>
+<div class="qa-head-bar"><span class="qa-group-label">Part C — Applied Problems</span></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q16</span><span class="qa-q-body"><strong>[Multi-Hop IP/MAC Trace]</strong> Host A (<code>192.168.10.10 / AAA</code>) sends a packet to Host D (<code>192.168.20.20 / DDD</code>) through Router R1 (left port B: <code>192.168.10.1 / BBB</code>, right port C: <code>192.168.20.1 / CCC</code>). Write Src IP, Dst IP, Src MAC, and Dst MAC for Hop 1 (A→B) and Hop 2 (C→D), and explain how A learns BBB.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<ol class="en-list">
+<li><strong>Step 1 — Check Destination Network:</strong> Host A (<code>192.168.10.10</code>) compares its network with Host D (<code>192.168.20.20</code>). They are on <strong>different networks</strong>, so A cannot send the frame directly to D; it must forward the packet to its <strong>Default Gateway</strong> (Router R1's port B: <code>192.168.10.1</code>).</li>
+<li><strong>Step 2 — How Host A Learns MAC <code>BBB</code> (ARP):</strong> Host A knows R1's IP (<code>192.168.10.1</code>) but needs its MAC. A broadcasts an <strong>ARP Request</strong> on LAN 1 asking "Who has <code>192.168.10.1</code>?"; Port B replies with an <strong>ARP Reply</strong> giving MAC <code>BBB</code>.</li>
+<li><strong>Step 3 — Hop 1 (A → B):</strong> Packet keeps end-to-end IPs (<code>192.168.10.10 → 192.168.20.20</code>); Frame uses local MACs (<code>AAA → BBB</code>).</li>
+<li><strong>Step 4 — At Router R1 &amp; Hop 2 (C → D):</strong> R1 strips the incoming L2 frame, reads Dest IP (<code>192.168.20.20</code>), sees it belongs to LAN 2 on port C, and builds a <strong>new L2 frame</strong> with Source MAC = <code>CCC</code> and Dest MAC = <code>DDD</code> (obtained via ARP if not cached), while keeping Src/Dst IP <strong>completely unchanged</strong>.</li>
+</ol>
+<div class="table-wrap" style="margin:8px 0 4px;">
+<table>
+<thead><tr><th>Hop</th><th>Source IP</th><th>Destination IP</th><th>Source MAC</th><th>Destination MAC</th></tr></thead>
+<tbody>
+<tr><td><strong>Hop 1 (A → B)</strong></td><td><code>192.168.10.10</code></td><td><code>192.168.20.20</code></td><td><code>AAA</code></td><td><code>BBB</code></td></tr>
+<tr><td><strong>Hop 2 (C → D)</strong></td><td><code>192.168.10.10</code></td><td><code>192.168.20.20</code></td><td><code>CCC</code></td><td><code>DDD</code></td></tr>
+</tbody>
+</table>
+</div>
+<span class="ar-hint">القاعدة الثابتة في أي مسألة تتبع: الـ <strong>IP</strong> (الأول والأخير) ما بيتغيرش أبدًا، والـ <strong>MAC</strong> بيتبدل عند كل راوتر بعنوان البورت اللي خارج منه للبورت اللي داخل عليه.</span></div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q17</span><span class="qa-q-body"><strong>[Checksum with Error]</strong> Sender transmits Data = <code>010011100101</code> and Checksum = <code>101100011010</code>. Suppose noise flips the <strong>rightmost bit</strong> of Data so Receiver gets <code>010011100100</code>. Perform the Receiver's 1's complement check step by step: will it accept or discard the frame?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<ol class="en-list">
+<li><strong>Step 1 — Understand What Arrived:</strong> Original Data was <code>010011100101</code>, so Sender computed 1's Complement Checksum = <code>101100011010</code>. Noise flipped the last bit of Data from <code>1</code> to <code>0</code>, so Receiver receives <code>010011100100</code>.</li>
+<li><strong>Step 2 — Receiver Binary Addition (Received Data + Checksum):</strong>
+<pre><code>  Received Data : 010011100100
++ Checksum      : 101100011010
+------------------------------
+  Sum           : 111111111110</code></pre>
+</li>
+<li><strong>Step 3 — Take 1's Complement of the Sum (flip every 0↔1):</strong>
+<code>111111111110</code> → <code>000000000001</code>.</li>
+<li><strong>Step 4 — Decision:</strong> For a valid frame, the final result MUST be <strong>all zeros</strong> (<code>000000000000</code>). Because a <code>1</code> remains, an error is proven → <strong>Receiver DISCARDS the frame</strong>.</li>
+</ol>
+<span class="ar-hint">لو مفيش خطأ كان المجموع طلع كله وحايد ومقلوبه كله أصفار؛ ظهور أي <code>1</code> في النتيجة النهائية معناه حصل تلف في الطريق والفريم يترفض فورًا.</span></div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q18</span><span class="qa-q-body"><strong>[Parity &amp; Limitation]</strong> Given bit stream <code>10110011</code>: (a) Find the Even Parity bit. (b) If noise flips <strong>two bits</strong> simultaneously during transmission, will Even Parity detect the error? Why?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<ol class="en-list">
+<li><strong>Part (a) — Computing Even Parity Bit:</strong>
+<br/>Count the <code>1</code>s in <code>10110011</code> → positions 1, 3, 4, 7, 8 → total = <strong>5 ones (odd)</strong>.
+        <br/>Rule for Even Parity: if count of 1s is odd, set <strong>Parity Bit = <code>1</code></strong> so the transmitted frame (<code>10110011<b>1</b></code>) contains <strong>6 ones (even)</strong>.</li>
+<li><strong>Part (b) — Concrete Proof Why 2-Bit Error Escapes Detection:</strong>
+<br/>Suppose noise flips the first two bits of <code>101100111</code> (changing <code>10...</code> to <code>01...</code>) → Receiver gets <code>011100111</code>.
+        <br/>Count the <code>1</code>s at Receiver = <strong>6 ones (still even!)</strong> → Parity check passes and Receiver <strong>falsely accepts the corrupted frame</strong>.
+        <br/><em>Conclusion:</em> Single-bit parity detects any <strong>odd</strong> number of bit errors (1, 3, 5…), but <strong>cannot detect any even</strong> number of bit errors (2, 4…).</li>
+</ol>
+<span class="ar-hint">لما بتّين يتقلبوا سوا، عدد الوحايد يا إما يفضل زي ما هو يا يزيد/ينقص بـ 2 — يعني يفضل زوجي، فالـ <bdi>Parity</bdi> يتخدع وما يكشفش الخطأ.</span></div></details></div>
+</section>
+<!-- ==================== PAGE COVERAGE TABLE ==================== -->
+<nav aria-label="التنقل بين المحاضرات" class="page-nav">
+<a class="nav-btn" href="index.html">→ السابق: الفهرس الرئيسي</a>
+<a class="nav-btn" href="lecture-03-application-layer.html">التالي: المحاضرة 3 (Application Layer) ←</a>
+</nav>
+</main>
+</div>
+<button aria-label="العودة للأعلى" class="back-to-top" id="back-to-top" type="button">↑</button>
+</body>
+</html>
