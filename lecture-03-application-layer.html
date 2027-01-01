@@ -2,24 +2,34 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><link href="assets/logo/symbol-blue.png" rel="icon" type="image/png"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>المحاضرة 3: Application Layer — ملخص شبكات الحاسب</title>
+<title>MindCoders | المحاضرة 3: Application Layer — ملخص شبكات الحاسب</title>
 <link href="style.css" rel="stylesheet"/>
 <script defer="" src="script.js"></script>
 <script defer="" src="labs.js"></script></head>
-<body>
+<body><!-- CLEAR MINDCODERS BLUE NEURAL WATERMARK -->
+<svg aria-hidden="true" id="mc-watermark" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="210" id="mc-wm-pattern" patternUnits="userSpaceOnUse" width="210">
+<g transform="rotate(-14 105 105)">
+<image height="100" href="assets/logo/symbol-blue.png" preserveAspectRatio="xMidYMid meet" width="100" x="55" y="55"/>
+</g>
+</pattern>
+</defs>
+<rect fill="url(#mc-wm-pattern)" height="100%" width="100%"></rect>
+</svg>
 <div class="read-progress"></div>
 <!-- Glassmorphic Topbar -->
 <header class="topbar">
 <div class="topbar-start">
 <button aria-label="فتح الفهرس" class="icon-btn menu-toggle" id="menu-toggle" type="button">☰</button>
-<a class="brand" href="index.html">
-<span class="brand-dot">N</span>
-<span class="brand-text">Networks Study Hub</span>
+<a class="brand" href="index.html" title="MindCoders — CSC214 Study Guide">
+<img alt="MindCoders Logo" class="brand-logo" src="assets/logo/full-logo.png"/>
 </a>
 <nav aria-label="المحاضرات" class="nav-links">
 <a class="nav-link" href="index.html">الرئيسية</a>
+<a class="nav-link" href="lecture-01-introduction.html">المحاضرة 1</a>
 <a class="nav-link" href="lecture-02-network-fundamentals-and-models.html">المحاضرة 2</a>
 <a class="nav-link active" href="lecture-03-application-layer.html">المحاضرة 3</a>
 </nav>
@@ -30,7 +40,7 @@
 <button class="mode-opt" data-mode="en-only" type="button">حفظ EN فقط</button>
 </div>
 <button aria-label="طباعة" class="icon-btn" id="print-btn" title="طباعة أو حفظ PDF" type="button">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
 </button>
 <button aria-label="تبديل الوضع الليلي" class="icon-btn" id="theme-toggle" type="button"></button>
 </div>
@@ -57,6 +67,7 @@
 <nav>
 <ul class="toc-list">
 <li><a href="index.html">🏠 الفهرس الرئيسي</a></li>
+<li><a href="lecture-01-introduction.html">📙 المحاضرة 1: Introduction &amp; Firewalls</a></li>
 <li><a href="lecture-02-network-fundamentals-and-models.html">📘 المحاضرة 2: Fundamentals &amp; Models</a></li>
 <li><a class="active" href="lecture-03-application-layer.html">📗 المحاضرة 3: Application Layer</a></li>
 </ul>
@@ -68,18 +79,30 @@
 <div class="page-wrapper">
 <main class="doc-sheet">
 <!-- Hero Banner -->
-<header class="doc-hero">
-<span class="hero-kicker">Lecture 3 · Application Layer</span>
-<h1><bdi>Application Layer Protocols &amp; Services</bdi></h1>
+<header class="doc-hero"><img alt="" aria-hidden="true" class="hero-bg-symbol" src="assets/logo/symbol.png"/><div class="hero-top-row"><img alt="MindCoders" class="hero-brand-logo" src="assets/logo/full-logo.png"/><span class="hero-sep"></span><span class="hero-kicker">Lecture 3 · Application Layer</span><span class="hero-lec-badge">Lecture 03</span></div>
+
+<h1><bdi>Application Layer Protocols &amp; Services</bdi></h1><div class="hero-rule"></div>
 <p class="hero-sub">ملخص سريع بصياغة إنجليزي جاهزة للمقالي + سطر فهم بالعامية. اضغط <strong>شرح تفصيلي</strong> بجانب أي عنوان لفتح نافذة الشرح الأكاديمي العائمة (Why → What → How + المراجع).</p>
 <div class="hero-meta">
 <span class="pill">📄 <bdi>Lec#3 Application Layer.pdf.pdf</bdi> (32 ص)</span>
 <span class="pill">🎓 6 نوافذ شرح تفصيلي عائمة</span>
 </div>
-</header>
+<div class="hero-links-row no-print">
+<div class="mc-social-group">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+<a class="mc-designer-badge" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon">in</span>
+<span class="mc-designer-meta">
+<span class="mc-designer-kicker">Designed by</span>
+<span class="mc-designer-name">Abdullah Elkholy <span class="mc-designer-role">• Level 2 • Head of TAT at MindCoders</span></span>
+</span>
+</a>
+</div></header>
 <!-- ==================== SECTION 01 ==================== -->
 <section class="topic-section" id="s1">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 01 <span class="dot-sep">·</span> Lec#3 ص 1–7</div><h2><bdi>Application Layer: OSI vs. TCP/IP &amp; Core Protocols</bdi></h2></div><button class="deep-btn" data-deep="deep-s1" data-title="لماذا يختار كل بروتوكول TCP أو UDP؟ وما العلاقة بين Application و Socket؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 01 <span class="dot-sep">·</span> Lec#3 ص 1–7</div><h2><bdi>Application Layer: OSI vs. TCP/IP &amp; Core Protocols</bdi></h2></div><button class="deep-btn" data-deep="deep-s1" data-title="لماذا يختار كل بروتوكول TCP أو UDP؟ وما العلاقة بين Application و Socket؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s1">
 <p><span class="deep-tag">لماذا؟ Why</span> كل الطبقات السفلية (<bdi>Data Flow Layers: L1–L4</bdi>) مهمتها بس نقل البايتات بأمان من باب لآخر؛ لكنها ما تفهمش "إيه معنى البايتات دي؟ هل ده طلب صفحة ويب ولا إيميل ولا استعلام اسم نطاق؟". هنا يأتي دور <strong><bdi>Application Layer Protocol</bdi></strong> ليحدد بدقة 4 أشياء: (1) أنواع الرسائل (<bdi>Request vs. Response</bdi>)، (2) صيغة الرسالة وحقولها (<bdi>Message Syntax</bdi>)، (3) معنى كل حقل (<bdi>Semantics</bdi>)، و(4) متى وكيف يرد كل طرف.</p>
 <p><span class="deep-tag">كيف تتخاطب التطبيقات؟ How Sockets Work</span> عمليًا جوه نظام التشغيل، البرنامج ما بيتعاملش مع كارت الشبكة مباشرةً؛ بيفتح <strong><bdi>Socket</bdi></strong> (وهو مزيج <code>IP Address + Transport Port Number</code>) كأنه الباب اللي بيدفع منه البيانات لطبقة <bdi>Transport</bdi>. ولأن كل تطبيق له متطلبات مختلفة: البروتوكولات اللي مينفعش يضيع فيها حرف واحد (زي <code>HTTP</code>، <code>FTP</code>، <code>SMTP</code>، <code>POP3</code>) بتختار <strong><bdi>TCP</bdi></strong>، بينما الاستعلامات الخفيفة السريعة (زي <code>DHCP</code> على <code>UDP 67/68</code> واستعلامات <code>DNS</code> العادية على <code>UDP 53</code>) بتختار <strong><bdi>UDP</bdi></strong> لتجنب تأخير الـ <bdi>TCP Handshake</bdi> (و <code>DNS</code> يستخدم <code>TCP 53</code> فقط في الردود الضخمة أو <bdi>Zone Transfers</bdi>).</p>
@@ -107,7 +130,7 @@
 <tr><td><strong><bdi>DNS</bdi></strong><br/><small>Domain Name System</small></td><td><code>TCP / UDP 53</code></td><td><div class="en-block">Translates domain names (e.g., <code>cisco.com</code>) into IP addresses.</div><span class="ar-hint">بيحوّل اسم الموقع لـ <bdi>IP</bdi>.</span></td></tr>
 <tr><td><strong><bdi>DHCP</bdi></strong><br/><small>Dynamic Host Config</small></td><td><code>UDP</code> Client <code>68</code>, Server <code>67</code></td><td><div class="en-block">Dynamically assigns (leases) IP addresses to be re-used when no longer needed.</div><span class="ar-hint">بيوزّع عناوين <bdi>IP</bdi> تلقائيًا للأجهزة.</span></td></tr>
 <tr><td><strong><bdi>HTTP</bdi></strong><br/><small>Hypertext Transfer</small></td><td><code>TCP 80, 8080</code></td><td><div class="en-block">Rules for exchanging text, graphics, sound, video &amp; multimedia on the WWW.</div><span class="ar-hint">تصفح مواقع الويب.</span></td></tr>
-<tr><td><strong><bdi>SMTP / POP / IMAP</bdi></strong></td><td>SMTP <code>25</code> | POP <code>TCP 110</code></td><td><div class="en-block">SMTP sends email; POP &amp; IMAP retrieve email.</div><span class="ar-hint">إرسال واستقبال الإيميلات.</span></td></tr>
+<tr><td><strong><bdi>SMTP / POP / IMAP</bdi></strong></td><td>SMTP Port <code>25</code> (<code>TCP</code> [إضافة]) | POP <code>TCP 110</code></td><td><div class="en-block">SMTP sends email; POP &amp; IMAP retrieve email.</div><span class="ar-hint">إرسال واستقبال الإيميلات.</span></td></tr>
 <tr><td><strong><bdi>FTP / TFTP / SMB</bdi></strong></td><td>FTP <code>TCP 21</code> (ctrl) &amp; <code>20</code> (data)</td><td><div class="en-block">File transfer (FTP/TFTP) &amp; long-term file/printer sharing (SMB).</div><span class="ar-hint">نقل ومشاركة الملفات والطابعات.</span></td></tr>
 <tr><td><strong><bdi>Telnet / P2P</bdi></strong></td><td>—</td><td><div class="en-block">Telnet: remote login; P2P: decentralized file sharing.</div><span class="ar-hint">دخول عن بُعد ومشاركة ملفات ند لند.</span></td></tr>
 </tbody>
@@ -116,7 +139,7 @@
 </section>
 <!-- ==================== SECTION 02 ==================== -->
 <section class="topic-section" id="s2">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 02 <span class="dot-sep">·</span> Lec#3 ص 8–12</div><h2><bdi>Client-Server Model vs. Peer-to-Peer (P2P)</bdi></h2></div><button class="deep-btn" data-deep="deep-s2" data-title="المفاضلة المعمارية بين Client-Server و P2P (مشكلة عنق الزجاجة والـ Self-Scalability)" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 02 <span class="dot-sep">·</span> Lec#3 ص 8–12</div><h2><bdi>Client-Server Model vs. Peer-to-Peer (P2P)</bdi></h2></div><button class="deep-btn" data-deep="deep-s2" data-title="المفاضلة المعمارية بين Client-Server و P2P (مشكلة عنق الزجاجة والـ Self-Scalability)" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s2">
 <p><span class="deep-tag">لماذا يوجد نموذجان؟ Why</span> تخيّل إنك عايز توزع ملف حجمه <code>5 GB</code> على مليون مستخدم في نفس اللحظة! في معمارية <strong><bdi>Client-Server</bdi></strong>، كل الطلبات بتتجه نحو سيرفر واحد (أو <bdi>Data Center</bdi>)؛ فكل ما زاد عدد العملاء <code>N</code>، الحمل وسعة الرفع (<bdi>Upload Bandwidth</bdi>) على السيرفر بيزيدوا خطيًا لحد ما يحصل <strong><bdi>Server Bottleneck</bdi></strong> وتكلفة السيرفرات تبقى ضخمة. لكن ميزته الذهبية هي <strong>الإدارة المركزية (<bdi>Centralized Security, Backup, Always-On Static IP</bdi>)</strong> — وده ضروري جدًا للبنوك ومواقع الويب وقواعد البيانات.</p>
 <p><span class="deep-tag">كيف يحل P2P مشكلة التوسع؟ Self-Scalability</span> في معمارية <strong><bdi>Peer-to-Peer (P2P)</bdi></strong> زي <code>BitTorrent</code>، مفيش سيرفر مركزي يشيل كل الرفع؛ الملف بيتقسم لأجزاء (<bdi>Chunks</bdi>)، وبمجرد ما <code>Peer A</code> يحمّل أول جزء يبدأ فورًا يرفعه لـ <code>Peer B</code>! يعني كل مستخدم جديد بيزود الطلب <strong>لكنه في نفس الوقت يضيف قدرة رفع جديدة للشبكة (<bdi>Self-Scalability</bdi>)</strong>. لكن التحدي في P2P هو: <em>"إزاي أعرف مين من المليون جهاز معاه الملف اللي بدور عليه؟"</em> — وهنا ظهر <strong><bdi>Hybrid P2P</bdi></strong> اللي بيستخدم <strong><bdi>Index Server</bdi></strong> خفيف يحتفظ بس بدليل أماكن الملفات (Metadata)، بينما نقل الملف الفعلي يتم مباشرةً بين الأنداد (<bdi>Peer ↔ Peer</bdi>).</p>
@@ -139,7 +162,7 @@
 <tr>
 <td><strong>P2P Apps &amp; Hybrid</strong></td>
 <td><div class="en-block">Web browsers/servers, Email servers, FTP servers.</div></td>
-<td><div class="en-block">Same device acts as client &amp; server in the <strong>same communication</strong> (e.g., Instant Messaging). <strong>Hybrid P2P</strong> uses an <strong>index server</strong> to locate resources on other peers.<br/>Examples: <code>BitTorrent</code>, <code>Direct Connect</code>, <code>eDonkey</code>, <code>Freenet</code>.</div></td>
+<td><div class="en-block">• <strong>P2P Application (ص 11):</strong> Allows a device to act as both client &amp; server within the <strong>same communication</strong> (e.g., Instant Messaging).<br/>• <strong>Hybrid P2P (ص 11):</strong> Some P2P apps use a hybrid system where each peer accesses an <strong>index server</strong> to get the location of a resource stored on another peer.<br/>• <strong>Common P2P Networks (ص 12 — أمثلة عامة لشبكات P2P):</strong> <code>BitTorrent</code>, <code>Direct Connect</code>, <code>eDonkey</code>, <code>Freenet</code>.</div></td>
 </tr>
 </tbody>
 </table>
@@ -159,7 +182,7 @@
 </section>
 <!-- ==================== SECTION 03 ==================== -->
 <section class="topic-section" id="s3">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 03 <span class="dot-sep">·</span> Lec#3 ص 13–17</div><h2><bdi>Web Protocols: HTTP, HTTPS, HTML &amp; URL</bdi></h2></div><button class="deep-btn" data-deep="deep-s3" data-title="ماذا يحدث في أجزاء من الثانية عند ضغط Enter على URL؟ ولماذا HTTP Stateless وغير آمن؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 03 <span class="dot-sep">·</span> Lec#3 ص 13–17</div><h2><bdi>Web Protocols: HTTP, HTTPS, HTML &amp; URL</bdi></h2></div><button class="deep-btn" data-deep="deep-s3" data-title="ماذا يحدث في أجزاء من الثانية عند ضغط Enter على URL؟ ولماذا HTTP Stateless وغير آمن؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s3">
 <p><span class="deep-tag">المشهد الحقيقي End-to-End Scene</span> لما تكتب <code>http://www.cisco.com/index.html</code> وتضغط Enter، الـ <bdi>Browser</bdi> بينفذ سيمفونية متسلسلة عبر الطبقات: (1) يفك الـ <bdi>URL</bdi> لـ <code>Scheme + Host + Path</code>، (2) يستدعي <bdi>DNS (UDP 53)</bdi> لتحويل <code>www.cisco.com</code> إلى <bdi>IP</bdi>، (3) يفتح اتصال <strong><bdi>TCP (3-Way Handshake)</bdi></strong> على بورت <code>80</code> لضمان عدم ضياع أي بايت من كود الصفحة، (4) يرسل رسالة <code>GET /index.html HTTP/1.1</code>، (5) يرد السيرفر بـ <code>HTTP/1.1 200 OK</code> مع هيدرات مثل <code>Content-Type: text/html</code> و <code>Content-Length</code> ثم جسم الـ <bdi>HTML</bdi>، (6) يبني المتصفح شجرة الـ <bdi>DOM</bdi> ويرسل طلبات <code>GET</code> إضافية لأي صور أو ملفات CSS داخل الصفحة.</p>
 <p><span class="deep-tag">لماذا صُمم HTTP كـ Stateless Protocol؟</span> السيرفر مش بيحتفظ في الـ RAM بتفاصيل كل طلب سابق من ملايين الزوار، لأن تخزين حالة كل مستخدم كان هيدمّر أداء السيرفر (<bdi>Scalability</bdi>) — ولما التطبيقات الحديثة احتاجت تفتكرك (زي سلة التسوق وتسجيل الدخول) أضافوا فوقه <strong><bdi>Cookies / Sessions</bdi></strong>.</p>
@@ -207,7 +230,7 @@
 </section>
 <!-- ==================== SECTION 04 ==================== -->
 <section class="topic-section" id="s4">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 04 <span class="dot-sep">·</span> Lec#3 ص 18–21</div><h2><bdi>Email Protocols: SMTP, POP &amp; IMAP</bdi></h2></div><button class="deep-btn" data-deep="deep-s4" data-title="لماذا نحتاج Push (SMTP) و Pull (POP/IMAP) منفصلين؟ ولماذا هزم IMAP بروتوكول POP3 عمليًا؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 04 <span class="dot-sep">·</span> Lec#3 ص 18–21</div><h2><bdi>Email Protocols: SMTP, POP &amp; IMAP</bdi></h2></div><button class="deep-btn" data-deep="deep-s4" data-title="لماذا نحتاج Push (SMTP) و Pull (POP/IMAP) منفصلين؟ ولماذا هزم IMAP بروتوكول POP3 عمليًا؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s4">
 <p><span class="deep-tag">لماذا Store-and-Forward؟ Why</span> الإيميل تواصل <strong>غير متزامن (<bdi>Asynchronous</bdi>)</strong> — لما تبعت رسالة لزميلك الساعة 3 الفجر، اللاب توب بتاعه مقفول ومش متصل بالإنترنت! لذلك مستحيل جهازك يبعت لجهازه مباشرةً؛ لازم الرسالة تتسلّم لـ <strong><bdi>Always-On Mail Server</bdi></strong> يخزّنها في الـ <bdi>Mailbox</bdi> لحد ما المستلم يفتح جهازه ويسحبها.</p>
 <p><span class="deep-tag">لماذا لا يكفي SMTP للاستقبال؟ Push vs. Pull</span> بروتوكول <strong><bdi>SMTP (RFC 5321)</bdi></strong> هو <strong><bdi>Push Protocol</bdi></strong> (المرسل هو اللي بيدفع الرسالة للسيرفر على <code>Port 25</code>، ومن سيرفر <code>ISP A</code> لسيرفر <code>ISP B</code>؛ ولو سيرفر <code>ISP B</code> واقع يعمل <strong><bdi>Spooling</bdi></strong> في <bdi>Message Queue</bdi> ويعيد المحاولة دوريًا). لكن لما المستلم يفتح جهازه عايز "يسحب" (<bdi>Pull</bdi>) رسايله من سيرفر <code>ISP B</code> — ما يقدرش يستخدم <code>SMTP</code> لأنه <bdi>Push</bdi> فقط! فاحتجنا بروتوكول سحب: <strong><bdi>POP3</bdi></strong> أو <strong><bdi>IMAP</bdi></strong>.</p>
@@ -231,7 +254,7 @@
 <tbody>
 <tr>
 <td><strong><bdi>SMTP</bdi></strong><br/><small>Simple Mail Transfer Protocol</small></td>
-<td><strong>Send &amp; Forward</strong><br/>Port <code>25</code></td>
+<td><strong>Send &amp; Forward</strong><br/>Port <code>25</code> (<code>TCP</code> [إضافة])</td>
 <td>
 <div class="en-block">• Client connects to server SMTP on well-known port <code>25</code>.<br/>• Server places mail in local account (if local) or forwards it to another mail server.<br/>• If destination server is busy/offline, SMTP <strong>spools</strong> messages for later delivery.<br/>• Format requires: <strong>Message Header</strong> (sender &amp; recipient email addresses) + <strong>Message Body</strong>.</div>
 <span class="ar-hint">لإرسال الإيميل من العميل للسيرفر وبين السيرفرات، ولو السيرفر التاني مشغول بيعمل <bdi>Spooling</bdi> (يركن الرسالة ويبعتها بعدين).</span>
@@ -259,7 +282,7 @@
 </section>
 <!-- ==================== SECTION 05 ==================== -->
 <section class="topic-section" id="s5">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 05 <span class="dot-sep">·</span> Lec#3 ص 22–27</div><h2><bdi>IP Addressing Services: DNS, nslookup &amp; DHCP</bdi></h2></div><button class="deep-btn" data-deep="deep-s5" data-title="لماذا DNS هرمي وموزّع؟ ولماذا تبدأ DHCP بـ Broadcast وتحتاج Static IP للراوترات؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 05 <span class="dot-sep">·</span> Lec#3 ص 22–27</div><h2><bdi>IP Addressing Services: DNS, nslookup &amp; DHCP</bdi></h2></div><button class="deep-btn" data-deep="deep-s5" data-title="لماذا DNS هرمي وموزّع؟ ولماذا تبدأ DHCP بـ Broadcast وتحتاج Static IP للراوترات؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s5">
 <p><span class="deep-tag">لماذا DNS هرمي؟ Why Distributed Hierarchy</span> في بدايات الإنترنت كانت كل الأسماء والـ IPs محفوظة في ملف مركزي واحد اسمه <code>HOSTS.TXT</code>. تخيّل لو استمرينا كده اليوم مع مئات الملايين من المواقع: (1) <strong><bdi>Single Point of Failure</bdi></strong> (لو السيرفر وقع الإنترنت كله يتشل)، (2) <strong><bdi>Traffic Volume</bdi></strong> مستحيل، (3) صيانة مركزية مستحيلة. لذلك صُمم <strong><bdi>DNS (RFC 1034/1035)</bdi></strong> كقاعدة بيانات هرمية موزعة (<bdi>Root → TLD → Second-Level/Authoritative Zones</bdi>): كل منظمة تدير الـ <bdi>Zone</bdi> بتاعتها فقط (مثلاً <code>cisco.com</code> تدير <code>www</code> و <code>ftp</code> و <code>mail</code>)، ولو سيرفر استقبل استعلام خارج منطقته يحوّله (<bdi>Forwarding / Resolution</bdi>) للسيرفر المختص، مع تخزين مؤقت (<bdi>Caching</bdi>) لتسريع الرد. وفي الواقع الهندسي، لما موقع ما يفتحش، أول أداة بتفتحها هي <code>nslookup</code> عشان تفرق: هل الـ <bdi>DNS</bdi> فشل في ترجمة الاسم، ولا الـ <bdi>IP</bdi> نفسه مش واصل؟</p>
 <p><span class="deep-tag">لماذا DHCP؟ وكيف تعمل DORA بدقة؟</span> في جامعة فيها 5,000 طالب داخلين طالعين على الـ <bdi>Wi-Fi</bdi>، إدخال الـ <bdi>IP</bdi> يدويًا (<bdi>Static</bdi>) هيؤدي لكارثة أخطاء بشرية وتضارب عناوين (<bdi>IP Conflict</bdi>) وإهدار عناوين الأجهزة اللي مشيت. <strong><bdi>DHCP (RFC 2131)</bdi></strong> يحل ده بتأجير (<bdi>Leasing</bdi>) العناوين مؤقتًا من <bdi>Pool</bdi>، ثم استردادها وإعادة توزيعها! لاحظ الذكاء في خطوات <strong><bdi>DORA</bdi></strong>: (1) <code>DHCPDISCOVER</code> لازم يكون <strong><bdi>Broadcast</bdi></strong> لأن العميل لسه لا عنده <bdi>IP</bdi> ولا يعرف <bdi>IP</bdi> السيرفر! (2) ممكن يرد عليه أكتر من سيرفر بـ <code>DHCPOFFER</code>، (3) فيقوم العميل يبعت <code>DHCPREQUEST</code> (كـ Broadcast أيضًا) يعلن فيه صراحةً اسم السيرفر اللي قبله عشان السيرفرات التانية ترجّع العروض المرفوضة للـ <bdi>Pool</bdi> فورًا! (4) السيرفر المختار يختم بـ <code>DHCPACK</code> (أو <code>DHCPNAK</code> لو العرض لم يعد صالحًا).</p>
@@ -309,18 +332,18 @@
 </div>
 <div class="callout callout-exam">
 <div class="callout-label">⚠️ EXAM FAVORITE — DHCPv4 Operation (4-Step DORA Process) + DHCPv6</div>
-<div class="flow-strip">1. DHCPDISCOVER (Broadcast) → 2. DHCPOFFER → 3. DHCPREQUEST → 4. DHCPACK (or DHCPNAK)</div>
+<div class="flow-strip">1. DHCPDISCOVER (Broadcast) → 2. DHCPOFFER → 3. DHCPREQUEST (Broadcast) → 4. DHCPACK (or DHCPNAK)</div>
 <ol class="en-list">
 <li><strong>DHCPDISCOVER:</strong> Client broadcasts a discover message to find available DHCP servers.<span class="ar-hint">العميل بينادي على الشبكة كلها (<bdi>Broadcast</bdi>): يا جماعة فيه <bdi>DHCP Server</bdi> هنا؟</span></li>
 <li><strong>DHCPOFFER:</strong> Server replies offering an IP lease (if multiple servers offer, client chooses one).<span class="ar-hint">السيرفر يرد بعرض عنوان <bdi>IP</bdi> لفترة إيجار.</span></li>
-<li><strong>DHCPREQUEST:</strong> Client explicitly identifies the chosen server and accepted offer.<span class="ar-hint">العميل يقوله أنا موافق على عرضك يا سيرفر فلان.</span></li>
+<li><strong>DHCPREQUEST:</strong> Client explicitly identifies the chosen server and accepted lease offer <em>(sent as Broadcast [إضافة RFC 2131] so unselected servers release their offered IPs back to their pools)</em>.<span class="ar-hint">العميل يحدد صراحةً السيرفر والعرض اللي قبله (وبيتبعت كـ <bdi>Broadcast</bdi> عشان باقي السيرفرات ترجّع الـ IP للـ Pool).</span></li>
 <li><strong>DHCPACK / DHCPNAK:</strong> Server sends <code>DHCPACK</code> finalizing the lease; if offer is no longer valid, server sends <code>DHCPNAK</code> and client restarts from <code>DHCPDISCOVER</code>.<span class="ar-hint">السيرفر يأكد التخصيص بـ <code>DHCPACK</code>، ولو العرض انتهى يبعت <code>DHCPNAK</code> ونبدأ من الأول.</span></li>
 </ol>
 <div class="en-block" style="margin-top:8px;">
 <strong>DHCPv6 Notes (مهم جدًا للصح والغلط):</strong><br/>
             • DHCPv6 <strong>does NOT provide a default gateway address</strong> (obtained dynamically from the <strong>Router</strong>).<br/>
-            • DHCPv6 messages: <code>SOLICIT</code>, <code>ADVERTISE</code>, <code>INFORMATION REQUEST</code>, <code>REPLY</code>.
-          </div>
+            • DHCPv6 messages (per slide): <code>SOLICIT</code>, <code>ADVERTISE</code>, <code>INFORMATION REQUEST</code>, <code>REPLY</code>. <small style="color:var(--ink-muted);">([إضافة] وفق RFC 8415: في Stateful DHCPv6 تُستخدم <code>REQUEST</code>، بينما <code>INFORMATION-REQUEST</code> تُستخدم لـ Stateless DHCPv6 — التزم بصياغة الشريحة في الامتحان).</small>
+</div>
 </div>
 <figure>
 <div class="diagram-frame">
@@ -331,7 +354,7 @@
 </section>
 <!-- ==================== SECTION 06 ==================== -->
 <section class="topic-section" id="s6">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 06 <span class="dot-sep">·</span> Lec#3 ص 28–31</div><h2><bdi>File Sharing Services: FTP vs. SMB</bdi></h2></div><button class="deep-btn" data-deep="deep-s6" data-title="لماذا يفصل FTP بين قناتَي التحكم (21) والبيانات (20)؟ ومتى نستخدم SMB بدلاً منه؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 06 <span class="dot-sep">·</span> Lec#3 ص 28–31</div><h2><bdi>File Sharing Services: FTP vs. SMB</bdi></h2></div><button class="deep-btn" data-deep="deep-s6" data-title="لماذا يفصل FTP بين قناتَي التحكم (21) والبيانات (20)؟ ومتى نستخدم SMB بدلاً منه؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s6">
 <p><span class="deep-tag">لماذا قناتان في FTP؟ Out-of-Band Control</span> عكس <code>HTTP</code> اللي بيبعت الأوامر والبيانات في نفس اتصال الـ <bdi>TCP (In-Band)</bdi>، بروتوكول <strong><bdi>FTP (RFC 959)</bdi></strong> بيفصل بين <strong><bdi>Control Connection (TCP 21)</bdi></strong> اللي بتفضل مفتوحة طول الجلسة لإرسال الأوامر (تسجيل الدخول، استعراض المجلدات، أمر الإيقاف <code>ABOR</code>)، و<strong><bdi>Data Connection (TCP 20)</bdi></strong> اللي بتتفتح مخصوص لكل ملف وتتقفل بعد انتهائه. <em>الفائدة الهندسية:</em> لو بتحمّل ملف حجمه <code>10 GB</code> وقررت تلغيه أو تسأل عن حالته، أمر الإلغاء بيوصل فورًا على قناة التحكم المستقلة <code>21</code> بدون ما يستنى الـ <code>10 GB</code> يخلصوا!</p>
 <p><span class="deep-tag">الفرق الجوهري مع SMB في الشركات</span> في الـ <bdi>FTP</bdi> أنت بتعمل <strong>نسخ كامل للملف</strong> (<bdi>Pull / Push</bdi>) — لو عايز تعدّل سطر في ملف Excel على السيرفر لازم تحمّله كاملًا وتعدله وترفعه تاني. أما <strong><bdi>SMB (Server Message Block)</bdi></strong> — وهو عصب مشاركة الملفات والطابعات في شبكات <code>Windows</code> و <code>Samba</code> — فبيعمل <strong><bdi>Long-Term Authenticated Session</bdi></strong> يدمج مجلدات وطابعات السيرفر جوه نظام الملفات عندك (زي <code>\\Server\Shared</code>) فتقدر تفتح وتعدل وتطبع مباشرةً كأنها على هاردك المحلي!</p>
@@ -369,44 +392,15 @@
 </figure>
 </section>
 <!-- ==================== EXPANDED ZATOONA + PORTS TABLE ==================== -->
-
 <section class="topic-section" id="s-lab">
 <div class="sec-top">
 <div class="sec-heading-wrap">
 <div class="sec-kicker">INTERACTIVE LAB</div>
-<h2>معمل محاكاة بروتوكولات التطبيقات — <bdi>HTTP/DNS, DHCP &amp; Email Scenarios</bdi></h2>
+<h2>معمل محاكاة بروتوكولات التطبيقات — <bdi>DNS+HTTP, Email, DHCP DORA &amp; FTP</bdi></h2>
 </div>
 </div>
-<p class="ar-lead">اختر أي سيناريو حقيقي وتتبّع تبادل الرسائل والبورتات خطوة بخطوة بين العميل والسيرفرات.</p>
-<div class="lab-shell" id="lab-lec3">
-<div class="lab-bar">
-<div aria-label="اختر السيناريو" class="lab-tabs" role="group">
-<button class="lab-tab active" data-scene="http" type="button">1. Web (URL + DNS + HTTP)</button>
-<button class="lab-tab" data-scene="dhcp" type="button">2. DHCP (DORA — 2 Servers)</button>
-<button class="lab-tab" data-scene="email" type="button">3. Email (SMTP + IMAP/POP3)</button>
-</div>
-<div aria-label="بروتوكول الاستقبال" class="lab-tabs" id="lab3-email-mode" role="group" style="display:none;">
-<button class="lab-tab active" data-email="IMAP" type="button">IMAP (Sync)</button>
-<button class="lab-tab" data-email="POP3" type="button">POP3 (Delete)</button>
-</div>
-<div class="lab-controls">
-<button class="lab-btn" data-act="prev" type="button">→ السابق</button>
-<button class="lab-btn primary" data-act="next" type="button">التالي ←</button>
-<button class="lab-btn" data-act="play" type="button">▶ تشغيل</button>
-<button class="lab-btn" data-act="reset" type="button">↺ إعادة</button>
-</div>
-</div>
-<div class="lab-steps-rail"></div>
-<div class="lab-stage"></div>
-<div class="pdu-bar-wrap">
-<div class="pdu-bar-label"></div>
-<div class="pdu-blocks"></div>
-</div>
-<div class="lab-inspector">
-<p class="lab-explain-en"></p>
-<p class="lab-explain-ar"></p>
-</div>
-</div>
+<p class="ar-lead">اختر أي سيناريو حقيقي وتتبّع تبادل الرسائل والبورتات خطوة بخطوة (لاحظ الـ <bdi>Broadcast</bdi> الحقيقي في <code>DHCPDISCOVER</code> و <code>DHCPREQUEST</code>). يمكنك الضغط على <strong>⛶ تكبير المعمل</strong> للعرض بملء الشاشة.</p>
+<div id="lab-lec3"></div>
 </section>
 <section class="topic-section" id="s-zatoona">
 <div class="sec-top"><div class="sec-heading-wrap"><h2>الزتونة الموسّعة للمقالي + جدول البورتات الذهبي</h2></div></div>
@@ -415,12 +409,12 @@
 <thead><tr><th>Protocol</th><th>Transport / Port</th><th>1-Line Exam Definition</th></tr></thead>
 <tbody>
 <tr><td><strong>FTP</strong></td><td><code>TCP 21</code> (Control) / <code>TCP 20</code> (Data)</td><td>Two-connection file transfer: pull (download) &amp; push (upload)</td></tr>
-<tr><td><strong>SMTP</strong></td><td><code>Port 25</code></td><td>Send &amp; forward email (store-and-forward; spools if busy/offline)</td></tr>
+<tr><td><strong>SMTP</strong></td><td>Port <code>25</code> (<code>TCP</code> [إضافة])</td><td>Send &amp; forward email (store-and-forward; spools if busy/offline)</td></tr>
 <tr><td><strong>DNS</strong></td><td><code>TCP / UDP 53</code></td><td>Hierarchical automated FQDN ↔ IP resolution (tested via <code>nslookup</code>)</td></tr>
 <tr><td><strong>DHCP</strong></td><td><code>UDP 67</code> (Server) / <code>UDP 68</code> (Client)</td><td>Dynamic IP lease from a pool via DORA (DHCPv6 omits default gateway)</td></tr>
-<tr><td><strong>HTTP / HTTPS</strong></td><td><code>TCP 80, 8080</code> (HTTP)</td><td>Request/response web protocol (GET, POST, PUT); HTTPS adds security</td></tr>
+<tr><td><strong>HTTP / HTTPS</strong></td><td><code>TCP 80, 8080</code> (HTTP) · <code>TCP 443</code> (HTTPS [إضافة])</td><td>Request/response web protocol (GET, POST, PUT); HTTPS adds SSL/TLS security</td></tr>
 <tr><td><strong>POP / POP3</strong></td><td><code>TCP 110</code></td><td>Retrieve email &amp; <strong>delete</strong> from server (not for centralized backup)</td></tr>
-<tr><td><strong>IMAP</strong></td><td>—</td><td>Retrieve <strong>copies</strong> &amp; keep originals on server with synchronized deletion</td></tr>
+<tr><td><strong>IMAP</strong></td><td><code>TCP 143</code> [إضافة]</td><td>Retrieve <strong>copies</strong> &amp; keep originals on server with synchronized deletion</td></tr>
 <tr><td><strong>SMB</strong></td><td>—</td><td>Long-term client-server sharing of remote files/printers as if local</td></tr>
 </tbody>
 </table>
@@ -429,7 +423,7 @@
 <div class="callout-label">📝 أهم 9 أسئلة مقالية متوقعة في الامتحان وإجاباتها النموذجية الجاهزة بالإنجليزي</div>
 <ol class="en-list" style="margin-bottom:0;">
 <li><strong>What is the primary role of the Application Layer?</strong> Provides the interface between human applications and the underlying network; defines protocol formats &amp; control rules to exchange data between programs on source and destination hosts (must be compatible). In TCP/IP it combines OSI Application, Presentation, and Session layers.</li>
-<li><strong>Compare Client-Server vs. Peer-to-Peer (P2P) networks:</strong> In <strong>Client-Server</strong>, a dedicated server stores resources and responds to client requests (Download: Server→Client; Upload: Client→Server). In <strong>P2P</strong>, there is no dedicated server—each peer acts as both client and server on a per-request basis (Hybrid P2P uses an index server to locate resources). Common P2P: BitTorrent, Direct Connect, eDonkey, Freenet.</li>
+<li><strong>Compare Client-Server vs. Peer-to-Peer (P2P) networks:</strong> In <strong>Client-Server</strong>, a dedicated server stores resources and responds to client requests (Download: Server→Client; Upload: Client→Server). In <strong>P2P</strong>, there is no dedicated server—each peer acts as both client and server on a per-request basis (some P2P apps use a <strong>Hybrid</strong> system with an index server to locate resources). <strong>Common P2P networks:</strong> BitTorrent, Direct Connect, eDonkey, Freenet.</li>
 <li><strong>Explain the 4 steps of opening a web page (e.g., <code>http://www.cisco.com/index.html</code>):</strong> (1) Browser interprets the 3 URL parts (protocol <code>http</code>, server name <code>www.cisco.com</code>, filename <code>index.html</code>), (2) Browser queries a DNS server for the numeric IP and sends an HTTP <code>GET</code> request, (3) Server responds with HTML code (<code>HTTP/1.1 200 OK</code>), (4) Browser deciphers and formats the HTML for the window.</li>
 <li><strong>Compare HTTP GET, POST, and PUT, and explain HTTP vs. HTTPS:</strong> <code>GET</code> requests data/HTML pages; <code>POST</code> uploads data files (e.g., form data); <code>PUT</code> uploads resources/content (e.g., an image). HTTP is insecure (unencrypted); <strong>HTTPS</strong> must be used for secure Internet communications.</li>
 <li><strong>Compare SMTP, POP (POP3), and IMAP:</strong> <strong>SMTP</strong> (port 25) sends/forwards mail (requires header + body; spools if destination is busy/offline). <strong>POP</strong> (TCP 110) downloads mail and <strong>deletes it from the server</strong> (unsuitable for centralized backup). <strong>IMAP</strong> downloads <strong>copies</strong>, keeps originals on the server until manually deleted, and synchronizes deletions.</li>
@@ -440,7 +434,7 @@
 </ol>
 </div>
 </section>
-<!-- ==================== 18 PARETO EXAM QUESTIONS ==================== -->
+<!-- ==================== EXAM QUESTIONS ==================== -->
 <section class="topic-section" id="s-qa">
 <div class="sec-top"><div class="sec-heading-wrap"><h2>أسئلة المراجعة</h2></div><button class="icon-btn" id="toggle-all-qa" type="button">إظهار كل الإجابات</button></div>
 <div class="qa-head-bar"><span class="qa-group-label">Part A — Multiple Choice</span></div>
@@ -496,18 +490,18 @@
 <p><strong>FTP</strong> opens two separate TCP channels: <code>TCP 21</code> for persistent <strong>control</strong> commands/replies, and <code>TCP 20</code> created fresh each time <strong>data</strong> is pulled/pushed. In contrast, <strong>SMB</strong> builds a <strong>long-term connection</strong> so remote files and printers behave as if they were local drives/devices.</p>
 <span class="ar-hint">احفظ الفرقين: في <bdi>FTP</bdi> بورت <code>21</code> للأوامر و <code>20</code> للداتا (بتتفتح لكل نقل)، أما <bdi>SMB</bdi> فبيعمل اتصال طويل المدى كأن الملفات على جهازك.</span></div></details></div>
 <div class="qa-head-bar"><span class="qa-group-label">Part B — Essay &amp; Comparison</span></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q11</span><span class="qa-q-body">Compare the Client-Server model and Peer-to-Peer (P2P) networks in terms of concept, roles, and resource sharing (give 3 P2P examples).</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Client-Server vs. Peer-to-Peer (P2P):</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q11</span><span class="qa-q-body">Compare the Client-Server model and Peer-to-Peer (P2P) networks in terms of concept, roles, and resource sharing (give 3 P2P examples).</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Client-Server vs. Peer-to-Peer (P2P):</strong></div>
 <div class="table-wrap" style="margin:8px 0;">
 <table>
 <thead><tr><th>Criterion</th><th>Client-Server Model</th><th>Peer-to-Peer (P2P) Network</th></tr></thead>
 <tbody>
 <tr><td><strong>Concept &amp; Server</strong></td><td>Uses a <strong>dedicated central server</strong> storing resources and responding to client requests.</td><td><strong>No dedicated server</strong>; two or more computers share resources directly across the network.</td></tr>
 <tr><td><strong>Device Roles</strong></td><td>Fixed roles: Client requests info (used directly by people); Server stores &amp; serves data (Download/Upload).</td><td>Each <strong>peer</strong> acts as <strong>both client and server</strong> simultaneously; roles are set on a <strong>per-request basis</strong>.</td></tr>
-<tr><td><strong>Resource Sharing &amp; Examples</strong></td><td>Centralized files/web/email (HTTP, SMTP, FTP).</td><td>Direct file/printer sharing; <strong>Hybrid P2P</strong> uses an index server. Examples: <code>BitTorrent</code>, <code>Direct Connect</code>, <code>eDonkey</code>, <code>Freenet</code>.</td></tr>
+<tr><td><strong>Resource Sharing &amp; Examples</strong></td><td>Centralized files/web/email (HTTP, SMTP, FTP).</td><td>Direct file/printer sharing; some apps use a <strong>Hybrid</strong> index server to locate resources. <strong>Common P2P networks:</strong> <code>BitTorrent</code>, <code>Direct Connect</code>, <code>eDonkey</code>, <code>Freenet</code>.</td></tr>
 </tbody>
 </table>
 </div></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q12</span><span class="qa-q-body">List the 3 fundamental functions of SMB (Server Message Block) messages and explain why remote SMB resources feel "local" to the user.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — SMB (Server Message Block):</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q12</span><span class="qa-q-body">List the 3 fundamental functions of SMB (Server Message Block) messages and explain why remote SMB resources feel "local" to the user.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — SMB (Server Message Block):</strong></div>
 <p><strong>1) Three Fundamental Functions of SMB Messages:</strong></p>
 <ol class="en-list">
 <li><strong>Start, authenticate, and terminate sessions.</strong></li>
@@ -515,7 +509,7 @@
 <li><strong>Allow an application to send or receive messages to or from another device.</strong></li>
 </ol>
 <p><strong>2) Why Resources Feel Local:</strong> Unlike FTP (which opens short-lived per-transfer connections to copy files), SMB establishes a <strong>long-term connection</strong> to the server, allowing the client to access shared folders, file systems, printers, mail slots, and APIs as though they were physically attached to the local host.</p></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q13</span><span class="qa-q-body">Explain the 4-step DHCPv4 operation (DORA) and list the 4 corresponding DHCPv6 messages.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — DHCPv4 (DORA) &amp; DHCPv6:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q13</span><span class="qa-q-body">Explain the 4-step DHCPv4 operation (DORA) and list the 4 corresponding DHCPv6 messages.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — DHCPv4 (DORA) &amp; DHCPv6:</strong></div>
 <ol class="en-list">
 <li><strong><code>DHCPDISCOVER</code>:</strong> Client broadcasts a discover message on the network to locate any available DHCP servers.</li>
 <li><strong><code>DHCPOFFER</code>:</strong> Available DHCP server(s) reply offering an IP lease from a configured pool (if multiple offers arrive, client picks one).</li>
@@ -523,7 +517,7 @@
 <li><strong><code>DHCPACK</code> (or <code>DHCPNAK</code>):</strong> Server sends <code>DHCPACK</code> finalizing the lease. If the offer is no longer valid, server sends <code>DHCPNAK</code> and the client restarts with a new <code>DHCPDISCOVER</code>.</li>
 </ol>
 <p><strong>Corresponding DHCPv6 Messages:</strong> <code>SOLICIT</code>, <code>ADVERTISE</code>, <code>INFORMATION REQUEST</code>, and <code>REPLY</code>.</p></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q14</span><span class="qa-q-body">Why does DNS use a hierarchical structure instead of a single database? Give examples of each level from the lecture diagram.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Why DNS Is Hierarchical:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q14</span><span class="qa-q-body">Why does DNS use a hierarchical structure instead of a single database? Give examples of each level from the lecture diagram.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Why DNS Is Hierarchical:</strong></div>
 <p>A single centralized database cannot handle billions of global queries or constant updates without failing or becoming a bottleneck. Instead, DNS splits the namespace into a <strong>hierarchical distributed tree</strong> where each server maintains only a small database for its own <strong>DNS zone</strong> and forwards out-of-zone queries to the appropriate server:</p>
 <ul class="en-list" style="margin-bottom:0;">
 <li><strong>Root Level Domain</strong> (top of the hierarchy).</li>
@@ -531,14 +525,14 @@
 <li><strong>Second-Level Domain:</strong> e.g., <code>cisco.com</code>.</li>
 <li><strong>Hosts / Subdomains:</strong> e.g., <code>www.cisco.com</code>, <code>ftp.cisco.com</code>, <code>mail.cisco.com</code>.</li>
 </ul></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q15</span><span class="qa-q-body">What is the <code>nslookup</code> command used for, and what does it display immediately when you launch it?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — The <code>nslookup</code> Command:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q15</span><span class="qa-q-body">What is the <code>nslookup</code> command used for, and what does it display immediately when you launch it?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — The <code>nslookup</code> Command:</strong></div>
 <ul class="en-list" style="margin-bottom:4px;">
 <li><strong>Purpose:</strong> An operating system CLI utility that allows a user to <strong>manually query configured DNS servers</strong> to resolve a hostname into IP addresses, <strong>troubleshoot name resolution issues</strong>, and verify the current status of name servers.</li>
 <li><strong>Initial Output:</strong> Immediately upon running <code>nslookup</code>, it displays the <strong>default DNS server</strong> (hostname and IP address) configured for your host, followed by a <code>&gt;</code> prompt where you can type any domain name (e.g., <code>www.cisco.com</code>) to query it.</li>
 </ul>
 <span class="ar-hint">نقطتين أساسيتين: وظيفته (استعلام يدوي + تشخيص أعطال الـ DNS) وأول حاجة بيعرضها (الـ Default DNS Server بتاع جهازك).</span></div></details></div>
 <div class="qa-head-bar"><span class="qa-group-label">Part C — Applied Problems</span></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q16</span><span class="qa-q-body"><strong>[Web &amp; DNS Troubleshooting]</strong> A student types <code>http://www.cisco.com/index.html</code> into a browser. (a) Break the URL into its 3 parts. (b) Trace Steps 2–4 to display the page. (c) If the page fails to load by domain name, which CLI tool should the student run to verify whether DNS resolution is working?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q16</span><span class="qa-q-body"><strong>[Web &amp; DNS Troubleshooting]</strong> A student types <code>http://www.cisco.com/index.html</code> into a browser. (a) Break the URL into its 3 parts. (b) Trace Steps 2–4 to display the page. (c) If the page fails to load by domain name, which CLI tool should the student run to verify whether DNS resolution is working?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
 <ol class="en-list">
 <li><strong>Part (a) — Parsing the 3 URL Parts of <code>http://www.cisco.com/index.html</code>:</strong>
 <br/>• <code>http</code> → Protocol / Scheme.
@@ -550,7 +544,7 @@
         <br/>• <strong>Step 4:</strong> Browser deciphers the HTML code and renders/formats the web page in the browser window.</li>
 <li><strong>Part (c) — Troubleshooting Tool:</strong> Run <code>nslookup www.cisco.com</code> in the command prompt to manually test whether the configured DNS server successfully resolves the domain name into an IP address.</li>
 </ol></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q17</span><span class="qa-q-body"><strong>[Network Design — DHCP vs. Static]</strong> A university lab has 40 student PCs, 1 gateway router, 2 switches, 1 file server, and 2 network printers. (a) Which devices should receive DHCP vs. Static IPs? (b) If a student PC receives TWO <code>DHCPOFFER</code> messages from two DHCP servers on the LAN, how does DHCP ensure only one IP is leased?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q17</span><span class="qa-q-body"><strong>[Network Design — DHCP vs. Static]</strong> A university lab has 40 student PCs, 1 gateway router, 2 switches, 1 file server, and 2 network printers. (a) Which devices should receive DHCP vs. Static IPs? (b) If a student PC receives TWO <code>DHCPOFFER</code> messages from two DHCP servers on the LAN, how does DHCP ensure only one IP is leased?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
 <ol class="en-list">
 <li><strong>Part (a) — DHCP vs. Static IP Plan:</strong>
 <br/>• <strong>DHCP (Dynamic Addressing):</strong> Assign to the <strong>40 student end-user PCs</strong>—they connect/disconnect dynamically, so leasing IPs from a pool prevents manual effort and reuses addresses automatically.
@@ -558,7 +552,7 @@
 <li><strong>Part (b) — Handling Two Simultaneous <code>DHCPOFFER</code> Messages:</strong>
 <br/>The client evaluates the received offers, chooses <strong>one</strong>, and sends a <code>DHCPREQUEST</code> message that <strong>explicitly identifies the chosen server and accepted lease offer</strong>. Only the selected server replies with <code>DHCPACK</code> to finalize the lease, while the unselected server sees it was not chosen and returns its offered IP back to its available pool.</li>
 </ol></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q18</span><span class="qa-q-body"><strong>[Email Multi-Server Trace]</strong> Alice (<code>ISP A</code>) emails Bob (<code>ISP B</code>), who reads his inbox from both a laptop and a smartphone. Trace which protocol &amp; port operates at each leg: (1) Alice → ISP A, (2) ISP A → ISP B, (3) ISP B → Bob's devices. Which retrieval protocol should Bob configure, and what happens if ISP B is offline when Alice clicks Send?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q18</span><span class="qa-q-body"><strong>[Email Multi-Server Trace]</strong> Alice (<code>ISP A</code>) emails Bob (<code>ISP B</code>), who reads his inbox from both a laptop and a smartphone. Trace which protocol &amp; port operates at each leg: (1) Alice → ISP A, (2) ISP A → ISP B, (3) ISP B → Bob's devices. Which retrieval protocol should Bob configure, and what happens if ISP B is offline when Alice clicks Send?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
 <ol class="en-list">
 <li><strong>Protocol &amp; Port Trace per Leg:</strong>
 <br/>• <strong>Leg 1 (Alice → ISP A Mail Server):</strong> <strong>SMTP</strong> (port <code>25</code>) — sends Alice's outgoing email (header + body) to her mail server.
@@ -568,12 +562,34 @@
 <li><strong>What If ISP B Is Offline When Alice Sends?</strong> Because email is <strong>store-and-forward</strong>, ISP A's SMTP server <strong>spools</strong> (queues) the message locally and retries delivery automatically until ISP B comes back online.</li>
 </ol></div></details></div>
 </section>
-<!-- ==================== PAGE COVERAGE TABLE ==================== -->
+<!-- ==================== FOOTER NAV ==================== -->
 <nav aria-label="التنقل بين المحاضرات" class="page-nav">
 <a class="nav-btn" href="lecture-02-network-fundamentals-and-models.html">→ السابق: المحاضرة 2 (Fundamentals &amp; Models)</a>
 <a class="nav-btn" href="index.html">العودة للفهرس الرئيسي ←</a>
 </nav>
-</main>
+<footer class="mc-footer">
+<div class="mc-footer-top">
+<div class="mc-footer-brand">
+<img alt="MindCoders" src="assets/logo/full-logo.png"/>
+<span class="hero-sep"></span>
+<div>
+<div class="mc-footer-title">CSC214 — Data Communications &amp; Computer Networks</div>
+<div class="mc-footer-sub">مُصمّم بالهوية الرسمية لـ <bdi>MindCoders</bdi> للعرض على الويب والهاتف والطباعة (أوفلاين 100%)</div>
+</div>
+</div>
+<div class="mc-social-group no-print">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+</div>
+<div class="mc-footer-bottom">
+<a class="mc-footer-credit" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon" style="width:20px;height:20px;font-size:0.68rem;">in</span>
+<span>Designed by Abdullah Elkholy — Level 2 • Head of TAT at MindCoders</span>
+</a>
+<span>MindCoders Design System • Warm Ivory B+C</span>
+</div>
+</footer></main>
 </div>
 <button aria-label="العودة للأعلى" class="back-to-top" id="back-to-top" type="button">↑</button>
 </body>

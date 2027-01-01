@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/><link href="assets/logo/symbol-blue.png" rel="icon" type="image/png"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindCoders | المحاضرة 1: Introduction, Topologies &amp; Firewalls — ملخص شبكات الحاسب</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
+<script defer="" src="labs.js"></script>
+</head>
+<body><!-- CLEAR MINDCODERS BLUE NEURAL WATERMARK -->
+<svg aria-hidden="true" id="mc-watermark" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="210" id="mc-wm-pattern" patternUnits="userSpaceOnUse" width="210">
+<g transform="rotate(-14 105 105)">
+<image height="100" href="assets/logo/symbol-blue.png" preserveAspectRatio="xMidYMid meet" width="100" x="55" y="55"/>
+</g>
+</pattern>
+</defs>
+<rect fill="url(#mc-wm-pattern)" height="100%" width="100%"></rect>
+</svg>
+<div class="read-progress"></div>
+<!-- Minimal Frosted Topbar -->
+<header class="topbar">
+<div class="topbar-start">
+<button aria-label="فتح الفهرس" class="icon-btn menu-toggle" id="menu-toggle" type="button">☰</button>
+<a class="brand" href="index.html" title="MindCoders — CSC214 Study Guide">
+<img alt="MindCoders Logo" class="brand-logo" src="assets/logo/full-logo.png"/>
+</a>
+<nav aria-label="المحاضرات" class="nav-links">
+<a class="nav-link" href="index.html">الرئيسية</a>
+<a class="nav-link active" href="lecture-01-introduction.html">المحاضرة 1</a>
+<a class="nav-link" href="lecture-02-network-fundamentals-and-models.html">المحاضرة 2</a>
+<a class="nav-link" href="lecture-03-application-layer.html">المحاضرة 3</a>
+</nav>
+</div>
+<div class="topbar-end">
+<div aria-label="وضع المذاكرة" class="mode-switch" role="group">
+<button class="mode-opt active" data-mode="bilingual" type="button">ثنائي AR+EN</button>
+<button class="mode-opt" data-mode="en-only" type="button">حفظ EN فقط</button>
+</div>
+<button aria-label="طباعة" class="icon-btn" id="print-btn" title="طباعة أو حفظ PDF" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
+</button>
+<button aria-label="تبديل الوضع الليلي" class="icon-btn" id="theme-toggle" type="button"></button>
+</div>
+</header>
+<!-- Airy Right TOC Rail -->
+<aside aria-label="فهرس المحاضرة الأولى" class="sidebar" id="sidebar">
+<input aria-label="بحث في أقسام المحاضرة" class="sidebar-search" id="toc-search" placeholder="ابحث سريعًا: Duplex, Switch, Mesh, WAF..." type="search"/>
+<div class="sidebar-scroll">
+<p class="rail-title">المحاضرة 1 — الأقسام</p>
+<nav>
+<ul class="toc-list" data-filterable="">
+<li><a href="#s1"><span class="toc-num">01</span>اتصالات البيانات وتدفقها (Duplex)</a></li>
+<li><a href="#s2"><span class="toc-num">02</span>الشبكات وأنواع الاتصال (P2P / Multipoint)</a></li>
+<li><a href="#s3"><span class="toc-num">03</span>أجهزة الشبكة: Hub vs Switch vs Router</a></li>
+<li><a href="#s4"><span class="toc-num">04</span>طبولوجيا الشبكات (Topologies)</a></li>
+<li><a href="#s5"><span class="toc-num">05</span>تصنيفات الشبكات (LAN / MAN / WAN)</a></li>
+<li><a href="#s6"><span class="toc-num">06</span>جدران الحماية (Firewalls &amp; NGFW)</a></li>
+<li><a href="#s-lab"><span class="toc-num">🧪</span>معمل المحاكاة التفاعلي</a></li>
+<li><a href="#s-zatoona"><span class="toc-num">📝</span>الزتونة الموسّعة للمقالي</a></li>
+<li><a href="#s-qa"><span class="toc-num">❓</span>أسئلة المراجعة (18 سؤال)</a></li>
+</ul>
+</nav>
+<hr class="sidebar-divider" style="border:0;border-top:1px solid var(--line);margin:16px 0;"/>
+<p class="rail-title">التنقل بين المحاضرات</p>
+<nav>
+<ul class="toc-list">
+<li><a href="index.html">🏠 الفهرس الرئيسي</a></li>
+<li><a class="active" href="lecture-01-introduction.html">📙 المحاضرة 1: Introduction &amp; Firewalls</a></li>
+<li><a href="lecture-02-network-fundamentals-and-models.html">📘 المحاضرة 2: Fundamentals &amp; Models</a></li>
+<li><a href="lecture-03-application-layer.html">📗 المحاضرة 3: Application Layer</a></li>
+</ul>
+</nav>
+</div>
+</aside>
+<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+<!-- Main Document Sheet -->
+<div class="page-wrapper">
+<main class="doc-sheet">
+<header class="doc-hero"><img alt="" aria-hidden="true" class="hero-bg-symbol" src="assets/logo/symbol.png"/><div class="hero-top-row"><img alt="MindCoders" class="hero-brand-logo" src="assets/logo/full-logo.png"/><span class="hero-sep"></span><span class="hero-kicker">LECTURE 01 · CSC214 NETWORKS</span><span class="hero-lec-badge">Lecture 01</span></div>
+
+<h1><bdi>Introduction to Data Communications, Devices, Topologies &amp; Firewalls</bdi></h1><div class="hero-rule"></div>
+<p class="hero-sub">
+          المدخل الأساسي لمادة شبكات الحاسب: العناصر الخمسة لاتصالات البيانات، أنماط التدفق، أنواع التوصيل، المقارنة الكاملة بين <bdi>Hub / Switch / Router</bdi>، طبولوجيا الشبكات، <bdi>LAN / MAN / WAN</bdi>، وأنواع جدران الحماية (<bdi>Firewalls</bdi>).
+        </p>
+<div class="hero-meta">
+<span class="pill">NetworkLec 1 (44 شريحة)</span>
+<span class="pill">14 رسمة أصلية</span>
+<span class="pill">6 نوافذ شرح أكاديمي</span>
+<span class="pill">معمل محاكاة بـ 3 سيناريوهات</span>
+<span class="pill">18 سؤال مراجعة</span>
+</div>
+<div class="hero-links-row no-print">
+<div class="mc-social-group">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+<a class="mc-designer-badge" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon">in</span>
+<span class="mc-designer-meta">
+<span class="mc-designer-kicker">Designed by</span>
+<span class="mc-designer-name">Abdullah Elkholy <span class="mc-designer-role">• Level 2 • Head of TAT at MindCoders</span></span>
+</span>
+</a>
+</div></header>
+<!-- ==================== SECTION 01 ==================== -->
+<section class="topic-section" id="s1">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">SECTION 01 <span class="dot-sep">·</span> NetworkLec 1 ص 8–11</div>
+<h2><bdi>Data Communications: 5 Components &amp; Data Flow</bdi></h2>
+</div>
+<button class="deep-btn" data-deep="deep-s1" data-title="لماذا لا يكفي وجود كابل لنقل البيانات؟ (دور البروتوكول وفرق Half vs Full Duplex)" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+<span>شرح تفصيلي</span>
+</button>
+</div>
+<template class="deep-tpl" id="deep-s1">
+<p><span class="deep-tag">لماذا Protocol عنصر أساسي؟ Why</span> تخيّل إنك وصّلت كمبيوترين بكابل نحاس سليم 100% — هل كده هيعرفوا يتبادلوا بيانات؟ <strong>لا!</strong> لأن الأجهزة بتتبادل نبضات كهربائية (`0` و `1`)، وبدون <strong><bdi>Protocol</bdi></strong> (مجموعة قواعد متفق عليها تحدد: متى تبدأ الرسالة، كم بت في كل حرف، كيف نكتشف الخطأ، ومتى نعيد الإرسال) هتكون الإشارات مجرد ضوضاء غير مفهومة. عشان كده <strong>Forouzan</strong> بيقول: <em>"Without a protocol, two devices may be connected but not communicating"</em> — زي شخص بيتكلم عربي وشخص بيتكلم ياباني في نفس الغرفة!</p>
+<p><span class="deep-tag">كيف يعمل Data Flow عمليًا؟</span> الفرق بين <strong><bdi>Simplex</bdi></strong> و <strong><bdi>Half-Duplex</bdi></strong> و <strong><bdi>Full-Duplex</bdi></strong> هو طريقة استغلال سعة القناة (<bdi>Channel Capacity</bdi>): في <bdi>Simplex</bdi> كل سعة القناة محجوزة لاتجاه واحد دائمًا (زي الكيبورد ← الكمبيوتر). في <bdi>Half-Duplex</bdi> الجهازين بيتشاركوا نفس القناة بالتناوب (<bdi>Turn-Taking</bdi> زي اللاسلكي <bdi>Walkie-Talkie</bdi> وشبكات الـ <bdi>Hub</bdi> القديمة)، فكل السعة متاحة للمرسل الحالي بس لو الاتنين اتكلموا سوا يحصل تصادم. أما في <strong><bdi>Full-Duplex</bdi></strong> فإما فيه سلكين مستقلين (زوج للإرسال وزوج للاستقبال زي كابل <bdi>UTP Ethernet</bdi> الحديث مع السويتش) أو تقسيم السعة تردديًا فيتحدث الطرفان في نفس اللحظة (<bdi>Simultaneously</bdi>) بدون أي تصادم.</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 1 (Sec. 1.1: Data Communications, Components &amp; Data Flow); Stallings, Data and Computer Communications (10th ed.), Ch. 1.</div>
+</template>
+<div class="callout callout-def">
+<div class="callout-label">DEFINITIONS — Telecommunication, Data &amp; Data Communications (ص 7)</div>
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>Telecommunication:</strong> Communication at a distance.</li>
+<li><strong>Data:</strong> Information presented in whatever form is agreed upon by the parties creating and using the data.</li>
+<li><strong>Data Communications:</strong> The exchange of data between two devices via some form of transmission medium such as a wire cable.</li>
+</ul>
+<span class="ar-hint">الاتصال عن بُعد (<bdi>Telecommunication</bdi>)، والبيانات بصيغتها المتفق عليها (<bdi>Data</bdi>)، وتبادل البيانات بين جهازين عبر وسط نقل (<bdi>Data Communications</bdi>).</span>
+</div>
+<h3>1. Five Components of a Data Communications System (ص 8)</h3>
+<ol class="en-list">
+<li><strong>Message:</strong> Information (data) to be communicated — such as text, numbers, pictures, audio, and video.<span class="ar-hint">الرسالة أو البيانات نفسها اللي عايز تبعتها.</span></li>
+<li><strong>Sender:</strong> Device that sends the data message — computer, workstation, and video camera.<span class="ar-hint">الجهاز المُرسل للبيانات.</span></li>
+<li><strong>Receiver:</strong> Device that receives the message — computer, workstation, and telephone handset.<span class="ar-hint">الجهاز المُستقبل للبيانات.</span></li>
+<li><strong>Transmission Medium:</strong> Physical path by which a message travels from sender to receiver — twisted pair wire, coaxial cable, and satellite.<span class="ar-hint">الوسط الفيزيائي اللي بتمشي فيه الرسالة بين المرسل والمستقبل.</span></li>
+<li><strong>Protocol:</strong> Set of rules that govern data communications.<span class="ar-hint">مجموعة القواعد المتفق عليها بين الطرفين عشان يفهموا بعض.</span></li>
+</ol>
+<figure>
+<div class="diagram-frame">
+<img alt="Five components of data communication" src="images/lec1_p09_five_components.png"/>
+</div>
+<figcaption>الشكل (1): العناصر الخمسة لنظام اتصالات البيانات (<bdi>Sender, Receiver, Message, Medium, Protocol</bdi>) — المصدر: <bdi>NetworkLec 1</bdi>، ص 9</figcaption>
+</figure>
+<h3>2. Data Flow Modes (<bdi>Simplex, Half-Duplex, Full-Duplex</bdi>)</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Mode</th><th>Direction &amp; Timing</th><th>Classic Examples (من المحاضرة)</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><bdi>Simplex</bdi></strong></td>
+<td><div class="en-block"><strong>Unidirectional</strong> (one-way street): only one device can transmit; the other can only receive.</div><span class="ar-hint">اتجاه واحد فقط طول الوقت (واحد يبعت بس والتاني يستقبل بس).</span></td>
+<td><code>Keyboard</code> &amp; <code>Monitors</code></td>
+</tr>
+<tr>
+<td><strong><bdi>Half-Duplex</bdi></strong></td>
+<td><div class="en-block">Each station can both transmit and receive, <strong>but NOT at the same time</strong> (one sends while the other receives).</div><span class="ar-hint">الاتنين يبعتوا ويستقبلوا بس بالتناوب (مش في نفس اللحظة).</span></td>
+<td><code>Walkie-talkies</code></td>
+</tr>
+<tr>
+<td><strong><bdi>Full-Duplex</bdi></strong></td>
+<td><div class="en-block">Both stations can transmit and receive <strong>simultaneously</strong> (all the time).</div><span class="ar-hint">إرسال واستقبال في الاتجاهين في نفس اللحظة (أعلى كفاءة).</span></td>
+<td><code>Telephone network</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Data flow modes: simplex, half-duplex, and full-duplex" src="images/lec1_p10_data_flow.png"/>
+</div>
+<figcaption>الشكل (2): أنماط تدفق البيانات: <bdi>Simplex</bdi> (اتجاه واحد)، <bdi>Half-duplex</bdi> (اتجاهان بالتناوب)، <bdi>Full-duplex</bdi> (اتجاهان معًا) — المصدر: <bdi>NetworkLec 1</bdi>، ص 10</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 02 ==================== -->
+<section class="topic-section" id="s2">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">SECTION 02 <span class="dot-sep">·</span> NetworkLec 1 ص 12–15</div>
+<h2><bdi>Computer Networks &amp; Types of Connection</bdi></h2>
+</div>
+<button class="deep-btn" data-deep="deep-s2" data-title="الفرق الهندسي بين Point-to-Point و Multipoint (المشاركة المكانية مقابل الزمنية)" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+<span>شرح تفصيلي</span>
+</button>
+</div>
+<template class="deep-tpl" id="deep-s2">
+<p><span class="deep-tag">لماذا نوعان للتوصيل؟ Why</span> لما تربط جهازين بس (زي لابتوب بـ سويتش، أو ريموت التلفزيون بالتلفزيون)، بتديله وصلة مخصصة <strong><bdi>Point-to-Point</bdi></strong> فبيضمن 100% من سرعة الكابل بدون منافسة مع أي حد تاني. لكن لو عندك 50 جهاز في نفس الدور وعايز تقلل تكلفة الكابلات أو بتستخدم قناة لاسلكية واحدة (زي <bdi>Wi-Fi</bdi> أو كابل <bdi>Bus</bdi>)، مضطر تشغّلهم على نفس الرابط وده اسمه <strong><bdi>Multipoint (Multidrop)</bdi></strong>.</p>
+<p><span class="deep-tag">الفرق بين Spatially Shared و Time-Shared</span> في الـ <strong><bdi>Multipoint</bdi></strong>، مشاركة سعة الرابط بتتم بطريقتين: (1) <strong><bdi>Spatially Shared</bdi></strong>: عدة أجهزة بتستخدم الرابط في نفس الوقت (بإن كل جهاز ياخد جزء من الترددات أو السعة)، أو (2) <strong><bdi>Time-Shared (Timeshared)</bdi></strong>: الأجهزة بتتشارك الرابط بالتناوب في فترات زمنية صغيرة جدًا (<bdi>Time Slots</bdi>) بحيث كل جهاز ياخد الدور ويستخدم الرابط بالكامل في لحظته.</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 1 (Sec. 1.2: Networks &amp; Physical Structures — Type of Connection).</div>
+</template>
+<div class="callout callout-def">
+<div class="callout-label">DEFINITIONS — Network &amp; Computer Network (ص 12–13)</div>
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>Network:</strong> A set of devices (often referred to as <strong>nodes</strong>) connected by <strong>communication links</strong>. A node can be a computer, printer, or any other device capable of sending and/or receiving data generated by other nodes on the network.<span class="ar-hint">مجموعة أجهزة (تُسمّى <bdi>nodes</bdi>) متصلة بروابط اتصال، وكل <bdi>node</bdi> يقدر يرسل و/أو يستقبل بيانات.</span></li>
+<li><strong>Computer Network:</strong> A collection of computers, and other devices, or peripherals connected together through connecting media.</li>
+</ul>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Connection Type</th><th>How the Link Is Used</th><th>Key Characteristics</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><bdi>Point-to-Point</bdi></strong></td>
+<td><div class="en-block">Provides a <strong>dedicated link</strong> between <strong>two devices</strong>.</div><span class="ar-hint">وصلة مخصصة بين جهازين فقط.</span></td>
+<td><div class="en-block">The <strong>entire capacity</strong> of the link is reserved exclusively for transmission between those two devices.</div></td>
+</tr>
+<tr>
+<td><strong><bdi>Multipoint</bdi></strong><br/><small>(Multidrop)</small></td>
+<td><div class="en-block"><strong>More than two</strong> specific devices share a <strong>single link</strong>.</div><span class="ar-hint">أكتر من جهازين مشتركين في كابل/رابط واحد.</span></td>
+<td><div class="en-block">Channel capacity is shared either <strong>spatially</strong> (used simultaneously) or <strong>time-shared</strong> (users take turns).</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<figure>
+<div class="diagram-frame">
+<img alt="Types of connections: point-to-point and multipoint" src="images/lec1_p15_connection_types.png"/>
+</div>
+<figcaption>الشكل (3): نوعا التوصيل: <bdi>Point-to-point</bdi> (رابط مخصص لجهازين) مقابل <bdi>Multipoint</bdi> (عدة محطات تشترك في رابط واحد) — المصدر: <bdi>NetworkLec 1</bdi>، ص 15</figcaption>
+</figure>
+</section>
+<!-- ==================== SECTION 03 ==================== -->
+<section class="topic-section" id="s3">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">SECTION 03 <span class="dot-sep">·</span> NetworkLec 1 ص 16–22</div>
+<h2><bdi>Network Devices: Hub vs. Switch vs. Router</bdi></h2>
+</div>
+<button class="deep-btn" data-deep="deep-s3" data-title="لماذا انقرض الـ Hub؟ وكيف يفرق Switch عن Router في Collision و Broadcast Domains؟" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+<span>شرح تفصيلي</span>
+</button>
+</div>
+<template class="deep-tpl" id="deep-s3">
+<p><span class="deep-tag">لماذا تدرّجت الأجهزة عبر 3 طبقات؟ Why</span> عشان تفهم الفرق الحقيقي، تخيّل إنك في قاعة محاضرات كبيرة: <strong><bdi>Hub (Layer 1)</bdi></strong> عامل زي ميكروفون غبي — أي واحد يتكلم، الصوت يطلع لكل القاعة، ولو اتنين اتكلموا في نفس الثانية يحصل <strong><bdi>Collision</bdi></strong> ومحدش يفهم حاجة! عشان كده كل بورتات الـ Hub في <strong><bdi>One Collision Domain</bdi></strong> وبنظام <strong><bdi>Half-Duplex</bdi></strong> بس، وده اللي خلاه ينقرض (<bdi>Obsolete</bdi>) في الشبكات الحديثة.</p>
+<p><span class="deep-tag">كيف يحل Switch المشكلة؟ (MAC Address Table)</span> الـ <strong><bdi>Switch (Layer 2)</bdi></strong> ذكي: أول ما جهاز يبعت فريم، السويتش بيسجل الـ <code>Source MAC</code> ورقم البورت في جدول داخلي (<strong><bdi>MAC Address Table</bdi></strong>). بعد كده لما ييجي فريم رايح لـ <code>Host B</code>، السويتش يبعته لبورت <code>Host B</code> <strong>فقط</strong> بدون إزعاج الباقيين! كده كل بورت بقى <strong><bdi>Separate Collision Domain</bdi></strong> وبيدعم <strong><bdi>Full-Duplex</bdi></strong>. لكن خلي بالك من الفخ الشهير: لو جهاز بعت <strong><bdi>Broadcast</bdi></strong> (زي طلب <code>ARP</code> أو <code>DHCPDISCOVER</code>)، السويتش لسه هيبعته لكل الأجهزة في نفس الـ <code>VLAN</code> — يعني السويتش <strong>لا يكسر الـ Broadcast Domain</strong>!</p>
+<p><span class="deep-tag">لماذا نحتاج Router؟ (Layer 3 &amp; Broadcast Boundary)</span> لما شبكتك تكبر أو تحتاج تطلع للإنترنت وتكلم شبكة مختلفة (<code>IP</code> مختلف)، الـ <strong><bdi>Router (Layer 3)</bdi></strong> يقرأ عنوان الـ <strong><bdi>IP</bdi></strong> ويختار أفضل مسار بين الشبكات (<bdi>LAN ↔ WAN</bdi>)، والأهم إنه <strong>يوقف الـ Broadcast عند حدوده (<bdi>Separates Broadcast Domains</bdi>)</strong> عشان ما تغرقش الإنترنت بعواصف الـ Broadcast.</p>
+<div class="deep-ref">References: Kurose &amp; Ross, Computer Networking (8th ed.), Ch. 6 (Sec. 6.4.3: Link-Layer Switches vs. Routers); Forouzan (5th ed.), Ch. 17 (Connecting Devices: Hubs, Switches, Routers).</div>
+</template>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Feature</th><th><bdi>HUB</bdi></th><th><bdi>SWITCH</bdi></th><th><bdi>ROUTER</bdi></th></tr>
+</thead>
+<tbody>
+<tr><td><strong>OSI Layer</strong></td><td><code>Layer 1</code> (Physical)</td><td><code>Layer 2</code> (Data Link)</td><td><code>Layer 3</code> (Network)</td></tr>
+<tr><td><strong>Primary Function</strong></td><td>Repeats electrical signal to <strong>all ports</strong> (no filtering)</td><td>Forwards frames intelligently to the <strong>correct port only</strong></td><td><strong>Routes</strong> packets between different networks (best path)</td></tr>
+<tr><td><strong>Address Used</strong></td><td><strong>None</strong></td><td><code>MAC Address</code> (MAC Table)</td><td><code>IP Address</code> (Routing Table)</td></tr>
+<tr><td><strong>Broadcast Domain</strong></td><td><strong>One</strong> (All Ports)</td><td><strong>One per VLAN</strong> (does not break by default)</td><td><strong>Separates Domains</strong> (breaks broadcast domains)</td></tr>
+<tr><td><strong>Collision Domain</strong></td><td><strong>One</strong> (All Ports share it)</td><td><strong>One per Port</strong> (separate per port)</td><td><strong>One per Interface</strong></td></tr>
+<tr><td><strong>Duplex Mode</strong></td><td><strong>Half-Duplex only</strong></td><td><strong>Full-Duplex</strong></td><td><strong>Full-Duplex</strong></td></tr>
+<tr><td><strong>Performance &amp; Cost</strong></td><td>Low performance · Very Low cost</td><td>High performance · Moderate cost</td><td>High performance · High cost</td></tr>
+<tr><td><strong>Use Case</strong></td><td>Small, outdated (<strong>obsolete</strong> in modern networks)</td><td><strong>LANs, Offices</strong> (most common device)</td><td><strong>Internet, WAN</strong> &amp; multi-network connectivity</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-exam">
+<div class="callout-label">⚠️ EXAM FAVORITE — When to Use Each Device (ص 22)</div>
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>HUB:</strong> Only in tiny, simple networks where cost is the sole concern — <em>almost never recommended today</em>.</li>
+<li><strong>SWITCH:</strong> In <strong>most LAN environments</strong> for better performance, security, and full-duplex communication.</li>
+<li><strong>ROUTER:</strong> To <strong>connect different networks</strong> and access the Internet — essential for any multi-network setup.</li>
+</ul>
+<span class="ar-hint">احفظ الثلاثي الذهبي للامتحان: <bdi>Hub</bdi> = L1 (مفيش عنوان، 1 Collision Domain، منقرض) | <bdi>Switch</bdi> = L2 (<bdi>MAC</bdi>، بيكسر الـ Collision فقط) | <bdi>Router</bdi> = L3 (<bdi>IP</bdi>، بيكسر الـ Collision والـ Broadcast سوا).</span>
+</div>
+</section>
+<!-- ==================== SECTION 04 ==================== -->
+<section class="topic-section" id="s4">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">SECTION 04 <span class="dot-sep">·</span> NetworkLec 1 ص 23–33</div>
+<h2><bdi>Physical Network Topologies (Star, Bus, Ring, Mesh, Hybrid)</bdi></h2>
+</div>
+<button class="deep-btn" data-deep="deep-s4" data-title="مفاضلة التكلفة مقابل الاعتمادية في الـ Topologies (وقانون N(N−1)/2 في Mesh)" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+<span>شرح تفصيلي</span>
+</button>
+</div>
+<template class="deep-tpl" id="deep-s4">
+<p><span class="deep-tag">المبدأ الهندسي الأساسي: Cost vs. Fault Tolerance</span> أي مهندس شبكات بيختار الـ <strong><bdi>Physical Topology</bdi></strong> (الشكل الفيزيائي لتوصيل الأجهزة والكابلات) بناءً على معادلة واحدة: <strong>التكلفة وعدد الكابلات مقابل تحمّل الأعطال (<bdi>Fault Tolerance</bdi>)</strong>. في الطرف الأرخص، الـ <strong><bdi>Bus</bdi></strong> بتوفر كابلات لكنها تعاني من <strong><bdi>Single Point of Failure (SPOF)</bdi></strong> كارثي: أي قطع في الكابل الرئيسي (أو فك الـ <bdi>Terminator</bdi> اللي بيمتص الإشارة المرتدة) يوقّع الشبكة كلها!</p>
+<p><span class="deep-tag">لماذا انتصرت Star في الـ LANs و Mesh في الـ Data Centers؟</span> في المكاتب والجامعات، <strong><bdi>Star Topology</bdi></strong> مع <bdi>Managed Switch</bdi> هي الأنجح لأن كل جهاز له كابل مخصص: لو كابل طالب اتقطع، هو بس اللي بيفصل وبقية المعمل شغال (<bdi>Failure Isolation</bdi>) وسهل تضيف أو تشيل أجهزة، مع وجود نقطة ضعف واحدة فقط هي السويتش المركزي. أما في الـ <strong><bdi>Core Networks</bdi></strong> ومراكز البيانات اللي مينفعش تقع ثانية واحدة، بنستخدم <strong><bdi>Mesh Topology</bdi></strong>: في <bdi>Full Mesh</bdi> لعدد <code>N</code> أجهزة، كل جهاز يحتاج <code>N − 1</code> بورتات، وعدد الروابط الكلي يساوي <code>N(N − 1) / 2</code> (فمثلاً <code>5</code> أجهزة تحتاج <code>10</code> كابلات، و<code>10</code> أجهزة تحتاج <code>45</code> كابل — نمو تربيعي مكلف جدًا!). عشان كده الشركات الكبيرة بتعمل <strong><bdi>Hybrid Topology</bdi></strong>: قلب الشبكة <bdi>Mesh</bdi> للاعتمادية القصوى، والفروع والمكاتب <bdi>Star</bdi> لتوفير التكلفة وسهولة الإدارة.</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 1 (Sec. 1.2: Physical Topology — Mesh, Star, Bus, Ring, Hybrid); Tanenbaum, Computer Networks (5th ed.), Ch. 1.</div>
+</template>
+<div class="callout callout-def">
+<div class="callout-label">DEFINITION — Network Topology</div>
+<div class="en-block"><strong>Network Topology:</strong> The physical layout of network components — how devices (computers, switches, routers, printers) are connected to each other and how data flows between them.</div>
+<span class="ar-hint">الشكل الفيزيائي لربط أجهزة الشبكة ببعضها وكيفية سريان البيانات بينها.</span>
+</div>
+<h3>1. <bdi>Star Topology (Centralized Connection)</bdi></h3>
+<ul class="en-list">
+<li>All devices connect to a central <strong>Managed Switch</strong> (or Hub in legacy diagrams) via dedicated links.</li>
+<li><strong>Pros:</strong> Easy to manage &amp; expand, <strong>failure isolation</strong> (one device/cable failure does not bring down the network), centralized control — <strong>most common LAN design</strong> (offices, schools, homes).</li>
+<li><strong>Cons:</strong> Higher cost, needs more cabling than Bus, and <strong>central Switch failure = entire network down</strong>.</li>
+</ul>
+<figure>
+<div class="diagram-frame"><img alt="Star topology connecting four stations" src="images/lec1_p24_star_topology.png"/></div>
+<figcaption>الشكل (4): طبولوجيا النجمة (<bdi>Star Topology</bdi>) — كل جهاز متصل بالجهاز المركزي (<bdi>Switch/Hub</bdi>) — المصدر: <bdi>NetworkLec 1</bdi>، ص 24</figcaption>
+</figure>
+<h3>2. <bdi>Bus Topology (Shared Backbone)</bdi></h3>
+<ul class="en-list">
+<li>All devices share a <strong>single backbone cable</strong> via drop lines and taps, with terminators at both cable ends; data travels in both directions along the main line.</li>
+<li><strong>Pros:</strong> Simple to install, cheap, requires less cabling than Star.</li>
+<li><strong>Cons:</strong> <strong>Single Point of Failure</strong> (backbone cable break = entire network down), <strong>one shared collision domain</strong> (performance drops as devices increase), hard to troubleshoot faults.</li>
+</ul>
+<figure>
+<div class="diagram-frame"><img alt="Bus topology connecting three stations" src="images/lec1_p26_bus_topology.png"/></div>
+<figcaption>الشكل (5): طبولوجيا الناقل (<bdi>Bus Topology</bdi>) — كابل رئيسي مشترك مع <bdi>Drop line / Tap / Cable end</bdi> — المصدر: <bdi>NetworkLec 1</bdi>، ص 26</figcaption>
+</figure>
+<h3>3. <bdi>Ring Topology (Circular Path)</bdi></h3>
+<ul class="en-list">
+<li>Each device connects to <strong>exactly two neighbors</strong> via repeaters, forming a closed loop; data travels in <strong>one direction</strong> around the ring.</li>
+<li><strong>Pros:</strong> Often uses <strong>Token Passing</strong> (controls who transmits → <strong>no collisions</strong>), equal access for all devices, predictable speed, simple data path.</li>
+<li><strong>Cons:</strong> <strong>One broken connection disrupts the entire ring</strong>, hard to add/remove devices, slows down with large size.</li>
+</ul>
+<figure>
+<div class="diagram-frame"><img alt="Ring topology connecting six stations" src="images/lec1_p28_ring_topology.png"/></div>
+<figcaption>الشكل (6): طبولوجيا الحلقة (<bdi>Ring Topology</bdi>) — مسار دائري مغلق عبر <bdi>Repeaters</bdi> — المصدر: <bdi>NetworkLec 1</bdi>، ص 28</figcaption>
+</figure>
+<h3>4. <bdi>Mesh Topology (Multiple Paths · High Redundancy)</bdi></h3>
+<ul class="en-list">
+<li>Every device connects to every other device (<strong>Full Mesh</strong>) or to multiple others (<strong>Partial Mesh</strong>).</li>
+<li><strong>Full Mesh Formula [إضافة]:</strong> For <code>N</code> devices, dedicated duplex links = <code>N(N − 1) / 2</code>, and ports per device = <code>N − 1</code> (e.g., 5 devices in Figure 7 require <code>5 × 4 / 2 = 10</code> links).</li>
+<li><strong>Pros:</strong> <strong>Highest redundancy &amp; fault tolerance</strong> (survives multiple link failures), secure &amp; reliable — best for data centers and mission-critical networks.</li>
+<li><strong>Cons:</strong> <strong>Very expensive</strong>, complex setup, requires massive cabling.</li>
+</ul>
+<figure>
+<div class="diagram-frame"><img alt="Fully connected mesh topology of five devices" src="images/lec1_p30_mesh_topology.png"/></div>
+<figcaption>الشكل (7): طبولوجيا الشبكة المترابطة (<bdi>Full Mesh</bdi>) لـ 5 أجهزة (10 روابط مباشرة) — المصدر: <bdi>NetworkLec 1</bdi>، ص 30</figcaption>
+</figure>
+<h3>5. <bdi>Hybrid Topology (Combined Design)</bdi></h3>
+<ul class="en-list">
+<li>Combines <strong>two or more topologies</strong> (e.g., Star + Bus, Star + Mesh, Star + Ring) to fit large enterprise needs (Core + Branch + Access layers).</li>
+<li><strong>Pros:</strong> Flexible design, highly scalable, inherits the best strengths of combined topologies.</li>
+<li><strong>Cons:</strong> Hard to design, expensive to manage, requires skilled administrators.</li>
+</ul>
+<figure>
+<div class="diagram-frame"><img alt="Hybrid topology: a star backbone with three bus networks" src="images/lec1_p32_hybrid_topology.png"/></div>
+<figcaption>الشكل (8): طبولوجيا هجينة (<bdi>Hybrid Topology</bdi>) — عمود فقري <bdi>Star</bdi> متصل بـ 3 شبكات <bdi>Bus</bdi> — المصدر: <bdi>NetworkLec 1</bdi>، ص 32</figcaption>
+</figure>
+<h3>Master Topology Comparison Table (ص 33)</h3>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Topology</th><th>Structure</th><th>Advantages</th><th>Disadvantages</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>STAR</strong></td><td>Central Switch</td><td>Easy to manage &amp; extend; device failure isolated; centralized control</td><td>High cost; central Switch failure = all down; needs more cables</td></tr>
+<tr><td><strong>BUS</strong></td><td>Shared Backbone</td><td>Simple to install; cheap; less cabling; easy to extend</td><td>Cable break = network down; 1 collision domain; slow with many devices; hard to find faults</td></tr>
+<tr><td><strong>RING</strong></td><td>Circular Path</td><td>Equal access (Token); no collisions; predictable speed; simple data path</td><td>One break stops all; hard to add devices; slow with large size</td></tr>
+<tr><td><strong>MESH</strong></td><td>Multiple Paths</td><td>Highest redundancy; very fault tolerant; secure &amp; reliable</td><td>Very expensive; complex setup; needs many cables (<code>N(N−1)/2</code> [إضافة])</td></tr>
+<tr><td><strong>HYBRID</strong></td><td>Combined Design</td><td>Flexible; scalable; combines strengths; fits large enterprises</td><td>Hard to design; expensive to manage; needs skilled admins</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ==================== SECTION 05 ==================== -->
+<section class="topic-section" id="s5">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">SECTION 05 <span class="dot-sep">·</span> NetworkLec 1 ص 34</div>
+<h2><bdi>Categories of Networks: LAN vs. MAN vs. WAN</bdi></h2>
+</div>
+<button class="deep-btn" data-deep="deep-s5" data-title="كيف تختلف شبكات LAN و MAN و WAN في الملكية والإدارة والنطاق الجغرافي؟" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+<span>شرح تفصيلي</span>
+</button>
+</div>
+<template class="deep-tpl" id="deep-s5">
+<p><span class="deep-tag">أبعد من المسافة الجغرافية: Ownership &amp; Administration</span> الفرق بين <bdi>LAN</bdi> و <bdi>MAN</bdi> و <bdi>WAN</bdi> مش مجرد كيلومترات بس؛ الأهم هو <strong>الملكية والإدارة (<bdi>Ownership</bdi>)</strong>: الـ <strong><bdi>LAN</bdi></strong> مملوكة ومدارة بالكامل لجهة واحدة (بيتك أو جامعتك أو شركتك)، فبتستخدم كابلاتها وسويتشاتها بسرعة عالية وتكلفة صيانة داخلية. الـ <strong><bdi>MAN</bdi></strong> بتغطي مدينة وتربط عدة <bdi>LANs</bdi> (زي فروع بنك أو مستشفيات داخل القاهرة) وغالبًا تديرها شركة اتصالات أو هيئة محلية. أما الـ <strong><bdi>WAN</bdi></strong> فتربط دول وقارات (أكبر مثال هو الإنترنت نفسه) وتعتمد على مزودي خدمة (<bdi>ISPs</bdi>) وروابط ألياف ضوئية بحرية وأقمار صناعية.</p>
+<div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 1 (Sec. 1.3: Networks History &amp; LAN/WAN); Kurose &amp; Ross (8th ed.), Ch. 1.</div>
+</template>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Category</th><th>Full Name</th><th>Typical Coverage</th><th>Example Environment</th><th>Key Idea</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><bdi>LAN</bdi></strong></td>
+<td>Local Area Network</td>
+<td>Single office / building / campus</td>
+<td>University building</td>
+<td>Local resource sharing</td>
+</tr>
+<tr>
+<td><strong><bdi>MAN</bdi></strong></td>
+<td>Metropolitan Area Network</td>
+<td>Town / city</td>
+<td>City-wide network</td>
+<td>Connects multiple LANs</td>
+</tr>
+<tr>
+<td><strong><bdi>WAN</bdi></strong></td>
+<td>Wide Area Network</td>
+<td>Country / continent / world</td>
+<td>ISP / intercity network</td>
+<td>Long-distance connectivity</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ==================== SECTION 06 ==================== -->
+<section class="topic-section" id="s6">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">SECTION 06 <span class="dot-sep">·</span> NetworkLec 1 ص 35–44</div>
+<h2><bdi>Network Security: Firewalls (Categories &amp; 5 Types)</bdi></h2>
+</div>
+<button class="deep-btn" data-deep="deep-s6" data-title="لماذا فشلت Packet Filtering وحدها فتطورت الجدران النارية إلى Stateful و Proxy و WAF و NGFW؟" type="button">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+<span>شرح تفصيلي</span>
+</button>
+</div>
+<template class="deep-tpl" id="deep-s6">
+<p><span class="deep-tag">التطور التاريخي للـ Firewalls: لماذا نحتاج 5 أنواع؟</span> أي باكت بيمشي في الشبكة مكوّن من 3 أجزاء: <strong><bdi>Header</bdi></strong> (عناوين IP والبورتات)، <strong><bdi>Payload</bdi></strong> (البيانات الفعلية)، و<strong><bdi>Trailer</bdi></strong> (نهاية الباكت). الجيل الأول <strong><bdi>Packet Filtering Firewall (Stateless ACL)</bdi></strong> كان عامل زي حارس أمن يبص على البطاقة بس (<code>Src IP, Dst IP, Port</code>) من غير ما يفتح الشنطة (<bdi>Payload</bdi>) ولا يفتكر هل أنت طلبت الزيارة دي أصلًا ولا لأ! فكان سريع ورخيص لكن أمانه ضعيف جدًا ضد الهجمات المخفية جوه بورتات مسموحة زي بورت 80 أو 443.</p>
+<p><span class="deep-tag">من Stateful إلى WAF و NGFW</span> لعلاج الثغرة دي، جاء <strong><bdi>Stateful Inspection Firewall</bdi></strong> بذاكرة (<strong><bdi>Conversation List / State Table</bdi></strong>): لو جهازك فتح جلسة مع يوتيوب، يسمح لردود يوتيوب فقط ويرفض أي باكت داخلي مفاجئ من هاكر. ثم أضاف <strong><bdi>Proxy Firewall</bdi></strong> عزلًا كاملًا بإنهاء الاتصال وإعادة إنشائه كوسيط لإخفاء الهوية الداخلية. ولما انتشرت هجمات الويب (<bdi>SQL Injection, XSS</bdi>) داخل ترافيك <code>HTTP/HTTPS</code> الشرعي، ظهر <strong><bdi>Web Application Firewall (WAF)</bdi></strong> في <strong>Layer 7</strong> لحماية السيرفرات. وأخيرًا جمع <strong><bdi>Next-Generation Firewall (NGFW)</bdi></strong> كل الدفاعات الحديثة معًا: <strong><bdi>URL Filtering</bdi></strong> + <strong><bdi>Deep Packet Inspection (DPI)</bdi></strong> لفحص الـ Payload + <strong><bdi>Intrusion Prevention System (IPS)</bdi></strong> لمنع الاختراق لحظيًا.</p>
+<div class="deep-ref">References: Kurose &amp; Ross, Computer Networking (8th ed.), Ch. 8 (Sec. 8.9: Securing TCP Connections, Firewalls &amp; IDS/IPS); Stallings, Network Security Essentials (6th ed.), Ch. 11–12.</div>
+</template>
+<h3>1. Firewall Categories: Host-Based (Software) vs. Network-Based (Hardware)</h3>
+<ul class="en-list">
+<li><strong>Software / Host-Based Firewall:</strong> Runs on an individual end device (e.g., <strong>Windows Firewall</strong> enabled by default) to protect that specific host.<span class="ar-hint">برنامج حماية بيشتغل على جهاز واحد (زي <bdi>Windows Firewall</bdi>).</span></li>
+<li><strong>Hardware / Network-Based Firewall:</strong> A dedicated physical firewall appliance placed at the network perimeter between the company's LAN and the Internet to protect all internal devices at once.<span class="ar-hint">جهاز هاردوير مخصص بيتحط على بوابة شبكة الشركة كلها لحمايتها من الإنترنت.</span></li>
+</ul>
+<figure>
+<div class="diagram-frame"><img alt="Software host-based firewall vs hardware network-based firewall" src="images/lec1_p36_firewall_hw_sw.png"/></div>
+<figcaption>الشكل (9): تصنيف جدار الحماية: <bdi>Software (Host-based / Windows Firewall)</bdi> مقابل <bdi>Hardware (Network-based)</bdi> — المصدر: <bdi>NetworkLec 1</bdi>، ص 36</figcaption>
+</figure>
+<h3>2. The 5 Types of Firewalls (من المحاضرة ص 38–44)</h3>
+<div class="callout callout-example">
+<div class="callout-label">📦 PACKET STRUCTURE REMINDER (ص 38)</div>
+<div class="en-block">A network packet consists of: <strong>Header</strong> (Sender's &amp; Receiver's IP + Port) + <strong>Payload</strong> (Actual data) + <strong>Trailer</strong> (Signifies the end).</div>
+</div>
+<ol class="en-list">
+<li><strong>Packet Filtering Firewall (ACL):</strong> Inspects <strong>only the Header</strong> (Sender IP, Receiver IP, Port number e.g., <code>192.168.1.1:8080</code>) against an <strong>Access Control List (ACL)</strong>. <strong>Pros:</strong> Simple &amp; low cost. <strong>Con:</strong> <strong>Low security</strong> because it does NOT inspect the <strong>Payload</strong>!</li>
+<li><strong>Stateful Inspection Firewall:</strong> <strong>More secure</strong> than packet filtering. Maintains a <strong>Conversation List</strong> (state table) recording active legitimate sessions (e.g., <code>User X IP ↔ YouTube IP</code>) and blocks unsolicited inbound attacks that do not match an open conversation.</li>
+<li><strong>Proxy Firewall:</strong> Acts as an <strong>intermediary server</strong> between internal clients and the Internet — prevents direct connections, inspects traffic on behalf of the client, and hides internal network identities.</li>
+<li><strong>Application Firewall / Web Application Firewall (WAF):</strong> Operates at the <strong>Application Layer (Layer 7)</strong> protecting a <strong>Web Server</strong> by inspecting <code>HTTP / HTTPS</code> traffic using firewall rules to block hackers while allowing legitimate users.</li>
+<li><strong>Next-Generation Firewall (NGFW):</strong> Modern all-in-one firewall combining 3 advanced capabilities: (1) <strong>URL Filtering &amp; Web Filtering</strong>, (2) <strong>Deep Packet Inspection (DPI)</strong> (inspects full Header + Payload + Trailer), and (3) <strong>Intrusion Prevention System (IPS)</strong> to actively stop attacks.</li>
+</ol>
+<figure>
+<div class="diagram-frame"><img alt="Packet filtering firewall using ACL and port number" src="images/lec1_p39_packet_filtering.png"/></div>
+<figcaption>الشكل (10): <bdi>Packet Filtering Firewall</bdi> يفحص الـ <bdi>Header</bdi> فقط (IP المرسل والمستقبل والـ <bdi>Port</bdi>) باستخدام <bdi>Access Control List (ACL)</bdi> — المصدر: <bdi>NetworkLec 1</bdi>، ص 39</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame"><img alt="Stateful inspection firewall using conversation list" src="images/lec1_p41_stateful_firewall.png"/></div>
+<figcaption>الشكل (11): <bdi>Stateful Inspection Firewall</bdi> يحتفظ بجدول <bdi>Conversation List</bdi> للجلسات النشطة ويحجب الهجمات غير المطلوبة — المصدر: <bdi>NetworkLec 1</bdi>، ص 41</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame"><img alt="Proxy firewall acting as intermediary" src="images/lec1_p42_proxy_firewall.png"/></div>
+<figcaption>الشكل (12): <bdi>Proxy Firewall</bdi> يعمل كوسيط بين المستخدم الداخلي والإنترنت بدون اتصال مباشر — المصدر: <bdi>NetworkLec 1</bdi>، ص 42</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame"><img alt="Web Application Firewall WAF at Application Layer" src="images/lec1_p43_waf_firewall.png"/></div>
+<figcaption>الشكل (13): <bdi>Web Application Firewall (WAF)</bdi> في طبقة <bdi>Application Layer</bdi> لفحص <code>HTTP/HTTPS</code> وحماية <bdi>Web Server</bdi> — المصدر: <bdi>NetworkLec 1</bdi>، ص 43</figcaption>
+</figure>
+<figure>
+<div class="diagram-frame"><img alt="Next-Generation Firewall NGFW with URL Filtering, DPI, and IPS" src="images/lec1_p44_ngfw_ips.png"/></div>
+<figcaption>الشكل (14): <bdi>Next-Generation Firewall (NGFW)</bdi>: يجمع بين <bdi>URL/Web Filtering</bdi> و <bdi>Deep Packet Inspection (DPI)</bdi> و <bdi>Intrusion Prevention System (IPS)</bdi> — المصدر: <bdi>NetworkLec 1</bdi>، ص 44</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Firewall Type</th><th>What It Inspects / Uses</th><th>Security Level &amp; Key Trait</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Packet Filtering</strong></td><td>Header only (Src/Dst IP, Port) via <strong>ACL</strong></td><td><strong>Low security</strong> (ignores Payload); simple &amp; cheap</td></tr>
+<tr><td><strong>Stateful Inspection</strong></td><td>Header + <strong>Conversation List</strong> (active sessions)</td><td><strong>More secure</strong>; blocks unsolicited inbound packets</td></tr>
+<tr><td><strong>Proxy Firewall</strong></td><td>Acts as intermediary (separates client &amp; Internet)</td><td>Strong isolation; hides internal client IP</td></tr>
+<tr><td><strong>WAF (Application)</strong></td><td><strong>Layer 7</strong> <code>HTTP / HTTPS</code> rules</td><td>Dedicated protection for <strong>Web Servers</strong></td></tr>
+<tr><td><strong>NGFW</strong></td><td><strong>URL Filtering + DPI (Full Payload) + IPS</strong></td><td><strong>Highest protection</strong>; stops hidden payload threats</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- ==================== INTERACTIVE LAB ==================== -->
+<section class="topic-section" id="s-lab">
+<div class="sec-top">
+<div class="sec-heading-wrap">
+<div class="sec-kicker">INTERACTIVE LAB</div>
+<h2>معمل محاكاة أساسيات الشبكات — <bdi>Devices, Topologies &amp; Firewalls</bdi></h2>
+</div>
+</div>
+<p class="ar-lead">جرّب بنفسك الفرق بين <bdi>Hub / Switch / Router</bdi>، واختبر ماذا يحدث عند قطع كابل في كل <bdi>Topology</bdi>، وتابع كيف يوقف كل نوع من <bdi>Firewalls</bdi> الهجمات. اضغط <strong>⛶ تكبير المعمل</strong> للعرض بملء الشاشة.</p>
+<div id="lab-lec1"></div>
+</section>
+<!-- ==================== EXPANDED ZATOONA ==================== -->
+<section class="topic-section" id="s-zatoona">
+<div class="sec-top"><div class="sec-heading-wrap"><h2>الزتونة الموسّعة للمقالي — <bdi>Ready-to-Write English Exam Sheet</bdi></h2></div></div>
+<div class="callout callout-zatoona" style="margin-bottom:0;">
+<div class="callout-label">📝 أهم 10 أسئلة مقالية متوقعة في المحاضرة الأولى (إجابات نموذجية بالإنجليزي)</div>
+<ol class="en-list" style="margin-bottom:0;">
+<li><strong>Define Data Communications &amp; list its 5 components:</strong> Exchange of data between two devices via a transmission medium. Five components: (1) <strong>Message</strong> (data), (2) <strong>Sender</strong>, (3) <strong>Receiver</strong>, (4) <strong>Transmission Medium</strong> (physical path), (5) <strong>Protocol</strong> (set of rules governing communication).</li>
+<li><strong>Compare Simplex, Half-Duplex, and Full-Duplex with examples:</strong> <strong>Simplex</strong> is unidirectional (Keyboard/Monitor); <strong>Half-Duplex</strong> allows both stations to send and receive but NOT simultaneously (Walkie-talkies); <strong>Full-Duplex</strong> allows simultaneous bidirectional transmission (Telephone network).</li>
+<li><strong>Differentiate between Point-to-Point and Multipoint connections:</strong> <strong>Point-to-Point</strong> provides a dedicated link between two devices with full capacity reserved; <strong>Multipoint (Multidrop)</strong> allows more than two devices to share a single link either spatially or time-shared.</li>
+<li><strong>Compare Hub, Switch, and Router across Layer, Address, Broadcast &amp; Collision Domains:</strong> <strong>Hub (L1)</strong> uses no address, broadcasts bits to all ports, 1 Collision &amp; 1 Broadcast domain, Half-Duplex; <strong>Switch (L2)</strong> uses MAC address table, 1 Collision domain per port, 1 Broadcast domain per VLAN, Full-Duplex; <strong>Router (L3)</strong> uses IP address &amp; routing table, separates both Collision and Broadcast domains, Full-Duplex.</li>
+<li><strong>Why is a Switch preferred over a Hub in modern LANs?</strong> A Switch forwards frames selectively using MAC addresses, isolates every port into its own collision domain, supports Full-Duplex, and delivers higher performance and security, whereas a Hub floods all ports in Half-Duplex with frequent collisions.</li>
+<li><strong>Compare Star and Bus Topologies:</strong> <strong>Star</strong> connects all devices to a central Switch (easy to manage, single cable fault isolated, higher cost, central Switch = SPOF); <strong>Bus</strong> uses a single shared backbone cable (cheap, less cabling, 1 collision domain, backbone break kills the entire network).</li>
+<li><strong>Compare Ring and Mesh Topologies:</strong> <strong>Ring</strong> forms a unidirectional closed loop using Token Passing (no collisions, equal access, but one break stops the entire ring); <strong>Mesh</strong> provides multiple redundant paths (<code>N(N−1)/2</code> links in Full Mesh → highest fault tolerance, but very expensive &amp; complex).</li>
+<li><strong>Compare LAN, MAN, and WAN:</strong> <strong>LAN</strong> covers a single office/building/campus for local resource sharing; <strong>MAN</strong> covers a town/city interconnecting multiple LANs; <strong>WAN</strong> spans countries/continents/world for long-distance connectivity (e.g., ISP/Internet).</li>
+<li><strong>Differentiate between Host-Based (Software) and Network-Based (Hardware) Firewalls:</strong> <strong>Host-based</strong> is software running on a single device (e.g., Windows Firewall); <strong>Network-based</strong> is a dedicated hardware firewall positioned between the internal LAN and the Internet protecting the entire network.</li>
+<li><strong>Compare the 5 Firewall Types:</strong> <strong>Packet Filtering</strong> checks only IP/Port headers via ACL (cheap, low security — no payload inspection); <strong>Stateful Inspection</strong> tracks active sessions in a Conversation List (blocks unsolicited attacks); <strong>Proxy</strong> acts as an intermediary hiding internal IPs; <strong>WAF</strong> operates at Layer 7 protecting Web Servers against HTTP/HTTPS attacks; <strong>NGFW</strong> combines URL Filtering + Deep Packet Inspection (DPI) + Intrusion Prevention System (IPS).</li>
+</ol>
+</div>
+</section>
+<!-- ==================== 18 EXAM QUESTIONS ==================== -->
+<section class="topic-section" id="s-qa">
+<div class="sec-top">
+<div class="sec-heading-wrap"><h2>أسئلة المراجعة</h2></div>
+<button class="icon-btn" id="toggle-all-qa" type="button">إظهار كل الإجابات</button>
+</div>
+<div class="qa-head-bar"><span class="qa-group-label">Part A — Multiple Choice</span></div>
+<div class="mcq-card" data-answer="C">
+<div class="mcq-prompt"><span class="q-badge">Q1</span><span>Which component of a data communications system is defined as the set of rules that govern communication between two devices?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Message</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Transmission Medium</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Protocol</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Receiver</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: C) Protocol</strong></div>
+<p>A <strong>Protocol</strong> is the agreed-upon set of rules governing how devices format, transmit, and interpret data. Without a protocol, devices may be physically connected but cannot communicate meaningfully.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A (Message)?</strong> The message is the data itself (text, video, audio), not the rules.</li>
+<li><strong>Why not B (Transmission Medium)?</strong> The medium is the physical path (cable/wireless), not the communication rules.</li>
+</ul>
+<span class="ar-hint">الـ <bdi>Protocol</bdi> هو مجموعة القواعد المتفق عليها بين المرسل والمستقبل عشان يفهموا بعض.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="B">
+<div class="mcq-prompt"><span class="q-badge">Q2</span><span>Walkie-talkies allow both stations to transmit and receive, but NOT at the same time. Which data flow mode is this?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Simplex</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Half-Duplex</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Full-Duplex</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Multipoint</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: B) Half-Duplex</strong></div>
+<p>In <strong>Half-Duplex</strong> mode, each station can both send and receive, but they must take turns (one transmits while the other receives). Walkie-talkies are the classic textbook example.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A (Simplex)?</strong> Simplex is strictly one-way (e.g., Keyboard → Monitor).</li>
+<li><strong>Why not C (Full-Duplex)?</strong> Full-Duplex transmits in both directions <em>simultaneously</em> (e.g., Telephone).</li>
+</ul>
+<span class="ar-hint">الـ <bdi>Half-Duplex</bdi> بيبعت ويستقبل بالتناوب (زي اللاسلكي <bdi>Walkie-talkie</bdi>)، عكس <bdi>Full-Duplex</bdi> (في نفس اللحظة زي التليفون).</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="A">
+<div class="mcq-prompt"><span class="q-badge">Q3</span><span>In which type of connection is the entire capacity of a dedicated link reserved exclusively between two devices?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Point-to-Point</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Multipoint (Multidrop)</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Time-shared</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Broadcast</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: A) Point-to-Point</strong></div>
+<p>A <strong>Point-to-Point</strong> connection dedicates the full link capacity strictly between two endpoints. By contrast, <strong>Multipoint (Multidrop)</strong> shares one link among more than two devices (spatially or time-shared).</p>
+<span class="ar-hint">وصلة مخصصة بين جهازين بس وبكامل السعة = <bdi>Point-to-Point</bdi>.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="C">
+<div class="mcq-prompt"><span class="q-badge">Q4</span><span>Which device operates at Layer 2, uses a MAC address table, provides one collision domain per port, and does NOT break broadcast domains by default?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Hub</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Router</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Switch</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Repeater</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: C) Switch</strong></div>
+<p>A <strong>Switch</strong> operates at <strong>Layer 2 (Data Link)</strong>, forwards frames selectively using a <strong>MAC Address Table</strong>, isolates each port into its own <strong>Collision Domain</strong>, supports Full-Duplex, and keeps all ports (per VLAN) in one <strong>Broadcast Domain</strong>.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A (Hub) or D (Repeater)?</strong> Both are Layer 1 devices with a single shared collision domain and no MAC table.</li>
+<li><strong>Why not B (Router)?</strong> Operates at Layer 3 using IP addresses and <em>separates</em> broadcast domains.</li>
+</ul>
+<span class="ar-hint">السويتش (L2) بيستخدم <bdi>MAC Table</bdi> وبيكسر الـ <bdi>Collision Domain</bdi> لكل بورت، لكنه ما بيكسرش الـ <bdi>Broadcast Domain</bdi>.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="D">
+<div class="mcq-prompt"><span class="q-badge">Q5</span><span>Which network device breaks BOTH collision domains AND broadcast domains while routing packets between LANs and WANs?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Hub</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Switch</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Repeater</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Router</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: D) Router</strong></div>
+<p>A <strong>Router (Layer 3)</strong> routes packets between different IP networks and drops local Layer 2 broadcasts at its interface boundary—meaning every router interface forms both a separate <strong>Collision Domain</strong> and a separate <strong>Broadcast Domain</strong>.</p>
+<span class="ar-hint">الراوتر (L3) هو الجهاز الوحيد في التلاتة اللي بيفصل الـ <bdi>Broadcast Domains</bdi> ويربط شبكات مختلفة.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="B">
+<div class="mcq-prompt"><span class="q-badge">Q6</span><span>In which topology does a single device's cable failure stay isolated without affecting other devices, yet failure of the central device brings the whole network down?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Bus</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Star</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Ring</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Full Mesh</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: B) Star Topology</strong></div>
+<p>In a <strong>Star</strong> topology, each device has a dedicated link to a central Switch—so one cut link isolates only that one PC. However, if the central Switch fails, all connected devices lose connectivity.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A (Bus) or C (Ring)?</strong> A single backbone/ring link break brings the entire network down, not just one device.</li>
+<li><strong>Why not D (Full Mesh)?</strong> Mesh has no single central device and survives multiple link failures.</li>
+</ul>
+<span class="ar-hint">في الـ <bdi>Star</bdi> عطل كابل جهاز واحد معزول، لكن عطل الـ <bdi>Switch</bdi> المركزي يوقّع الشبكة كلها.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="C">
+<div class="mcq-prompt"><span class="q-badge">Q7</span><span>Which topology commonly uses Token Passing to provide equal access and avoid collisions in a unidirectional circular path?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Star</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Bus</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Ring</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Mesh</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: C) Ring Topology</strong></div>
+<p>In a <strong>Ring</strong> topology, nodes form a closed loop with unidirectional traffic; <strong>Token Passing</strong> grants permission to transmit one node at a time, eliminating collisions and ensuring predictable, equal access.</p>
+<span class="ar-hint">نظام <bdi>Token Passing</bdi> + مسار دائري في اتجاه واحد بدون تصادم = <bdi>Ring Topology</bdi>.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="A">
+<div class="mcq-prompt"><span class="q-badge">Q8</span><span>A city-wide network connecting multiple university buildings and municipal LANs across a town is classified as a:</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) MAN (Metropolitan Area Network)</button>
+<button class="mcq-opt" data-opt="B" type="button">B) LAN (Local Area Network)</button>
+<button class="mcq-opt" data-opt="C" type="button">C) WAN (Wide Area Network)</button>
+<button class="mcq-opt" data-opt="D" type="button">D) PAN (Personal Area Network)</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: A) MAN (Metropolitan Area Network)</strong></div>
+<p>A <strong>MAN</strong> spans a town or city and is specifically designed to interconnect multiple local area networks (<strong>LANs</strong>). A LAN covers a single building/campus, while a WAN spans countries or continents.</p>
+<span class="ar-hint">ربط عدة <bdi>LANs</bdi> على مستوى مدينة كاملة = <bdi>MAN</bdi>.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="D">
+<div class="mcq-prompt"><span class="q-badge">Q9</span><span>Why is a Packet Filtering Firewall (ACL) considered to provide LOW security compared to Stateful Inspection or NGFW?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) It cannot read IP addresses or port numbers</button>
+<button class="mcq-opt" data-opt="B" type="button">B) It only works on wireless networks</button>
+<button class="mcq-opt" data-opt="C" type="button">C) It is too expensive for small networks</button>
+<button class="mcq-opt" data-opt="D" type="button">D) It inspects only the packet Header and does NOT inspect the Payload or session state</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: D) It inspects only the packet Header and does NOT inspect the Payload or session state</strong></div>
+<p>A <strong>Packet Filtering Firewall</strong> checks only Sender IP, Receiver IP, and Port number against an <strong>Access Control List (ACL)</strong>. Because it ignores the <strong>Payload</strong> (actual data) and does not track a Conversation List, malicious content hidden inside allowed ports passes right through.</p>
+<span class="ar-hint">الـ <bdi>Packet Filtering</bdi> بيبص في الـ <bdi>Header</bdi> بس ومبيفتّشش جوه الـ <bdi>Payload</bdi> ولا بيحفظ حالة الجلسات، فعشان كده أمانه منخفض.</span>
+</div></details>
+</div>
+<div class="mcq-card" data-answer="B">
+<div class="mcq-prompt"><span class="q-badge">Q10</span><span>Which firewall operates at the Application Layer (Layer 7) specifically to inspect HTTP/HTTPS traffic and protect a Web Server?</span></div>
+<div class="mcq-choices">
+<button class="mcq-opt" data-opt="A" type="button">A) Packet Filtering Firewall</button>
+<button class="mcq-opt" data-opt="B" type="button">B) Web Application Firewall (WAF)</button>
+<button class="mcq-opt" data-opt="C" type="button">C) Stateful Inspection Firewall</button>
+<button class="mcq-opt" data-opt="D" type="button">D) Layer 1 Hub</button>
+</div>
+<details><summary>الإجابة ▾</summary><div class="qa-answer">
+<div class="en-block"><strong>Correct: B) Web Application Firewall (WAF)</strong></div>
+<p>A <strong>WAF (Application Firewall)</strong> operates at <strong>Layer 7 (Application Layer)</strong> in front of a Web Server, inspecting <code>HTTP / HTTPS</code> requests against security rules to block web attackers while allowing legitimate users.</p>
+<ul class="en-list" style="margin-bottom:4px;">
+<li><strong>Why not A or C?</strong> Packet Filtering and Stateful Inspection operate primarily at Layers 3–4 (IP/Port/State) rather than inspecting HTTP web application payloads.</li>
+</ul>
+<span class="ar-hint">حماية <bdi>Web Server</bdi> وفحص <code>HTTP/HTTPS</code> في <bdi>Application Layer</bdi> = <bdi>WAF</bdi>.</span>
+</div></details>
+</div>
+<div class="qa-head-bar"><span class="qa-group-label">Part B — Essay &amp; Comparison</span></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q11</span><span class="qa-q-body">Explain the 5 components of a data communications system and why a Protocol is indispensable even when two devices are physically wired.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<div class="en-block"><strong>Model Answer:</strong></div>
+<ol class="en-list">
+<li><strong>Message:</strong> The information/data to be communicated (text, numbers, pictures, audio, video).</li>
+<li><strong>Sender:</strong> The device that sends the data message (computer, workstation, camera).</li>
+<li><strong>Receiver:</strong> The device that receives the message (computer, handset, monitor).</li>
+<li><strong>Transmission Medium:</strong> The physical path carrying the message (twisted-pair, coaxial, fiber, satellite/wireless).</li>
+<li><strong>Protocol:</strong> A set of rules governing data communications. <strong>Why indispensable:</strong> Without an agreed protocol, two physically connected devices cannot understand how to interpret bit timing, message formats, or errors—so they are connected but NOT communicating.</li>
+</ol>
+</div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q12</span><span class="qa-q-body">Compare Hub, Switch, and Router in terms of OSI Layer, Addressing, Collision Domains, Broadcast Domains, and Duplex Mode.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<div class="table-wrap" style="margin:6px 0;">
+<table>
+<thead><tr><th>Feature</th><th>Hub</th><th>Switch</th><th>Router</th></tr></thead>
+<tbody>
+<tr><td><strong>OSI Layer</strong></td><td>Layer 1 (Physical)</td><td>Layer 2 (Data Link)</td><td>Layer 3 (Network)</td></tr>
+<tr><td><strong>Address</strong></td><td>None</td><td>MAC Address</td><td>IP Address</td></tr>
+<tr><td><strong>Collision Domain</strong></td><td>One (all ports)</td><td>One per port</td><td>One per interface</td></tr>
+<tr><td><strong>Broadcast Domain</strong></td><td>One (all ports)</td><td>One per VLAN</td><td>Separates domains</td></tr>
+<tr><td><strong>Duplex Mode</strong></td><td>Half-Duplex only</td><td>Full-Duplex</td><td>Full-Duplex</td></tr>
+</tbody>
+</table>
+</div>
+</div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q13</span><span class="qa-q-body">Compare Star, Bus, Ring, and Mesh topologies regarding structure, fault tolerance, cabling cost, and primary use case.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<ul class="en-list" style="margin-bottom:0;">
+<li><strong>Star:</strong> Central Switch; isolates individual cable faults (but central Switch = SPOF); moderate/higher cabling; standard for modern LANs (offices, schools, homes).</li>
+<li><strong>Bus:</strong> Single shared backbone; backbone break kills entire network + 1 collision domain; cheapest with minimal cabling; legacy/simple setups.</li>
+<li><strong>Ring:</strong> Unidirectional closed loop (often Token Passing → no collisions); one break disrupts entire ring; moderate cabling; predictable access loops.</li>
+<li><strong>Mesh:</strong> Dedicated redundant links between nodes (<code>N(N−1)/2</code> in Full Mesh); highest fault tolerance; very expensive &amp; complex; data centers and mission-critical cores.</li>
+</ul>
+</div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q14</span><span class="qa-q-body">Differentiate between Packet Filtering Firewall, Stateful Inspection Firewall, and Proxy Firewall.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<ol class="en-list" style="margin-bottom:0;">
+<li><strong>Packet Filtering Firewall:</strong> Checks only Header fields (Sender IP, Receiver IP, Port) against a static <strong>Access Control List (ACL)</strong>. Fast and cheap, but low security because it ignores the payload and session state.</li>
+<li><strong>Stateful Inspection Firewall:</strong> Tracks active connections inside a <strong>Conversation List (State Table)</strong>; permits return traffic belonging to established outbound sessions and drops unsolicited inbound attacks (more secure).</li>
+<li><strong>Proxy Firewall:</strong> Acts as a full <strong>intermediary server</strong> between internal users and the Internet—terminates client requests and initiates separate external requests, hiding internal IPs and preventing direct access.</li>
+</ol>
+</div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q15</span><span class="qa-q-body">What is a Next-Generation Firewall (NGFW), and what are the 3 core security capabilities it integrates?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<div class="en-block"><strong>Model Answer:</strong></div>
+<p>A <strong>Next-Generation Firewall (NGFW)</strong> is an advanced all-in-one firewall that goes far beyond simple IP/port filtering by integrating three core capabilities:</p>
+<ol class="en-list" style="margin-bottom:0;">
+<li><strong>URL Filtering &amp; Web Filtering:</strong> Controls and blocks access to malicious or unauthorized websites.</li>
+<li><strong>Deep Packet Inspection (DPI):</strong> Inspects the complete packet—including the <strong>Payload</strong>, not just the Header—to detect hidden malware or policy violations.</li>
+<li><strong>Intrusion Prevention System (IPS):</strong> Actively detects and blocks cyberattacks and exploits in real time before they reach internal hosts.</li>
+</ol>
+</div></details></div>
+<div class="qa-head-bar"><span class="qa-group-label">Part C — Applied Problems</span></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q16</span><span class="qa-q-body"><strong>[Mesh Topology Link Calculation]</strong> A data center needs to connect <code>6</code> critical core servers in a <strong>Full Mesh</strong> topology. (a) How many dedicated duplex cables are required, and how many network ports must each server have? (b) If the data center expands to <code>8</code> servers, how many <em>additional</em> cables must be installed?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<ol class="en-list">
+<li><strong>Formulas for Full Mesh of <code>N</code> devices:</strong><br/>• Total duplex links = <code>N(N − 1) / 2</code><br/>• Ports per device = <code>N − 1</code></li>
+<li><strong>Part (a) — For <code>N = 6</code> servers:</strong><br/>• Total cables = <code>6 × (6 − 1) / 2 = 6 × 5 / 2 = 15 cables</code>.<br/>• Ports per server = <code>6 − 1 = 5 ports</code>.</li>
+<li><strong>Part (b) — Expanding to <code>N = 8</code> servers:</strong><br/>• New total cables = <code>8 × (8 − 1) / 2 = 8 × 7 / 2 = 28 cables</code>.<br/>• Additional cables needed = <code>28 − 15 = 13 new cables</code> (adding just 2 servers nearly doubled the cabling—proving why Full Mesh is expensive to scale!).</li>
+</ol>
+<span class="ar-hint">بإضافة سيرفرين بس (من 6 لـ 8)، عدد الكابلات زاد بـ 13 كابل دفعة واحدة! ده السبب العملي إن <bdi>Full Mesh</bdi> مكلف جدًا عند التوسع.</span>
+</div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q17</span><span class="qa-q-body"><strong>[Collision &amp; Broadcast Domain Counting]</strong> A company connects <strong>LAN A</strong> (4 PCs wired to a <strong>Switch</strong>) and <strong>LAN B</strong> (4 PCs wired to a <strong>Hub</strong>) using a single <strong>Router</strong> between them. Count the total number of (a) <strong>Broadcast Domains</strong> and (b) <strong>Collision Domains</strong> in this network.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<ol class="en-list">
+<li><strong>Part (a) — Broadcast Domains:</strong><br/>• Only a <strong>Router</strong> breaks Broadcast Domains (neither Switches nor Hubs break them by default).<br/>• The Router has 2 interfaces (one for LAN A, one for LAN B) → <strong>Total = 2 Broadcast Domains</strong>.</li>
+<li><strong>Part (b) — Collision Domains:</strong><br/>• <strong>LAN A (Switch):</strong> Every active Switch port is its own Collision Domain → 4 PC ports + 1 port connected to the Router = <strong>5 Collision Domains</strong>.<br/>• <strong>LAN B (Hub):</strong> All ports on a Hub (the 4 PCs + the link to the Router) share <strong>1 single Collision Domain</strong>.<br/>• <strong>Total = 5 + 1 = 6 Collision Domains</strong>.</li>
+</ol>
+<span class="ar-hint">قاعدة العد السريعة: كل بورت في السويتش = Collision Domain مستقل، والـ Hub كله مهما كان عليه أجهزة = 1 Collision Domain بس، وكل بورت في الراوتر = Broadcast Domain مستقل.</span>
+</div></details></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q18</span><span class="qa-q-body"><strong>[Firewall Security Scenario]</strong> A university hosts an online exam portal on a Web Server (Port <code>443</code>) and currently uses only a <strong>Packet Filtering Firewall (ACL)</strong> allowing Port <code>443</code>. (a) Why can a hacker still attack the portal? (b) Which specific firewall types should be deployed to protect the Web Server AND stop malware hidden inside allowed payloads?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer">
+<div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<ol class="en-list">
+<li><strong>Part (a) — Why Packet Filtering Fails:</strong> A Packet Filtering Firewall inspects <strong>only the Header</strong> (IP + Port) against its ACL. Because Port <code>443</code> is open for students, any malicious web exploit or malware hidden inside the packet's <strong>Payload</strong> matches the "Allow Port 443" rule and passes directly to the Web Server unchecked.</li>
+<li><strong>Part (b) — Proper Layered Defense:</strong><br/>• Deploy a <strong>Web Application Firewall (WAF)</strong> in front of the Web Server to inspect <strong>Layer 7 <code>HTTP/HTTPS</code></strong> traffic against web security rules and block web attacks.<br/>• Deploy a <strong>Next-Generation Firewall (NGFW)</strong> at the network perimeter providing <strong>Deep Packet Inspection (DPI)</strong> (inspecting full payloads), <strong>URL Filtering</strong>, and an <strong>Intrusion Prevention System (IPS)</strong> to actively stop hidden malware.</li>
+</ol>
+<span class="ar-hint">الـ <bdi>Packet Filtering</bdi> هيعدّي الهاكر طالما داخل على بورت 443 المفتوح؛ فالحل وضع <bdi>WAF</bdi> لحماية الـ Web Server في الطبقة السابعة + <bdi>NGFW</bdi> بفحص <bdi>DPI + IPS</bdi> على بوابة الشبكة.</span>
+</div></details></div>
+</section>
+<nav aria-label="التنقل بين المحاضرات" class="page-nav">
+<a class="nav-btn" href="index.html">→ السابق: الفهرس الرئيسي</a>
+<a class="nav-btn" href="lecture-02-network-fundamentals-and-models.html">التالي: المحاضرة 2 (Network Fundamentals &amp; Models) ←</a>
+</nav>
+<footer class="mc-footer">
+<div class="mc-footer-top">
+<div class="mc-footer-brand">
+<img alt="MindCoders" src="assets/logo/full-logo.png"/>
+<span class="hero-sep"></span>
+<div>
+<div class="mc-footer-title">CSC214 — Data Communications &amp; Computer Networks</div>
+<div class="mc-footer-sub">مُصمّم بالهوية الرسمية لـ <bdi>MindCoders</bdi> للعرض على الويب والهاتف والطباعة (أوفلاين 100%)</div>
+</div>
+</div>
+<div class="mc-social-group no-print">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+</div>
+<div class="mc-footer-bottom">
+<a class="mc-footer-credit" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon" style="width:20px;height:20px;font-size:0.68rem;">in</span>
+<span>Designed by Abdullah Elkholy — Level 2 • Head of TAT at MindCoders</span>
+</a>
+<span>MindCoders Design System • Warm Ivory B+C</span>
+</div>
+</footer></main>
+</div>
+<button aria-label="العودة للأعلى" class="back-to-top" id="back-to-top" type="button">↑</button>
+</body>
+</html>

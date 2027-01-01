@@ -1,8 +1,7 @@
 /* ==========================================================================
-   Networks Exam Summary — Offline Interactive UX Engine (Rebuilt)
-   Floating Deep Dive Modal (Prev/Next + ESC + Backdrop), Interactive MCQ
-   Self-Test + Score Counter, Scroll-Spy Rail, Instant Filter, Study Mode,
-   Dark Mode, Native <dialog> Lightbox, Print Auto-Open.
+   Networks Study Hub — Offline Interactive UX Engine
+   Floating Deep Dive Modal | Lightbox | Scroll-Spy | Quick Shortcuts |
+   Interactive MCQs | Study Mode | Dark Mode | Print Auto-Open
    ========================================================================== */
 (function () {
   const root = document.documentElement;
@@ -87,7 +86,7 @@
     const printBtn = document.getElementById("print-btn");
     if (printBtn) printBtn.addEventListener("click", function () { window.print(); });
 
-    // 5. Mobile Drawer
+    // 5. Mobile Drawer + Quick Rail Shortcuts (Lab / Zatoona / Q&A)
     const menuBtn = document.getElementById("menu-toggle");
     const sidebar = document.getElementById("sidebar");
     const backdrop = document.getElementById("sidebar-backdrop");
@@ -102,13 +101,31 @@
       });
     }
     if (backdrop) backdrop.addEventListener("click", closeDrawer);
+
+    // Inject clean 3-chip quick jump bar above TOC if on a lecture page
+    if (sidebar && !sidebar.querySelector(".rail-shortcuts")) {
+      const hasLab = document.getElementById("s-lab");
+      const hasZat = document.getElementById("s-zatoona");
+      const hasQa  = document.getElementById("s-qa");
+      if (hasLab || hasZat || hasQa) {
+        const bar = document.createElement("div");
+        bar.className = "rail-shortcuts";
+        bar.innerHTML =
+          (hasLab ? '<a class="rail-chip" href="#s-lab">المعمل</a>' : '') +
+          (hasZat ? '<a class="rail-chip" href="#s-zatoona">الزتونة</a>' : '') +
+          (hasQa  ? '<a class="rail-chip" href="#s-qa">الأسئلة</a>' : '');
+        const scrollBox = sidebar.querySelector(".sidebar-scroll");
+        if (scrollBox) sidebar.insertBefore(bar, scrollBox);
+      }
+    }
+
     if (sidebar) {
       sidebar.querySelectorAll("a").forEach(function (a) {
         a.addEventListener("click", closeDrawer);
       });
     }
 
-    // 6. Instant TOC Search (searches section text + Deep Dive templates too!)
+    // 6. Instant TOC Search (searches section text + Deep Dive templates)
     const searchInput = document.getElementById("toc-search");
     if (searchInput && sidebar) {
       const items = Array.from(sidebar.querySelectorAll(".toc-list[data-filterable] li"));
@@ -159,7 +176,7 @@
         '<div class="deep-window">' +
           '<div class="deep-win-head">' +
             '<div>' +
-              '<span class="deep-win-badge">🎓 Academic Deep Dive · First Principles</span>' +
+              '<span class="deep-win-badge">Academic Deep Dive · First Principles</span>' +
               '<h3 class="deep-win-title"></h3>' +
             '</div>' +
             '<button type="button" class="deep-win-close" aria-label="إغلاق">✕</button>' +
@@ -239,41 +256,27 @@
       dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
     }
 
-    // 10. Interactive MCQ Self-Test + Score Counter
+    // 10. Interactive MCQ Self-Test
     const mcqCards = Array.from(document.querySelectorAll(".mcq-card[data-answer]"));
-    const scoreEl = document.getElementById("mcq-score");
-    if (mcqCards.length > 0) {
-      const results = new Map();
-      function updateScore() {
-        if (!scoreEl) return;
-        let correct = 0;
-        results.forEach(function (v) { if (v) correct++; });
-        scoreEl.textContent = "النتيجة: " + correct + " / " + mcqCards.length;
-      }
-      updateScore();
-      mcqCards.forEach(function (card, idx) {
-        const right = card.dataset.answer;
-        const opts = Array.from(card.querySelectorAll(".mcq-opt"));
-        const det = card.querySelector("details");
-        opts.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            opts.forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); });
-            const chosen = btn.dataset.opt;
-            if (chosen === right) {
-              btn.classList.add("is-correct");
-              results.set(idx, true);
-            } else {
-              btn.classList.add("is-wrong");
-              const rightBtn = opts.find(function (o) { return o.dataset.opt === right; });
-              if (rightBtn) rightBtn.classList.add("is-correct");
-              results.set(idx, false);
-            }
-            if (det) det.open = true;
-            updateScore();
-          });
+    mcqCards.forEach(function (card) {
+      const right = card.dataset.answer;
+      const opts = Array.from(card.querySelectorAll(".mcq-opt"));
+      const det = card.querySelector("details");
+      opts.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          opts.forEach(function (o) { o.classList.remove("is-correct", "is-wrong"); });
+          const chosen = btn.dataset.opt;
+          if (chosen === right) {
+            btn.classList.add("is-correct");
+          } else {
+            btn.classList.add("is-wrong");
+            const rightBtn = opts.find(function (o) { return o.dataset.opt === right; });
+            if (rightBtn) rightBtn.classList.add("is-correct");
+          }
+          if (det) det.open = true;
         });
       });
-    }
+    });
 
     // 11. Expand / Collapse All Q&A Answers
     const toggleQaBtn = document.getElementById("toggle-all-qa");

@@ -1,94 +1,151 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+
+<html dir="rtl" lang="ar">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ملخص شبكات الحاسب — الرئيسية</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+<meta charset="utf-8"/><link href="assets/logo/symbol-blue.png" rel="icon" type="image/png"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MindCoders | ملخص شبكات الحاسب — الرئيسية</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
 </head>
-<body>
-  <div class="read-progress"></div>
+<body><!-- CLEAR MINDCODERS BLUE NEURAL WATERMARK -->
+<svg aria-hidden="true" id="mc-watermark" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="210" id="mc-wm-pattern" patternUnits="userSpaceOnUse" width="210">
+<g transform="rotate(-14 105 105)">
+<image height="100" href="assets/logo/symbol-blue.png" preserveAspectRatio="xMidYMid meet" width="100" x="55" y="55"/>
+</g>
+</pattern>
+</defs>
+<rect fill="url(#mc-wm-pattern)" height="100%" width="100%"></rect>
+</svg>
+<div class="read-progress"></div>
+<header class="topbar">
+<div class="topbar-start">
+<a class="brand" href="index.html" title="MindCoders — CSC214 Study Guide">
+<img alt="MindCoders Logo" class="brand-logo" src="assets/logo/full-logo.png"/>
+</a>
+<nav aria-label="المحاضرات" class="nav-links">
+<a class="nav-link active" href="index.html">الرئيسية</a>
+<a class="nav-link" href="lecture-01-introduction.html">المحاضرة 1</a>
+<a class="nav-link" href="lecture-02-network-fundamentals-and-models.html">المحاضرة 2</a>
+<a class="nav-link" href="lecture-03-application-layer.html">المحاضرة 3</a>
+</nav>
+</div>
+<div class="topbar-end">
+<button aria-label="تبديل الوضع الليلي" class="icon-btn" id="theme-toggle" type="button"></button>
+</div>
+</header>
+<div class="page-wrapper no-sidebar">
+<main class="doc-sheet">
+<header class="doc-hero"><img alt="" aria-hidden="true" class="hero-bg-symbol" src="assets/logo/symbol.png"/><div class="hero-top-row"><img alt="MindCoders" class="hero-brand-logo" src="assets/logo/full-logo.png"/><span class="hero-sep"></span><span class="hero-kicker">CSC214 · Data Communications &amp; Computer Networks</span><span class="hero-lec-badge">Lectures 1–3</span></div>
 
-  <header class="topbar">
-    <div class="topbar-start">
-      <a class="brand" href="index.html">
-        <span class="brand-dot">N</span>
-        <span class="brand-text">Networks Study Hub</span>
-      </a>
-      <nav class="nav-links" aria-label="المحاضرات">
-        <a class="nav-link active" href="index.html">الرئيسية</a>
-        <a class="nav-link" href="lecture-02-network-fundamentals-and-models.html">المحاضرة 2</a>
-        <a class="nav-link" href="lecture-03-application-layer.html">المحاضرة 3</a>
-      </nav>
-    </div>
-    <div class="topbar-end">
-      <button id="theme-toggle" class="icon-btn" type="button" aria-label="تبديل الوضع الليلي"></button>
-    </div>
-  </header>
-
-  <div class="page-wrapper no-sidebar">
-    <main class="doc-sheet">
-      <header class="doc-hero">
-        <span class="hero-kicker">CSC214 · Data Communications &amp; Computer Networks</span>
-        <h1>ملخصات امتحان شبكات الحاسب</h1>
-        <p class="hero-sub">
-          تجربة مذاكرة هادئة ومرتّبة بدون زحمة: ملخص سريع بصياغة إنجليزي جاهزة للمقالي مع سطر فهم بالعامية، و<strong>نافذة عائمة للشرح الأكاديمي التفصيلي (<bdi>Why → What → How</bdi>)</strong> عند كل عنوان، واختبارات تفاعلية بمستوى كويزات المادة.
+<h1>ملخصات ومعامل شبكات الحاسب</h1><div class="hero-rule"></div>
+<p class="hero-sub">
+          واجهة مذاكرة هادئة ومرتّبة بدون زحمة: ملخص ثنائي اللغة (صياغة إنجليزي جاهزة للمقالي + شرح بالعامية)، نافذة عائمة للشرح الأكاديمي التفصيلي (<bdi>Why → What → How</bdi>) عند كل قسم، معامل محاكاة تفاعلية بوضع ملء الشاشة، وأسئلة مراجعة محلولة بالتفصيل.
         </p>
-        <div class="hero-meta">
-          <span class="pill">أوفلاين 100%</span>
-          <span class="pill">نافذة شرح أكاديمي عائمة</span>
-          <span class="pill">وضع حفظ EN فقط</span>
-          <span class="pill">معامل محاكاة تفاعلية</span>
-          <span class="pill">أسئلة مراجعة هادئة ومرتبة</span>
-        </div>
-      </header>
-
-      <div class="lecture-grid">
-        <a class="lecture-card" href="lecture-02-network-fundamentals-and-models.html">
-          <div class="hero-meta">
-            <span class="pill">86 شريحة</span>
-            <span class="pill">10 نوافذ شرح تفصيلي</span>
-            <span class="pill">18 سؤال</span>
-          </div>
-          <h2>المحاضرة 2: <bdi>Network Fundamentals &amp; Models</bdi></h2>
-          <p>
-            عناصر الاتصال، تعريف وأهمية الشبكات، المكونات والأجهزة والوسائط، <bdi>LAN/MAN/WAN</bdi>، نماذج <bdi>OSI</bdi> و <bdi>TCP/IP</bdi>، الطبقات السبع + <bdi>Parity &amp; Checksum</bdi>، التغليف و <bdi>PDU</bdi>، والعنونة (<bdi>IP / MAC / Port</bdi>).
+<div class="hero-meta">
+<span class="pill">أوفلاين 100%</span>
+<span class="pill">3 محاضرات كاملة</span>
+<span class="pill">معامل محاكاة + تكبير ⛶</span>
+<span class="pill">نافذة شرح أكاديمي عائمة</span>
+<span class="pill">وضع حفظ EN فقط</span>
+</div>
+<div class="hero-links-row no-print">
+<div class="mc-social-group">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+<a class="mc-designer-badge" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon">in</span>
+<span class="mc-designer-meta">
+<span class="mc-designer-kicker">Designed by</span>
+<span class="mc-designer-name">Abdullah Elkholy <span class="mc-designer-role">• Level 2 • Head of TAT at MindCoders</span></span>
+</span>
+</a>
+</div></header>
+<div class="lecture-grid">
+<a class="lecture-card" href="lecture-01-introduction.html">
+<span class="lecture-num">Lecture 01 · 44 Slides</span>
+<h2><bdi>Introduction, Devices, Topologies &amp; Firewalls</bdi></h2>
+<p>
+            العناصر الخمسة للاتصال، <bdi>Simplex / Half / Full-Duplex</bdi>، <bdi>Point-to-Point vs Multipoint</bdi>، مقارنة <bdi>Hub / Switch / Router</bdi>، طبولوجيا <bdi>Star / Bus / Ring / Mesh / Hybrid</bdi>، <bdi>LAN/MAN/WAN</bdi>، وجميع أنواع الـ <bdi>Firewalls</bdi>.
           </p>
-          <div class="card-cta">
-            <span>ابدأ مذاكرة المحاضرة الثانية</span>
-            <span>←</span>
-          </div>
-        </a>
-
-        <a class="lecture-card" href="lecture-03-application-layer.html">
-          <div class="hero-meta">
-            <span class="pill">32 شريحة</span>
-            <span class="pill">6 نوافذ شرح تفصيلي</span>
-            <span class="pill">18 سؤال</span>
-          </div>
-          <h2>المحاضرة 3: <bdi>Application Layer</bdi></h2>
-          <p>
-            طبقة التطبيقات وجدول البورتات، <bdi>Client-Server</bdi> مقابل <bdi>P2P</bdi>، الويب (<bdi>HTTP/HTTPS/URL/Methods</bdi>)، الإيميل (<bdi>SMTP/POP/IMAP</bdi>)، خدمات <bdi>DNS / nslookup / DHCP (DORA)</bdi>، ومشاركة الملفات (<bdi>FTP / SMB</bdi>).
+<div class="hero-meta" style="margin-bottom:6px;">
+<span class="pill">14 رسمة</span>
+<span class="pill">معمل بـ 3 سيناريوهات</span>
+<span class="pill">18 سؤال</span>
+</div>
+<div class="card-cta">
+<span>ابدأ المحاضرة الأولى</span>
+<span>←</span>
+</div>
+</a>
+<a class="lecture-card" href="lecture-02-network-fundamentals-and-models.html">
+<span class="lecture-num">Lecture 02 · 86 Slides</span>
+<h2><bdi>Network Fundamentals &amp; OSI / TCP-IP Models</bdi></h2>
+<p>
+            عناصر الاتصال، المكونات والوسائط، نماذج <bdi>OSI</bdi> و <bdi>TCP/IP</bdi>، الطبقات السبع بالتفصيل + <bdi>Parity &amp; Checksum</bdi>، التغليف و <bdi>PDU</bdi>، العنونة (<bdi>IP / MAC / Port</bdi>)، ومعمل <bdi>HTTPS/TCP 443 vs VoIP/UDP 5004</bdi>.
           </p>
-          <div class="card-cta">
-            <span>ابدأ مذاكرة المحاضرة الثالثة</span>
-            <span>←</span>
-          </div>
-        </a>
-      </div>
-
-      <div class="callout callout-def">
-        <span class="callout-label">طريقة الاستخدام السريعة</span>
-        <div style="font-size:0.92rem; color:var(--ink-2);">
-          <strong>1)</strong> اقرأ الملخص السريع داخل الصفحة الرئيسية للدرس، ولما تحتاج تفهم «ليه وازاي» اضغط زرار <strong>🎓 شرح تفصيلي</strong> جنب أي عنوان هتفتحلك <strong>نافذة عائمة</strong> فيها الشرح الأكاديمي والمراجع مع أزرار تنقل بين الشروحات.<br>
-          <strong>2)</strong> قبل الامتحان بدقايق، قلّب السويتش فوق إلى <strong>حفظ EN فقط</strong> عشان تراجع الجمل الإنجليزي الصافية.<br>
-          <strong>3)</strong> في آخر كل محاضرة فيه 18 سؤال مراجعة (اختياري ومقالي ومسائل) بتنسيق بسيط وهادئ، وإجاباتها مخفية لحد ما تضغط عليها.
+<div class="hero-meta" style="margin-bottom:6px;">
+<span class="pill">24 رسمة</span>
+<span class="pill">معمل التغليف والتدفق</span>
+<span class="pill">18 سؤال</span>
+</div>
+<div class="card-cta">
+<span>ابدأ المحاضرة الثانية</span>
+<span>←</span>
+</div>
+</a>
+<a class="lecture-card" href="lecture-03-application-layer.html">
+<span class="lecture-num">Lecture 03 · 32 Slides</span>
+<h2><bdi>Application Layer &amp; Core Protocols</bdi></h2>
+<p>
+            طبقة التطبيقات وجدول البورتات، <bdi>Client-Server vs P2P</bdi>، الويب (<bdi>HTTP/HTTPS/URL</bdi>)، الإيميل (<bdi>SMTP/POP3/IMAP</bdi>)، خدمات <bdi>DNS / nslookup / DHCP (DORA)</bdi>، ومشاركة الملفات (<bdi>FTP 21/20 &amp; SMB</bdi>).
+          </p>
+<div class="hero-meta" style="margin-bottom:6px;">
+<span class="pill">12 رسمة</span>
+<span class="pill">معمل بـ 4 سيناريوهات</span>
+<span class="pill">18 سؤال</span>
+</div>
+<div class="card-cta">
+<span>ابدأ المحاضرة الثالثة</span>
+<span>←</span>
+</div>
+</a>
+</div>
+<div class="callout callout-def">
+<span class="callout-label">طريقة المذاكرة السريعة</span>
+<div style="font-size:0.92rem; color:var(--ink-2);">
+<strong>1)</strong> ذاكر الملخص المرتّب داخل الصفحة، وللفهم العميق اضغط زر <strong>شرح تفصيلي</strong> جنب أي عنوان لفتح النافذة العائمة الأكاديمية.<br/>
+<strong>2)</strong> جرّب <strong>المعمل التفاعلي</strong> في كل محاضرة (واستخدم زر <strong>⛶ تكبير المعمل</strong> أو أسهم الكيبورد <code>←</code> / <code>→</code>) لتثبيت السيناريوهات العملية.<br/>
+<strong>3)</strong> قبل الامتحان بدقائق، بدّل السويتش فوق لوضع <strong>حفظ EN فقط</strong> لمراجعة الجمل الإنجليزية الصافية وحل الـ 18 سؤال في آخر كل فصل.
         </div>
-      </div>
-    </main>
-  </div>
-
-  <button id="back-to-top" class="back-to-top" type="button" aria-label="العودة للأعلى">↑</button>
+</div>
+<footer class="mc-footer">
+<div class="mc-footer-top">
+<div class="mc-footer-brand">
+<img alt="MindCoders" src="assets/logo/full-logo.png"/>
+<span class="hero-sep"></span>
+<div>
+<div class="mc-footer-title">CSC214 — Data Communications &amp; Computer Networks</div>
+<div class="mc-footer-sub">مُصمّم بالهوية الرسمية لـ <bdi>MindCoders</bdi> للعرض على الويب والهاتف والطباعة (أوفلاين 100%)</div>
+</div>
+</div>
+<div class="mc-social-group no-print">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+</div>
+<div class="mc-footer-bottom">
+<a class="mc-footer-credit" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon" style="width:20px;height:20px;font-size:0.68rem;">in</span>
+<span>Designed by Abdullah Elkholy — Level 2 • Head of TAT at MindCoders</span>
+</a>
+<span>MindCoders Design System • Warm Ivory B+C</span>
+</div>
+</footer></main>
+</div>
+<button aria-label="العودة للأعلى" class="back-to-top" id="back-to-top" type="button">↑</button>
 </body>
 </html>

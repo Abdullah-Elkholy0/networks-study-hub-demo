@@ -2,24 +2,34 @@
 
 <html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8"/><link href="assets/logo/symbol-blue.png" rel="icon" type="image/png"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>المحاضرة 2: Network Fundamentals &amp; Models — ملخص شبكات الحاسب</title>
+<title>MindCoders | المحاضرة 2: Network Fundamentals &amp; Models — ملخص شبكات الحاسب</title>
 <link href="style.css" rel="stylesheet"/>
 <script defer="" src="script.js"></script>
 <script defer="" src="labs.js"></script></head>
-<body>
+<body><!-- CLEAR MINDCODERS BLUE NEURAL WATERMARK -->
+<svg aria-hidden="true" id="mc-watermark" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="210" id="mc-wm-pattern" patternUnits="userSpaceOnUse" width="210">
+<g transform="rotate(-14 105 105)">
+<image height="100" href="assets/logo/symbol-blue.png" preserveAspectRatio="xMidYMid meet" width="100" x="55" y="55"/>
+</g>
+</pattern>
+</defs>
+<rect fill="url(#mc-wm-pattern)" height="100%" width="100%"></rect>
+</svg>
 <div class="read-progress"></div>
 <!-- Glassmorphic Topbar -->
 <header class="topbar">
 <div class="topbar-start">
 <button aria-label="فتح الفهرس" class="icon-btn menu-toggle" id="menu-toggle" type="button">☰</button>
-<a class="brand" href="index.html">
-<span class="brand-dot">N</span>
-<span class="brand-text">Networks Study Hub</span>
+<a class="brand" href="index.html" title="MindCoders — CSC214 Study Guide">
+<img alt="MindCoders Logo" class="brand-logo" src="assets/logo/full-logo.png"/>
 </a>
 <nav aria-label="المحاضرات" class="nav-links">
 <a class="nav-link" href="index.html">الرئيسية</a>
+<a class="nav-link" href="lecture-01-introduction.html">المحاضرة 1</a>
 <a class="nav-link active" href="lecture-02-network-fundamentals-and-models.html">المحاضرة 2</a>
 <a class="nav-link" href="lecture-03-application-layer.html">المحاضرة 3</a>
 </nav>
@@ -30,7 +40,7 @@
 <button class="mode-opt" data-mode="en-only" type="button">حفظ EN فقط</button>
 </div>
 <button aria-label="طباعة" class="icon-btn" id="print-btn" title="طباعة أو حفظ PDF" type="button">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect height="8" width="12" x="6" y="14"></rect></svg>
 </button>
 <button aria-label="تبديل الوضع الليلي" class="icon-btn" id="theme-toggle" type="button"></button>
 </div>
@@ -61,6 +71,7 @@
 <nav>
 <ul class="toc-list">
 <li><a href="index.html">🏠 الفهرس الرئيسي</a></li>
+<li><a href="lecture-01-introduction.html">📙 المحاضرة 1: Introduction &amp; Firewalls</a></li>
 <li><a class="active" href="lecture-02-network-fundamentals-and-models.html">📘 المحاضرة 2: Fundamentals &amp; Models</a></li>
 <li><a href="lecture-03-application-layer.html">📗 المحاضرة 3: Application Layer</a></li>
 </ul>
@@ -72,19 +83,31 @@
 <div class="page-wrapper">
 <main class="doc-sheet">
 <!-- Hero Banner -->
-<header class="doc-hero">
-<span class="hero-kicker">Lecture 2 · Network Fundamentals &amp; Models</span>
-<h1><bdi>Communicating over the Network: Fundamentals &amp; Models</bdi></h1>
+<header class="doc-hero"><img alt="" aria-hidden="true" class="hero-bg-symbol" src="assets/logo/symbol.png"/><div class="hero-top-row"><img alt="MindCoders" class="hero-brand-logo" src="assets/logo/full-logo.png"/><span class="hero-sep"></span><span class="hero-kicker">Lecture 2 · Network Fundamentals &amp; Models</span><span class="hero-lec-badge">Lecture 02</span></div>
+
+<h1><bdi>Communicating over the Network: Fundamentals &amp; Models</bdi></h1><div class="hero-rule"></div>
 <p class="hero-sub">ملخص سريع بصياغة إنجليزي جاهزة للمقالي + سطر فهم بالعامية. اضغط <strong>شرح تفصيلي</strong> بجانب أي عنوان لفتح نافذة الشرح الأكاديمي العائمة (Why → What → How + المراجع).</p>
 <div class="hero-meta">
 <span class="pill">📄 <bdi>LEC 2.pdf</bdi> (46 ص)</span>
 <span class="pill">📄 <bdi>Network_lecture_2_2026.pdf.pdf</bdi> (40 ص)</span>
 <span class="pill">🎓 10 نوافذ شرح تفصيلي عائمة</span>
 </div>
-</header>
+<div class="hero-links-row no-print">
+<div class="mc-social-group">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+<a class="mc-designer-badge" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon">in</span>
+<span class="mc-designer-meta">
+<span class="mc-designer-kicker">Designed by</span>
+<span class="mc-designer-name">Abdullah Elkholy <span class="mc-designer-role">• Level 2 • Head of TAT at MindCoders</span></span>
+</span>
+</a>
+</div></header>
 <!-- ==================== SECTION 01 ==================== -->
 <section class="topic-section" id="s1">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 01 <span class="dot-sep">·</span> LEC 2.pdf ص 1–5</div><h2><bdi>Elements of Communication &amp; Network Definition</bdi></h2></div><button class="deep-btn" data-deep="deep-s1" data-title="لماذا نحتاج Encoding؟ وكيف تتحول البيانات إلى شبكة؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 01 <span class="dot-sep">·</span> LEC 2.pdf ص 1–5</div><h2><bdi>Elements of Communication &amp; Network Definition</bdi></h2></div><button class="deep-btn" data-deep="deep-s1" data-title="لماذا نحتاج Encoding؟ وكيف تتحول البيانات إلى شبكة؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s1">
 <p><span class="deep-tag">لماذا؟ Why</span> الذاكرة داخل الـ <bdi>Web Server</bdi> بتخزّن الصفحة كـ <bdi>Logical Bits (0s &amp; 1s)</bdi>؛ لكن سلك النحاس أو الهواء ما بيفهمش "صفر وواحد" كفكرة مجردة — الوسط الفيزيائي (<bdi>Physical Channel</bdi>) ما بينقلش غير <strong>طاقة فيزيائية متغيّرة مع الزمن (<bdi>Electromagnetic / Electrical / Optical Signals</bdi>)</strong>. بدون مرحلة تحويل (<bdi>Encoding</bdi>) وبث (<bdi>Transmitting</bdi>)، البيانات محبوسة جوه الجهاز ومستحيل تعبر المسافة للجهاز التاني.</p>
 <p><span class="deep-tag">ما هو وكيف يعمل؟ What &amp; How</span> ده بالظبط أصل <strong><bdi>Shannon–Weaver Communication Model</bdi></strong>: الـ <bdi>Message Source</bdi> بيولّد الـ <bdi>Message</bdi>، ثم الـ <bdi>Encoder</bdi> يطبّق <bdi>Line Coding / Modulation</bdi> لتحويل البِتّات إلى <bdi>Signal</bdi> محمية ضد الـ <bdi>Noise</bdi> ومحافظة على الـ <bdi>Clock Synchronization</bdi>، ثم الـ <bdi>Transmitter</bdi> (دائرة الإرسال على الـ <bdi>NIC</bdi>) يضخ الجهد الكهربائي أو النبضة الضوئية على الـ <bdi>Channel</bdi>. عند الطرف الآخر يحدث العكس تمامًا بترتيب معكوس (<bdi>Receiver → Decoder → Destination</bdi>).</p>
@@ -134,7 +157,7 @@
 </section>
 <!-- ==================== SECTION 02 ==================== -->
 <section class="topic-section" id="s2">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 02 <span class="dot-sep">·</span> LEC 2 ص 6–10، 42–43، 45 | 2026 ص 4</div><h2><bdi>Network Components, Devices &amp; Media</bdi></h2></div><button class="deep-btn" data-deep="deep-s2" data-title="التدرّج الهندسي من Repeater و Hub إلى Switch ثم Router + مفاضلة وسائط النقل" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 02 <span class="dot-sep">·</span> LEC 2 ص 6–10، 42–43، 45 | 2026 ص 4</div><h2><bdi>Network Components, Devices &amp; Media</bdi></h2></div><button class="deep-btn" data-deep="deep-s2" data-title="التدرّج الهندسي من Repeater و Hub إلى Switch ثم Router + مفاضلة وسائط النقل" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s2">
 <p><span class="deep-tag">لماذا تعددت الأجهزة؟ Why</span> كل جهاز وسيط (<bdi>Intermediary Device</bdi>) اتصمم لحل مشكلة هندسية محددة عند طبقة معينة في <bdi>OSI</bdi>:</p>
 <p><strong>1. مشكلة ضعف الإشارة ← <bdi>Repeater &amp; Hub (Layer 1)</bdi>:</strong> الإشارة الكهربائية في الكابل بتضعف مع المسافة (<bdi>Attenuation</bdi>). الـ <bdi>Repeater</bdi> بيعيد توليد الإشارة (<bdi>Signal Regeneration</bdi>)، والـ <bdi>Hub</bdi> عبارة عن <bdi>Multi-port Repeater</bdi>. <em>العيب القاتل:</em> لأنه شغال في L1 بس، مش بيفهم أي عناوين، فأي بِت يوصله على بورت بيكرره على <strong>كل البورتات التانية</strong> (<bdi>Flooding</bdi>)، وده بيخلي كل الأجهزة في <strong><bdi>Single Collision Domain</bdi></strong> (تصادمات مستمرة وهبوط حاد في الأداء).</p>
@@ -215,7 +238,7 @@
 </section>
 <!-- ==================== SECTION 03 ==================== -->
 <section class="topic-section" id="s3">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 03 <span class="dot-sep">·</span> LEC 2.pdf ص 11–14</div><h2><bdi>Network Types: LAN, MAN, WAN &amp; Internet</bdi></h2></div><button class="deep-btn" data-deep="deep-s3" data-title="لماذا يختلف التصميم الإداري والتقني بين LAN و MAN و WAN؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 03 <span class="dot-sep">·</span> LEC 2.pdf ص 11–14</div><h2><bdi>Network Types: LAN, MAN, WAN &amp; Internet</bdi></h2></div><button class="deep-btn" data-deep="deep-s3" data-title="لماذا يختلف التصميم الإداري والتقني بين LAN و MAN و WAN؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s3">
 <p><span class="deep-tag">المبدأ الهندسي Core Principle</span> التصنيف إلى <bdi>LAN / MAN / WAN</bdi> مش مجرد "مسافة بالمتر والكيلومتر" — الفرق الجوهري هو <strong>الملكية والإدارة (<bdi>Ownership &amp; Administration</bdi>)</strong> و<strong>اقتصاديات البنية التحتية</strong>.</p>
 <p><span class="deep-tag">المقارنة المعمارية</span> في الـ <strong><bdi>LAN</bdi></strong>، المؤسسة تمتلك الكابلات والسويتشات بالكامل داخل مبنى أو حرم جامعي، فتقدر تركّب <bdi>1/10 Gbps Ethernet</bdi> بتكلفة منخفضة و <bdi>Latency</bdi> قليل جدًا. في الـ <strong><bdi>MAN</bdi></strong>، بنربط عدة فروع داخل نفس المدينة عبر حلقات ألياف ضوئية عالية السعة (<bdi>Metro Ethernet / SONET / SDH</bdi>) تصل إلى <code>40 Gbps</code>. أما في الـ <strong><bdi>WAN</bdi></strong> (زي ربط فرع القاهرة بفرع الإسكندرية)، مستحيل الشركة تحفر الطريق الصحراوي لمد كابل خاص بها! لذلك بتستأجر سعات ووصلات من مزوّد خدمة اتصالات (<bdi>ISP / Telecom Carrier</bdi>) عبر تقنيات مثل <bdi>Leased Lines, DSL, Frame Relay, ATM</bdi>، وده سبب إن سرعات الوصلات التقليدية للـ <bdi>WAN</bdi> أقل وتكلفتها لكل <bdi>Mbps</bdi> أعلى من الـ <bdi>LAN</bdi>.</p>
@@ -263,7 +286,7 @@
 </section>
 <!-- ==================== SECTION 04 ==================== -->
 <section class="topic-section" id="s4">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 04 <span class="dot-sep">·</span> LEC 2 ص 15–21 | 2026 ص 1–3</div><h2><bdi>Reference Models, Protocols &amp; Standards</bdi></h2></div><button class="deep-btn" data-deep="deep-s4" data-title="لماذا لجأ المهندسون إلى Layered Architecture؟ وما الفرق بين OSI كمرجع و TCP/IP كواقع؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 04 <span class="dot-sep">·</span> LEC 2 ص 15–21 | 2026 ص 1–3</div><h2><bdi>Reference Models, Protocols &amp; Standards</bdi></h2></div><button class="deep-btn" data-deep="deep-s4" data-title="لماذا لجأ المهندسون إلى Layered Architecture؟ وما الفرق بين OSI كمرجع و TCP/IP كواقع؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s4">
 <p><span class="deep-tag">لماذا؟ Why</span> في السبعينات ومنتصف التمانينات كانت كل شركة كبرى بتبني معمارية مغلقة (<bdi>Proprietary Architecture</bdi>) زي <bdi>IBM SNA</bdi> و <bdi>DECnet</bdi>؛ يعني لو اشتريت سيرفرات من <bdi>IBM</bdi> مستحيل تتواصل مع أجهزة من شركة تانية (<bdi>Vendor Lock-in / Interoperability Problem</bdi>). بالإضافة لكده، نقل رسالة عبر العالم مشكلة هندسية ضخمة بتجمع كهرباء، توجيه، تصحيح أخطاء، وتشفير — كتابتها كقطعة برمجية واحدة (<bdi>Monolithic Design</bdi>) مستحيلة الصيانة والتطوير.</p>
 <p><span class="deep-tag">كيف يعمل مبدأ الطبقات؟ How Layering Works</span> الحل الهندسي هو <strong><bdi>Modularity &amp; Abstraction (Information Hiding)</bdi></strong>: نقسّم المهمة لطبقات متتالية، وكل طبقة بتقدّم <strong><bdi>Service</bdi></strong> للطبقة اللي فوقها عبر <strong><bdi>Interface</bdi></strong> واضح (مثل <code>4-3 interface</code> في الشكل 7) ومخفية تفاصيل تنفيذها الداخلية. <em>النتيجة العملية:</em> لما بتفصل كابل الـ <bdi>Ethernet (IEEE 802.3)</bdi> وتقلب اللاب على <bdi>Wi-Fi (IEEE 802.11)</bdi>، المتصفح (<bdi>HTTP</bdi>) و <bdi>TCP/IP</bdi> مش بيحصلهم أي تعديل لأن التغيير انحصر في الطبقتين 1 و 2 فقط!</p>
@@ -316,7 +339,7 @@
 </section>
 <!-- ==================== SECTION 05 ==================== -->
 <section class="topic-section" id="s5">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 05 <span class="dot-sep">·</span> LEC 2 ص 22–24 | 2026 ص 6–11</div><h2><bdi>OSI Upper Layers: Application (L7), Presentation (L6), Session (L5)</bdi></h2></div><button class="deep-btn" data-deep="deep-s5" data-title="الترابط بين L7 و L6 و L5 — من ضغطة زر المستخدم حتى تهيئة الجلسة المشفّرة" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 05 <span class="dot-sep">·</span> LEC 2 ص 22–24 | 2026 ص 6–11</div><h2><bdi>OSI Upper Layers: Application (L7), Presentation (L6), Session (L5)</bdi></h2></div><button class="deep-btn" data-deep="deep-s5" data-title="الترابط بين L7 و L6 و L5 — من ضغطة زر المستخدم حتى تهيئة الجلسة المشفّرة" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s5">
 <p><span class="deep-tag">لماذا فُصلت الطبقات العليا؟ Why</span> تخيّل إن جهاز <bdi>Windows</bdi> بيكلم سيرفر <bdi>Mainframe</bdi> أو <bdi>Linux</bdi>: الأول بيستخدم ترميز <bdi>ASCII/UTF-8</bdi> وترتيب بايتات <bdi>Little-Endian</bdi>، والتاني ممكن يستخدم ترميز مختلف أو محتاج البيانات مضغوطة ومشفّرة، وكمان المستخدم فاتح في نفس اللحظة 5 تابات على نفس الموقع ومحتاج كل جلسة تفضل معزولة عن التانية.</p>
 <p><span class="deep-tag">التسلسل الوظيفي How They Connect</span></p>
@@ -335,7 +358,7 @@
 <div class="en-block">Software on PCs representing the <strong>user interface to the network</strong>; supports user actions via protocols.</div>
 <span class="ar-hint">واجهة المستخدم مع الشبكة؛ كل فعل بيعمله المستخدم بيدعمه بروتوكول (تصفح ← HTTPS، ملفات ← FTP، إيميل ← SMTP).</span>
 </td>
-<td><code>HTTP/HTTPS</code>, <code>FTP</code>, <code>SMTP</code>, <code>POP3</code>, <code>Telnet</code></td>
+<td><code>HTTP</code>, <code>FTP</code>, <code>SMTP</code>, <code>POP3</code>, <code>Telnet</code></td>
 </tr>
 <tr>
 <td><strong>Layer 6<br/><bdi>Presentation</bdi></strong></td>
@@ -371,7 +394,7 @@
 </section>
 <!-- ==================== SECTION 06 ==================== -->
 <section class="topic-section" id="s6">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 06 <span class="dot-sep">·</span> LEC 2 ص 25–26 | 2026 ص 12–16</div><h2><bdi>Layer 4 (Transport) &amp; Layer 3 (Network)</bdi></h2></div><button class="deep-btn" data-deep="deep-s6" data-title="لماذا نحتاج Transport فوق Network؟ وكيف يعمل Segmentation و Flow Control و Routing؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 06 <span class="dot-sep">·</span> LEC 2 ص 25–26 | 2026 ص 12–16</div><h2><bdi>Layer 4 (Transport) &amp; Layer 3 (Network)</bdi></h2></div><button class="deep-btn" data-deep="deep-s6" data-title="لماذا نحتاج Transport فوق Network؟ وكيف يعمل Segmentation و Flow Control و Routing؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s6">
 <p><span class="deep-tag">لماذا نحتاج Transport Layer؟ Why</span> طبقة الـ <strong><bdi>Network (IP)</bdi></strong> بتقدم خدمة اسمها <strong><bdi>Best-Effort Host-to-Host Delivery</bdi></strong> فقط: يعني بتوصل الـ <bdi>Packet</bdi> لحد باب الجهاز (الـ <bdi>IP</bdi>) بس، ومن غير أي ضمان إنها هتوصل سليمة أو بالترتيب أو حتى هتوصل أصلًا! هنا بتظهر <strong>4 مشاكل</strong> لو مفيش <bdi>Transport Layer</bdi>: (1) الجهاز فاتح <bdi>Chrome</bdi> و <bdi>WhatsApp</bdi> و <bdi>FTP</bdi> سوا — مين فيهم هياخد البيانات؟ ← الحل <strong><bdi>Port Numbers (Multiplexing/Demultiplexing)</bdi></strong>. (2) ملف حجمه <code>50 MB</code> مش هيدخل في فريم واحد (الحد الأقصى للـ Ethernet MTU هو <code>1500 Bytes</code>) ← الحل <strong><bdi>Segmentation &amp; Sequence Numbers</bdi></strong> لتقطيعه وإعادة ترتيبه عند المستقبل (<bdi>Desegmentation</bdi>). (3) سيرفر بيبعت بـ <code>100 Mbps</code> لموبايل قدرته <code>10 Mbps</code> فيحصل <bdi>Buffer Overflow</bdi> وتقع الباكتس ← الحل <strong><bdi>Flow Control</bdi></strong> (الـ <bdi>Sliding Window</bdi> في TCP). (4) ضياع باكت في الطريق ← الحل <strong><bdi>Acknowledgments &amp; Retransmission</bdi></strong> في <bdi>TCP</bdi>.</p>
 <p><span class="deep-tag">متى نختار TCP مقابل UDP في الواقع؟</span> الـ <bdi>TCP</bdi> يضمن عدم ضياع ولا بايت واحد (فمثالي لـ <bdi>HTTP, FTP, Email, Banking</bdi>) لكنه يدفع ثمن ذلك <bdi>Latency</bdi> أعلى بسبب الـ <bdi>3-Way Handshake</bdi> وإعادة الإرسال. أما في مكالمة فيديو (<bdi>VoIP / Live Gaming</bdi>) أو استعلام <bdi>DNS</bdi> سريع، لو باكت صوت ضاعت من 300ms ما يهمنيش أعيد إرسالها وأعطّل المكالمة — الأهم السرعة اللحظية، وهنا ينتصر <strong><bdi>UDP</bdi></strong>!</p>
@@ -403,7 +426,7 @@
 <table>
 <thead><tr><th>Feature</th><th><bdi>TCP (Transmission Control Protocol)</bdi></th><th><bdi>UDP (User Datagram Protocol)</bdi></th></tr></thead>
 <tbody>
-<tr><td><strong>Connection</strong></td><td><div class="en-block">Connection-oriented transmission.</div><span class="ar-hint">بيفتح اتصال ويتأكد من استلام كل <bdi>Segment</bdi> قبل اللي بعده.</span></td><td><div class="en-block">Connectionless transmission.</div><span class="ar-hint">بيبعت على طول من غير ما يستنى تأكيد (<bdi>ACK</bdi>).</span></td></tr>
+<tr><td><strong>Connection</strong></td><td><div class="en-block">Connection-oriented transmission.</div><span class="ar-hint">بيفتح اتصال ويرسل <bdi>Segments</bdi> بنظام <bdi>Sliding Window</bdi> ويتأكد من استلامها بالترتيب عبر <bdi>ACKs</bdi>.</span></td><td><div class="en-block">Connectionless transmission.</div><span class="ar-hint">بيبعت على طول من غير فتح اتصال ولا تأكيد (<bdi>ACK</bdi>).</span></td></tr>
 <tr><td><strong>Reliability &amp; Speed</strong></td><td><div class="en-block">Reliable (acknowledgments &amp; retransmission).</div><span class="ar-hint">موثوق بس أبطأ نسبيًا.</span></td><td><div class="en-block">Unreliable, faster (low overhead).</div><span class="ar-hint">أسرع بكتير بس غير مضمون الوصول.</span></td></tr>
 </tbody>
 </table>
@@ -423,11 +446,11 @@
 </section>
 <!-- ==================== SECTION 07 ==================== -->
 <section class="topic-section" id="s7">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 07 <span class="dot-sep">·</span> LEC 2 ص 27–28 | 2026 ص 17–25، 27</div><h2><bdi>Layer 2 (Data Link) + Error Detection &amp; Layer 1 (Physical)</bdi></h2></div><button class="deep-btn" data-deep="deep-s7" data-title="لماذا يتغير الـ Frame عند كل وصلة؟ ولماذا يفشل Parity أحيانًا فتحتاج Checksum؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 07 <span class="dot-sep">·</span> LEC 2 ص 27–28 | 2026 ص 17–25، 27</div><h2><bdi>Layer 2 (Data Link) + Error Detection &amp; Layer 1 (Physical)</bdi></h2></div><button class="deep-btn" data-deep="deep-s7" data-title="لماذا يتغير الـ Frame عند كل وصلة؟ ولماذا يفشل Parity أحيانًا فتحتاج Checksum؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s7">
 <p><span class="deep-tag">لماذا يتغير الـ Frame؟ Why Framing Changes Per Hop</span> الـ <bdi>Physical Layer</bdi> ما تعرفش غير تيار متصل من الأصفار والوحايد (<bdi>Raw Bit Stream</bdi>). طبقة الـ <bdi>Data Link</bdi> بتعمل حاجتين جوهريتين على مستوى القفزة الواحدة (<bdi>Hop-to-Hop</bdi>): <strong><bdi>Framing</bdi></strong> (تحديد بداية ونهاية كل رسالة وإضافة <bdi>Header</bdi> فيه عناوين الـ <bdi>MAC</bdi> و <bdi>Trailer</bdi> لاكتشاف الأخطاء)، و<strong><bdi>Media Access Control (MAC)</bdi></strong> (تنظيم مين يتكلم إمتى على وسط مشترك زي الإيثرنت أو الواي فاي لمنع التصادم). لأن كل وصلة لها فيزياء مختلفة تمامًا (انظر الشكل 13: كابل <bdi>Ethernet</bdi> ← قمر صناعي <bdi>Satellite</bdi> ← لاسلكي <bdi>Wi-Fi</bdi>)، فالراوتر بيفك فريم الوصلة السابقة ويغلّف نفس الـ <bdi>IP Packet</bdi> داخل فريم جديد يناسب الوصلة التالية!</p>
 <p><span class="deep-tag">حقيقة عنوان MAC</span> عنوان الـ <bdi>MAC (48-bit = 6 Bytes = 12 Hex digits)</bdi> محروق في مصنع كارت الشبكة (<bdi>Burned-In Address</bdi>): أول 24 بت (6 خانات هيكسا) هي <strong><bdi>OUI</bdi></strong> (معرّف الشركة المصنّعة الممنوح من <bdi>IEEE</bdi>)، وآخر 24 بت هي رقم تسلسلي فريد للكارت.</p>
-<p><span class="deep-tag">لماذا Checksum أقوى من Parity؟</span> أثناء مرور الإشارة في الكابل، التداخل الكهرومغناطيسي (<bdi>EMI</bdi>) ممكن يقلب بت من <code>0</code> لـ <code>1</code>. <strong><bdi>Single-Bit Parity</bdi></strong> بيكتشف أي عدد <strong>فردي</strong> من الأخطاء (1، 3، 5 بتات مقلوبة) ببراعة وتكلفة بت واحد فقط؛ لكن لو حصل <strong><bdi>Burst Error</bdi></strong> وقلب <strong>بتّين مع بعض (عدد زوجي)</strong>، عدد الوحايد بيفضل زوجي والـ <bdi>Parity</bdi> بيعدّي الفريم الفاسد على إنه سليم! عشان كده بنلجأ لطرق أقوى مثل <strong><bdi>1's Complement Checksum</bdi></strong> (المستخدمة في <bdi>IP/TCP/UDP</bdi>) و <strong><bdi>CRC (Cyclic Redundancy Check)</bdi></strong> في <bdi>Ethernet Trailer (FCS)</bdi> لاكتشاف الأخطاء المتعددة بكفاءة أعلى بكتير.</p>
+<p><span class="deep-tag">لماذا Checksum أقوى من Parity؟</span> أثناء مرور الإشارة في الكابل، التداخل الكهرومغناطيسي (<bdi>EMI</bdi>) ممكن يقلب بت من <code>0</code> لـ <code>1</code>. <strong><bdi>Single-Bit Parity</bdi></strong> بيكتشف أي عدد <strong>فردي</strong> من الأخطاء (1، 3، 5 بتات مقلوبة) ببراعة وتكلفة بت واحد فقط؛ لكن لو حصل <strong><bdi>Burst Error</bdi></strong> وقلب <strong>بتّين مع بعض (عدد زوجي)</strong>، عدد الوحايد بيفضل زوجي والـ <bdi>Parity</bdi> بيعدّي الفريم الفاسد على إنه سليم! عشان كده بنلجأ لطرق أقوى مثل <strong><bdi>1's Complement Checksum</bdi></strong> (المستخدمة في <bdi>IP/TCP/UDP</bdi>؛ وملاحظة أكاديمية دقيقة: مثال المحاضرة يعرض فكرة 1's Complement على كلمة واحدة للتبسيط، بينما عمليًا تُجمع عدة كلمات <code>16-bit</code> مع <bdi>End-Around Carry</bdi> ثم يُؤخذ المتمم الأحادي) و <strong><bdi>CRC (Cyclic Redundancy Check)</bdi></strong> في <bdi>Ethernet Trailer (FCS)</bdi> لاكتشاف الأخطاء المتعددة بكفاءة أعلى بكتير.</p>
 <div class="deep-ref">References: Forouzan, Data Communications and Networking (5th ed.), Ch. 9–10 (Data Link Layer &amp; Error Detection: Parity, Checksum, CRC); Kurose &amp; Ross (8th ed.), Ch. 6 (Sec. 6.1–6.2).</div>
 </template>
 <h3>Layer 2 — <bdi>The Data Link Layer</bdi></h3>
@@ -500,7 +523,7 @@
 </section>
 <!-- ==================== SECTION 08 ==================== -->
 <section class="topic-section" id="s8">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 08 <span class="dot-sep">·</span> LEC 2 ص 29–34 | 2026 ص 28–35</div><h2><bdi>TCP/IP Model, Key Protocols &amp; OSI Comparison</bdi></h2></div><button class="deep-btn" data-deep="deep-s8" data-title="لماذا اكتفى TCP/IP بـ 4 طبقات؟ وكيف تتعاون بروتوكولات IP و ARP و ICMP معًا؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 08 <span class="dot-sep">·</span> LEC 2 ص 29–34 | 2026 ص 28–35</div><h2><bdi>TCP/IP Model, Key Protocols &amp; OSI Comparison</bdi></h2></div><button class="deep-btn" data-deep="deep-s8" data-title="لماذا اكتفى TCP/IP بـ 4 طبقات؟ وكيف تتعاون بروتوكولات IP و ARP و ICMP معًا؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s8">
 <p><span class="deep-tag">لماذا 4 طبقات؟ Why 4 Layers</span> مهندسو <bdi>DoD / ARPANET</bdi> لاحظوا عمليًا إن وظائف <bdi>Presentation</bdi> و <bdi>Session</bdi> بتعتمد بشدة على طبيعة كل تطبيق (مثلًا الـ <bdi>Browser</bdi> بيحتاج <bdi>TLS</bdi> و <bdi>Cookies</bdi> بينما استعلام <bdi>DNS</bdi> مش محتاج <bdi>Session</bdi> تقيلة)، فدمجوا الثلاث طبقات العليا في طبقة <strong><bdi>Application</bdi></strong> واحدة عشان كل تطبيق يختار اللي يحتاجه. وفي الأسفل، دمجوا L1 و L2 في <strong><bdi>Network Access</bdi></strong> لأن <bdi>IP</bdi> صُمّم ليعمل فوق <em>أي</em> تقنية رابط موجودة (Ethernet, Wi-Fi, PPP, ATM) بدون تقييدها.</p>
 <p><span class="deep-tag">علاقة البروتوكولات المساعدة في Internet Layer</span> الـ <strong><bdi>IP</bdi></strong> هو العمود الفقري للتوجيه لكنه أعمى عن العناوين الفيزيائية والأخطاء! لذلك بيستند على 3 مساعدين:<br/>
@@ -564,7 +587,7 @@
 </section>
 <!-- ==================== SECTION 09 ==================== -->
 <section class="topic-section" id="s9">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 09 <span class="dot-sep">·</span> LEC 2 ص 35–38 | 2026 ص 5، 26</div><h2><bdi>Encapsulation, Decapsulation, PDU &amp; Peer-to-Peer</bdi></h2></div><button class="deep-btn" data-deep="deep-s9" data-title="آلية الـ Encapsulation (مبدأ الأظرف المتداخلة) ولماذا تضع Data Link الـ FCS في الـ Trailer؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 09 <span class="dot-sep">·</span> LEC 2 ص 35–38 | 2026 ص 5، 26</div><h2><bdi>Encapsulation, Decapsulation, PDU &amp; Peer-to-Peer</bdi></h2></div><button class="deep-btn" data-deep="deep-s9" data-title="آلية الـ Encapsulation (مبدأ الأظرف المتداخلة) ولماذا تضع Data Link الـ FCS في الـ Trailer؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s9">
 <p><span class="deep-tag">المبدأ المعماري Principle</span> في التغليف (<bdi>Encapsulation</bdi>)، كل طبقة بتتعامل مع كامل وحدة البيانات القادمة من الطبقة الأعلى منها كـ <strong><bdi>Opaque Payload</bdi></strong> (صندوق مغلق لا يهمها محتواه)، وتضيف أمامه الـ <strong><bdi>Header</bdi></strong> الخاص بها فقط (تحكم وعناوين لنظيرتها على الطرف الآخر). ده يضمن استقلال الطبقات التام: طبقة <bdi>IP</bdi> لا تهتم هل جوه الـ <bdi>Payload</bdi> صفحة ويب ولا إيميل ولا صوت.</p>
 <p><span class="deep-tag">سؤال مهندسين ذكي</span> ليه <strong><bdi>Data Link (L2)</bdi></strong> هي الطبقة الوحيدة اللي بتضيف <strong><bdi>Trailer (FCS)</bdi></strong> في <em>آخر</em> الفريم مش في أوله؟ لأن كارت الشبكة (<bdi>NIC</bdi>) بيحسب قيمة اكتشاف الأخطاء (<bdi>CRC/FCS</bdi>) <strong>أثناء بث البِتّات على السلك في الوقت الحقيقي (<bdi>On-the-fly</bdi>)</strong>؛ فلو وضعها في الأول كان هيضطر يخزّن الفريم كله ويحسبها مرتين ويؤخر الإرسال، بينما وضعها في الآخر يسمح ببث الهيدر والبيانات فورًا ثم إلصاق ناتج الفحص في النهاية مباشرةً!</p>
@@ -607,7 +630,7 @@
 </section>
 <!-- ==================== SECTION 10 ==================== -->
 <section class="topic-section" id="s10">
-<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 10 <span class="dot-sep">·</span> LEC 2 ص 39–41 | 2026 ص 36–39</div><h2><bdi>Addressing &amp; Naming Schemes (MAC, IP, Port &amp; Specific)</bdi></h2></div><button class="deep-btn" data-deep="deep-s10" data-title="لماذا نحتاج IP و MAC و Port معًا؟ ماذا ينهار لو اكتفينا بواحد فقط؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
+<div class="sec-top"><div class="sec-heading-wrap"><div class="sec-kicker">SECTION 10 <span class="dot-sep">·</span> LEC 2 ص 39–41 | 2026 ص 36–39</div><h2><bdi>Addressing &amp; Naming Schemes (MAC, IP, Port &amp; Specific)</bdi></h2></div><button class="deep-btn" data-deep="deep-s10" data-title="لماذا نحتاج IP و MAC و Port معًا؟ ماذا ينهار لو اكتفينا بواحد فقط؟" type="button"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg><span>شرح تفصيلي</span></button></div>
 <template class="deep-tpl" id="deep-s10">
 <p><span class="deep-tag">لماذا لا يكفي MAC وحده للإنترنت؟ Why</span> عنوان الـ <strong><bdi>MAC</bdi></strong> هو عنوان <strong>مسطّح (<bdi>Flat Address</bdi>)</strong> زي رقم البطاقة الشخصية؛ لا يدل إطلاقًا على موقعك الجغرافي أو شبكتك! لو حاولنا توجيه الإنترنت بالـ <bdi>MAC</bdi> وحده، كل راوتر في العالم هيضطر يخزّن في جدول التوجيه بتاعه عناوين <strong>مليارات الأجهزة</strong> واحد واحد (مستحيل فيزيائيًا وذاكريًا). على العكس، الـ <strong><bdi>IP Address</bdi></strong> عنوان <strong>هرمي (<bdi>Hierarchical Address</bdi>)</strong> زي عنوان البريد (دولة ← مدينة ← شارع ← شقة)، فالراوتر بيبص على جزء الشبكة فقط (<bdi>Prefix Aggregation</bdi>) ويوجه ملايين الأجهزة بسطر واحد في جدول التوجيه.</p>
 <p><span class="deep-tag">إذن لماذا لا نستغني عن MAC؟</span> لأن كارت الشبكة (<bdi>NIC</bdi>) والسويتش بيعملوا تصفية سريعة جدًا في الهاردوير (<bdi>Layer 2 Silicon</bdi>) داخل الشبكة المحلية، كمان الجهاز أول ما يفتح قبل ما ياخد <bdi>IP</bdi> (أثناء <bdi>DHCP</bdi>) لازم يكون عنده هوية محلية فورية وهي الـ <bdi>MAC</bdi>! وتخيل الأمر زي مسافر طاير من القاهرة لنيويورك بترانزيت في باريس: <strong>وجهتك النهائية (القاهرة ← نيويورك) هي الـ <bdi>IP</bdi> الثابت</strong>، أما <strong>تذكرة كل رحلة على حدة (القاهرة→باريس ثم باريس→نيويورك) فهي الـ <bdi>MAC</bdi> اللي بيتغير عند كل راوتر/مطار!</strong></p>
@@ -659,7 +682,6 @@
 </figure>
 </section>
 <!-- ==================== EXPANDED ZATOONA ==================== -->
-
 <section class="topic-section" id="s-lab">
 <div class="sec-top">
 <div class="sec-heading-wrap">
@@ -667,32 +689,8 @@
 <h2>معمل محاكاة انتقال البيانات — <bdi>End-to-End Encapsulation &amp; Flow Control</bdi></h2>
 </div>
 </div>
-<p class="ar-lead">تتبّع رحلة طلب <code>GET /exam.pdf</code> خطوة بخطوة من <strong>Host A</strong> (سرعة <code>100 Mbps</code>) عبر <strong>Router R1</strong> إلى <strong>Host B</strong> (سرعة <code>10 Mbps</code>)، ولاحظ تغيّر الـ <bdi>PDU</bdi> وتبديل الـ <bdi>MAC</bdi> وثبات الـ <bdi>IP</bdi> وتأثير التبديل بين <code>TCP</code> و <code>UDP</code> على الـ <bdi>Flow Control</bdi>.</p>
-<div class="lab-shell" id="lab-lec2">
-<div class="lab-bar">
-<div aria-label="بروتوكول طبقة النقل" class="lab-tabs" role="group">
-<button class="lab-tab active" data-proto="TCP" type="button">TCP (Flow Control + Reliable)</button>
-<button class="lab-tab" data-proto="UDP" type="button">UDP (Connectionless, Fast)</button>
-</div>
-<div class="lab-controls">
-<button class="lab-btn" data-act="prev" type="button">→ السابق</button>
-<button class="lab-btn primary" data-act="next" type="button">التالي ←</button>
-<button class="lab-btn" data-act="play" type="button">▶ تشغيل</button>
-<button class="lab-btn" data-act="reset" type="button">↺ إعادة</button>
-</div>
-</div>
-<div class="lab-steps-rail"></div>
-<div class="lab-stage"></div>
-<div class="pdu-bar-wrap">
-<div class="pdu-bar-label"></div>
-<div class="pdu-blocks"></div>
-</div>
-<div class="lab-inspector">
-<div class="lab-meta-row"></div>
-<p class="lab-explain-en"></p>
-<p class="lab-explain-ar"></p>
-</div>
-</div>
+<p class="ar-lead">تتبّع رحلة البيانات خطوة بخطوة من <strong>PC A</strong> (<code>100 Mbps</code>) عبر <strong>Router R1</strong> إلى <strong>Mobile D</strong> (<code>10 Mbps</code>) وقارن بين <strong><bdi>HTTPS / TCP 443</bdi></strong> (تشفير <bdi>SSL</bdi> + <bdi>Flow Control</bdi> عبر <code>rwnd</code>) و <strong><bdi>VoIP / UDP 5004</bdi></strong> (صوت مباشر بدون تأخير). يمكنك الضغط على <strong>⛶ تكبير المعمل</strong> للعرض بملء الشاشة.</p>
+<div id="lab-lec2"></div>
 </section>
 <section class="topic-section" id="s-zatoona">
 <div class="sec-top"><div class="sec-heading-wrap"><h2>الزتونة الموسّعة للمقالي — <bdi>Complete Ready-to-Write English Exam Sheet</bdi></h2></div></div>
@@ -700,7 +698,7 @@
 <table>
 <thead><tr><th>OSI Layer</th><th>TCP/IP Layer</th><th>PDU</th><th>Address / Delivery</th><th>Devices</th><th>Key Protocols / Functions</th></tr></thead>
 <tbody>
-<tr><td><strong>7. Application</strong></td><td rowspan="3"><strong>Application</strong></td><td rowspan="3"><code>Data</code></td><td>Specific (URL/Email)</td><td rowspan="4">Host (PC/Server)</td><td>HTTP/S, FTP, SMTP, POP3, DNS, Telnet</td></tr>
+<tr><td><strong>7. Application</strong></td><td rowspan="3"><strong>Application</strong></td><td rowspan="3"><code>Data</code></td><td>Specific (URL/Email)</td><td rowspan="4">Host (PC/Server)</td><td>HTTP, FTP, SMTP, POP3, DNS, Telnet</td></tr>
 <tr><td><strong>6. Presentation</strong></td><td>—</td><td>Translation, Compression, Encryption (SSL), ASCII/JPG</td></tr>
 <tr><td><strong>5. Session</strong></td><td>—</td><td>Establish/Manage/Terminate orders, Duplex, AuthN/AuthZ</td></tr>
 <tr><td><strong>4. Transport</strong></td><td><strong>Transport</strong></td><td><code>Segment</code></td><td>Port (Process-to-Process)</td><td>TCP, UDP, SCTP; Segmentation, Sequencing, Flow Control</td></tr>
@@ -726,7 +724,7 @@
 </ol>
 </div>
 </section>
-<!-- ==================== 18 PARETO EXAM QUESTIONS ==================== -->
+<!-- ==================== EXAM QUESTIONS ==================== -->
 <section class="topic-section" id="s-qa">
 <div class="sec-top"><div class="sec-heading-wrap"><h2>أسئلة المراجعة</h2></div><button class="icon-btn" id="toggle-all-qa" type="button">إظهار كل الإجابات</button></div>
 <div class="qa-head-bar"><span class="qa-group-label">Part A — Multiple Choice</span></div>
@@ -794,7 +792,7 @@
 </ul>
 <span class="ar-hint">الراوتر بيفك ظرف الـ <bdi>Frame</bdi> القديم ويلبس نفس الـ <bdi>IP Packet</bdi> ظرف <bdi>Frame</bdi> جديد مناسب للكابل أو الوايرلس اللي بعده.</span></div></details></div>
 <div class="qa-head-bar"><span class="qa-group-label">Part B — Essay &amp; Comparison</span></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q11</span><span class="qa-q-body">Why did the networking industry face an interoperability problem in the mid-1980s, and how does the OSI layered model solve it?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q11</span><span class="qa-q-body">Why did the networking industry face an interoperability problem in the mid-1980s, and how does the OSI layered model solve it?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer:</strong></div>
 <ol class="en-list">
 <li><strong>The Mid-1980s Problem:</strong> Early networking vendors built proprietary hardware and software standards (each company used its own closed architecture), making multi-vendor networks <strong>incompatible</strong> and unable to communicate.</li>
 <li><strong>How OSI-RM Solved It (4 Key Benefits):</strong>
@@ -804,7 +802,7 @@
         <br/>• <strong>Divides complex communication</strong> into 7 smaller parts, simplifying learning and troubleshooting.</li>
 </ol>
 <span class="ar-hint">النقطتين اللي لازم تكتبهم في السؤال ده: سبب المشكلة (معايير مغلقة غير متوافقة بين الشركات) + الأربع فوايد بتوع <bdi>OSI</bdi> اللي حلّوها.</span></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q12</span><span class="qa-q-body">Differentiate clearly between the Session Layer (L5) and Transport Layer (L4) regarding connection management and their distinct sub-functions.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Session (L5) vs. Transport (L4):</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q12</span><span class="qa-q-body">Differentiate clearly between the Session Layer (L5) and Transport Layer (L4) regarding connection management and their distinct sub-functions.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Session (L5) vs. Transport (L4):</strong></div>
 <ol class="en-list">
 <li><strong>Session Layer (Layer 5) — Gives Orders &amp; Controls Dialog:</strong>
 <br/>• Ensures all prerequisites for opening a session exist and <strong>gives orders</strong> for session establishment, management, and termination.
@@ -814,14 +812,14 @@
         <br/>• Executes <strong>Segmentation &amp; Desegmentation</strong>, <strong>Sequencing</strong> (using Port &amp; Sequence numbers), <strong>End-to-End Check</strong>, <strong>Error Detection &amp; Correction</strong>, <strong>Flow Control</strong>, and chooses <strong>TCP</strong> (reliable, connection-oriented) vs. <strong>UDP</strong> (unreliable, connectionless).</li>
 </ol>
 <span class="ar-hint">الكلمة المفتاحية في الفرق: <strong>Session = Give Orders</strong> (بتنظم الحوار والصلاحيات)، أما <strong>Transport = Actual Mechanism</strong> (التنفيذ الفعلي للتقطيع والترتيب والتدفق).</span></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q13</span><span class="qa-q-body">Why do networks need BOTH Logical (IP) and Physical (MAC) addresses—plus Port addresses? Explain the role of each.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Why All Three Addresses Are Essential:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q13</span><span class="qa-q-body">Why do networks need BOTH Logical (IP) and Physical (MAC) addresses—plus Port addresses? Explain the role of each.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — Why All Three Addresses Are Essential:</strong></div>
 <ol class="en-list">
 <li><strong>Logical Address — IP (Layer 3):</strong> Hierarchical address enabling <strong>end-to-end delivery</strong> and routing across different networks. It <strong>stays constant</strong> from original sender to final destination. <em>(Without IP, flat MAC addresses could not scale for global Internet routing.)</em></li>
 <li><strong>Physical Address — MAC (Layer 2):</strong> Flat 48-bit (12 hex digits) address burned on the NIC for <strong>hop-to-hop delivery</strong> inside a local link/LAN. It <strong>changes at every router</strong> as the frame moves from one network to the next.</li>
 <li><strong>Port Address (Layer 4):</strong> Identifies the specific running application/process (<strong>process-to-process delivery</strong>), allowing one host to run web browsing, email, and file transfers simultaneously without mixing their data.</li>
 </ol>
 <span class="ar-hint">الخلاصة: <strong>IP</strong> يوصل للجهاز النهائي عبر الشبكات (ثابت)، <strong>MAC</strong> يوصّل لكل قفزة/راوتر (بيتغير)، و <strong>Port</strong> يوصّل للبرنامج المحدد جوه الجهاز.</span></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q14</span><span class="qa-q-body">Compare OSI (7 layers) and TCP/IP (4 layers): show how the layers map to each other and identify where the key parallels lie.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — OSI (7 Layers) vs. TCP/IP (4 Layers):</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q14</span><span class="qa-q-body">Compare OSI (7 layers) and TCP/IP (4 layers): show how the layers map to each other and identify where the key parallels lie.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer — OSI (7 Layers) vs. TCP/IP (4 Layers):</strong></div>
 <div class="table-wrap" style="margin:8px 0;">
 <table>
 <thead><tr><th>OSI Model (7 Layers)</th><th>TCP/IP Model (4 Layers)</th><th>Mapping Note</th></tr></thead>
@@ -834,7 +832,7 @@
 </table>
 </div>
 <div class="en-block"><strong>Key Parallels:</strong> Both models align most directly at the <strong>Transport</strong> and <strong>Network / Internet</strong> layers.</div></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q15</span><span class="qa-q-body">List the 5 factors to consider when selecting network transmission media, and compare Copper, Fiber Optics, and Wireless signal types.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q15</span><span class="qa-q-body">List the 5 factors to consider when selecting network transmission media, and compare Copper, Fiber Optics, and Wireless signal types.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Model Answer:</strong></div>
 <p><strong>1) Five Media Selection Considerations:</strong> (1) <strong>Distance</strong> the medium can carry the signal, (2) <strong>Environment</strong> it operates in (e.g., interference/weather), (3) Required <strong>Bandwidth</strong>, (4) <strong>Cost of medium and installation</strong>, (5) <strong>Cost of connectors and equipment</strong>.</p>
 <p><strong>2) Comparison of Signal Types:</strong></p>
 <ul class="en-list" style="margin-bottom:0;">
@@ -843,7 +841,7 @@
 <li><strong>Wireless:</strong> Encodes bits into patterns of <strong>electromagnetic waves</strong>.</li>
 </ul></div></details></div>
 <div class="qa-head-bar"><span class="qa-group-label">Part C — Applied Problems</span></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q16</span><span class="qa-q-body"><strong>[Multi-Hop IP/MAC Trace]</strong> Host A (<code>192.168.10.10 / AAA</code>) sends a packet to Host D (<code>192.168.20.20 / DDD</code>) through Router R1 (left port B: <code>192.168.10.1 / BBB</code>, right port C: <code>192.168.20.1 / CCC</code>). Write Src IP, Dst IP, Src MAC, and Dst MAC for Hop 1 (A→B) and Hop 2 (C→D), and explain how A learns BBB.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q16</span><span class="qa-q-body"><strong>[Multi-Hop IP/MAC Trace]</strong> Host A (<code>192.168.10.10/24</code>, MAC <code>AAA</code>) sends a packet to Host D (<code>192.168.20.20/24</code>, MAC <code>DDD</code>) through Router R1 (left port B: <code>192.168.10.1/24</code>, MAC <code>BBB</code>; right port C: <code>192.168.20.1/24</code>, MAC <code>CCC</code>). Write Src IP, Dst IP, Src MAC, and Dst MAC for Hop 1 (A→B) and Hop 2 (C→D), and explain how A learns BBB.</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
 <ol class="en-list">
 <li><strong>Step 1 — Check Destination Network:</strong> Host A (<code>192.168.10.10</code>) compares its network with Host D (<code>192.168.20.20</code>). They are on <strong>different networks</strong>, so A cannot send the frame directly to D; it must forward the packet to its <strong>Default Gateway</strong> (Router R1's port B: <code>192.168.10.1</code>).</li>
 <li><strong>Step 2 — How Host A Learns MAC <code>BBB</code> (ARP):</strong> Host A knows R1's IP (<code>192.168.10.1</code>) but needs its MAC. A broadcasts an <strong>ARP Request</strong> on LAN 1 asking "Who has <code>192.168.10.1</code>?"; Port B replies with an <strong>ARP Reply</strong> giving MAC <code>BBB</code>.</li>
@@ -860,7 +858,7 @@
 </table>
 </div>
 <span class="ar-hint">القاعدة الثابتة في أي مسألة تتبع: الـ <strong>IP</strong> (الأول والأخير) ما بيتغيرش أبدًا، والـ <strong>MAC</strong> بيتبدل عند كل راوتر بعنوان البورت اللي خارج منه للبورت اللي داخل عليه.</span></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q17</span><span class="qa-q-body"><strong>[Checksum with Error]</strong> Sender transmits Data = <code>010011100101</code> and Checksum = <code>101100011010</code>. Suppose noise flips the <strong>rightmost bit</strong> of Data so Receiver gets <code>010011100100</code>. Perform the Receiver's 1's complement check step by step: will it accept or discard the frame?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q17</span><span class="qa-q-body"><strong>[Checksum with Error]</strong> Sender transmits Data = <code>010011100101</code> and Checksum = <code>101100011010</code>. Suppose noise flips the <strong>rightmost bit</strong> of Data so Receiver gets <code>010011100100</code>. Perform the Receiver's 1's complement check step by step: will it accept or discard the frame?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
 <ol class="en-list">
 <li><strong>Step 1 — Understand What Arrived:</strong> Original Data was <code>010011100101</code>, so Sender computed 1's Complement Checksum = <code>101100011010</code>. Noise flipped the last bit of Data from <code>1</code> to <code>0</code>, so Receiver receives <code>010011100100</code>.</li>
 <li><strong>Step 2 — Receiver Binary Addition (Received Data + Checksum):</strong>
@@ -874,7 +872,7 @@
 <li><strong>Step 4 — Decision:</strong> For a valid frame, the final result MUST be <strong>all zeros</strong> (<code>000000000000</code>). Because a <code>1</code> remains, an error is proven → <strong>Receiver DISCARDS the frame</strong>.</li>
 </ol>
 <span class="ar-hint">لو مفيش خطأ كان المجموع طلع كله وحايد ومقلوبه كله أصفار؛ ظهور أي <code>1</code> في النتيجة النهائية معناه حصل تلف في الطريق والفريم يترفض فورًا.</span></div></details></div>
-<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q18</span><span class="qa-q-body"><strong>[Parity &amp; Limitation]</strong> Given bit stream <code>10110011</code>: (a) Find the Even Parity bit. (b) If noise flips <strong>two bits</strong> simultaneously during transmission, will Even Parity detect the error? Why?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
+<div class="qa-item"><details><summary><span class="qa-q-text"><span class="q-badge">Q18</span><span class="qa-q-body"><strong>[Parity &amp; Limitation]</strong> Given bit stream <code>10110011</code>: (a) Find the Even Parity bit. (b) If noise flips <strong>two bits</strong> simultaneously during transmission, will Even Parity detect the error? Why?</span></span><svg class="qa-chevron" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg></summary><div class="qa-answer"><div class="en-block"><strong>Step-by-Step Worked Solution:</strong></div>
 <ol class="en-list">
 <li><strong>Part (a) — Computing Even Parity Bit:</strong>
 <br/>Count the <code>1</code>s in <code>10110011</code> → positions 1, 3, 4, 7, 8 → total = <strong>5 ones (odd)</strong>.
@@ -886,12 +884,34 @@
 </ol>
 <span class="ar-hint">لما بتّين يتقلبوا سوا، عدد الوحايد يا إما يفضل زي ما هو يا يزيد/ينقص بـ 2 — يعني يفضل زوجي، فالـ <bdi>Parity</bdi> يتخدع وما يكشفش الخطأ.</span></div></details></div>
 </section>
-<!-- ==================== PAGE COVERAGE TABLE ==================== -->
+<!-- ==================== FOOTER NAV ==================== -->
 <nav aria-label="التنقل بين المحاضرات" class="page-nav">
-<a class="nav-btn" href="index.html">→ السابق: الفهرس الرئيسي</a>
+<a class="nav-btn" href="lecture-01-introduction.html">→ السابق: المحاضرة 1 (Introduction &amp; Firewalls)</a>
 <a class="nav-btn" href="lecture-03-application-layer.html">التالي: المحاضرة 3 (Application Layer) ←</a>
 </nav>
-</main>
+<footer class="mc-footer">
+<div class="mc-footer-top">
+<div class="mc-footer-brand">
+<img alt="MindCoders" src="assets/logo/full-logo.png"/>
+<span class="hero-sep"></span>
+<div>
+<div class="mc-footer-title">CSC214 — Data Communications &amp; Computer Networks</div>
+<div class="mc-footer-sub">مُصمّم بالهوية الرسمية لـ <bdi>MindCoders</bdi> للعرض على الويب والهاتف والطباعة (أوفلاين 100%)</div>
+</div>
+</div>
+<div class="mc-social-group no-print">
+<a class="mc-link-btn" href="https://linktr.ee/mindcodersdu?utm_source" rel="noopener noreferrer" target="_blank">🔗 MindCoders Linktree</a>
+<a class="mc-link-btn" href="https://mindcoders.com" rel="noopener noreferrer" target="_blank">🌐 mindcoders.com</a>
+</div>
+</div>
+<div class="mc-footer-bottom">
+<a class="mc-footer-credit" href="https://www.linkedin.com/in/abdullah-elkholy-604b56234/" rel="noopener noreferrer" target="_blank">
+<span class="mc-in-icon" style="width:20px;height:20px;font-size:0.68rem;">in</span>
+<span>Designed by Abdullah Elkholy — Level 2 • Head of TAT at MindCoders</span>
+</a>
+<span>MindCoders Design System • Warm Ivory B+C</span>
+</div>
+</footer></main>
 </div>
 <button aria-label="العودة للأعلى" class="back-to-top" id="back-to-top" type="button">↑</button>
 </body>
