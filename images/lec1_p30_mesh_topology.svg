@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 340" width="860" height="340" role="img" aria-label="Fully Connected Mesh Topology (5 Devices)">
+  <title>Fully Connected Mesh Topology (5 Devices)</title>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0466C8"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#002855"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5C677D"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="860" height="340" rx="12" fill="#FFFFFF"/>
+  <g font-family="Montserrat, 'Segoe UI', Tahoma, Arial, sans-serif">
+    
+    <rect x="20" y="20" width="5" height="32" rx="2.5" fill="#0466C8"/>
+    <text x="33" y="34" font-size="15" font-weight="700" fill="#001233">Full Mesh Topology — Multiple Paths &amp; High Redundancy</text>
+    <text x="33" y="48" font-size="11.5" font-weight="500" fill="#5C677D">Every device connects to every other device — NetworkLec 1 · p. 30</text>
+    <line x1="20" y1="60" x2="840" y2="60" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <line x1="330.0" y1="90.0" x2="432.7" y2="164.6" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="330.0" y1="90.0" x2="393.5" y2="285.4" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="330.0" y1="90.0" x2="266.5" y2="285.4" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="330.0" y1="90.0" x2="227.3" y2="164.6" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="432.7" y1="164.6" x2="393.5" y2="285.4" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="432.7" y1="164.6" x2="266.5" y2="285.4" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="432.7" y1="164.6" x2="227.3" y2="164.6" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="393.5" y1="285.4" x2="266.5" y2="285.4" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="393.5" y1="285.4" x2="227.3" y2="164.6" stroke="#0353A4" stroke-width="2" opacity="0.85"/><line x1="266.5" y1="285.4" x2="227.3" y2="164.6" stroke="#0353A4" stroke-width="2" opacity="0.85"/>
+    
+    <rect x="286.0" y="73.0" width="88" height="34" rx="9" fill="#EDF4FC" stroke="#0353A4" stroke-width="1.7"/>
+    <text x="330.0" y="94.0" text-anchor="middle" font-size="12" font-weight="700" fill="#001233">Station 1</text>
+    
+    
+    <rect x="388.7141037598766" y="147.62616460750567" width="88" height="34" rx="9" fill="#EDF4FC" stroke="#0353A4" stroke-width="1.7"/>
+    <text x="432.7141037598766" y="168.62616460750567" text-anchor="middle" font-size="12" font-weight="700" fill="#001233">Station 2</text>
+    
+    
+    <rect x="349.4808072475871" y="268.37383539249436" width="88" height="34" rx="9" fill="#EDF4FC" stroke="#0353A4" stroke-width="1.7"/>
+    <text x="393.4808072475871" y="289.37383539249436" text-anchor="middle" font-size="12" font-weight="700" fill="#001233">Station 3</text>
+    
+    
+    <rect x="222.5191927524129" y="268.37383539249436" width="88" height="34" rx="9" fill="#EDF4FC" stroke="#0353A4" stroke-width="1.7"/>
+    <text x="266.5191927524129" y="289.37383539249436" text-anchor="middle" font-size="12" font-weight="700" fill="#001233">Station 4</text>
+    
+    
+    <rect x="183.2858962401234" y="147.6261646075057" width="88" height="34" rx="9" fill="#EDF4FC" stroke="#0353A4" stroke-width="1.7"/>
+    <text x="227.2858962401234" y="168.6261646075057" text-anchor="middle" font-size="12" font-weight="700" fill="#001233">Station 5</text>
+    
+    
+    <!-- Right Stats Panel -->
+    <rect x="520" y="90" width="308" height="214" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <text x="542" y="120" font-size="13" font-weight="700" fill="#001233">Full Mesh Quick Math</text>
+    <rect x="542" y="134" width="264" height="48" rx="8" fill="#EDF4FC" stroke="#DCEBFB"/>
+    <text x="674" y="154" text-anchor="middle" font-size="11" font-weight="600" fill="#5C677D">Dedicated Links Formula (Full Mesh)</text>
+    <text x="674" y="173" text-anchor="middle" font-size="14" font-weight="700" fill="#002855" font-family="Consolas, 'Cascadia Code', monospace">N(N−1)/2 = 5×4/2 = 10 links</text>
+    <rect x="542" y="192" width="264" height="42" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="674" y="217" text-anchor="middle" font-size="11.5" font-weight="700" fill="#001233">Ports per Device: <tspan font-family="Consolas, 'Cascadia Code', monospace" fill="#0353A4">N−1 = 4</tspan></text>
+    <text x="542" y="258" font-size="10.5" font-weight="600" fill="#15803D">✓ Highest fault tolerance &amp; redundancy</text>
+    <text x="542" y="276" font-size="10.5" font-weight="600" fill="#15803D">✓ Secure &amp; reliable (Data Centers)</text>
+    <text x="542" y="294" font-size="10.5" font-weight="600" fill="#B91C1C">✕ Very expensive &amp; complex cabling</text>
+    
+  </g>
+</svg>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-label="Firewall Categories: Host-Based Software vs Network-Based Hardware">
+  <title>Firewall Categories: Host-Based Software vs Network-Based Hardware</title>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0466C8"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#002855"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5C677D"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="860" height="300" rx="12" fill="#FFFFFF"/>
+  <g font-family="Montserrat, 'Segoe UI', Tahoma, Arial, sans-serif">
+    
+    <rect x="20" y="20" width="5" height="32" rx="2.5" fill="#0466C8"/>
+    <text x="33" y="34" font-size="15" font-weight="700" fill="#001233">Firewall Categories: Software vs. Hardware</text>
+    <text x="33" y="48" font-size="11.5" font-weight="500" fill="#5C677D">Host-based (single device) vs. Network-based (entire LAN) — NetworkLec 1 · p. 36</text>
+    <line x1="20" y1="60" x2="840" y2="60" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <!-- Left Card: Software / Host-based -->
+    <rect x="28" y="76" width="388" height="202" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="28" y="76" width="388" height="34" rx="12" fill="#0353A4"/>
+    <rect x="28" y="96" width="388" height="14" fill="#0353A4"/>
+    <text x="222" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Software — Host-Based Firewall</text>
+    
+    <rect x="110" y="158" width="44" height="29" rx="4" fill="#FFFFFF" stroke="#0353A4" stroke-width="2"/>
+    <rect x="115" y="163" width="34" height="19" rx="2" fill="#EDF4FC"/>
+    <path d="M 126 187 L 138 187 L 140 194 L 124 194 Z" fill="#0353A4"/>
+    <line x1="118" y1="194" x2="146" y2="194" stroke="#0353A4" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="132" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#001233">Single Host PC</text><text x="132" y="224" text-anchor="middle" font-size="9.5" font-weight="500" fill="#5C677D">Windows (by default)</text>
+    
+    
+    <rect x="214.0" y="146.0" width="40" height="48" rx="6" fill="#C2410C" stroke="#9A3412" stroke-width="1.6"/>
+    <line x1="214.0" y1="146.0" x2="254.0" y2="146.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="234" y1="146.0" x2="234" y2="158.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="214.0" y1="158.0" x2="254.0" y2="158.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="224.0" y1="158.0" x2="224.0" y2="170.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="244.0" y1="158.0" x2="244.0" y2="170.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="214.0" y1="170.0" x2="254.0" y2="170.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="234" y1="170.0" x2="234" y2="182.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="214.0" y1="182.0" x2="254.0" y2="182.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="224.0" y1="182.0" x2="224.0" y2="194.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="244.0" y1="182.0" x2="244.0" y2="194.0" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 234 155 L 247 161 L 247 173 C 247 181 240 185 234 188 C 228 185 221 181 221 173 L 221 161 Z" fill="#001233" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 229.5 171 L 233 174.5 L 239.5 167" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="234" y="211.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#001233">Software FW</text><text x="234" y="225.0" text-anchor="middle" font-size="9.5" font-weight="500" fill="#5C677D">OS Built-in</text>
+    
+    
+    <circle cx="336" cy="170" r="22" fill="#EDF4FC" stroke="#0353A4" stroke-width="2"/>
+    <ellipse cx="336" cy="170" rx="10.559999999999999" ry="22" fill="none" stroke="#0353A4" stroke-width="1.4"/>
+    <line x1="314" y1="170" x2="358" y2="170" stroke="#0353A4" stroke-width="1.4"/>
+    <path d="M 317.08 159.88 Q 336 164.5 354.92 159.88" fill="none" stroke="#0353A4" stroke-width="1.2"/>
+    <path d="M 317.08 180.12 Q 336 175.5 354.92 180.12" fill="none" stroke="#0353A4" stroke-width="1.2"/>
+    <text x="336" y="208" text-anchor="middle" font-size="11" font-weight="700" fill="#001233">Network</text>
+    
+    <line x1="158" y1="170" x2="210" y2="170" stroke="#0466C8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+    <line x1="258" y1="170" x2="310" y2="170" stroke="#0466C8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+    <text x="222" y="262" text-anchor="middle" font-size="10.5" font-weight="600" fill="#33415C">Protects ONE individual device (e.g., Windows Firewall)</text>
+
+    <!-- Right Card: Hardware / Network-based -->
+    <rect x="444" y="76" width="388" height="202" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+    <rect x="444" y="76" width="388" height="34" rx="12" fill="#001233"/>
+    <rect x="444" y="96" width="388" height="14" fill="#001233"/>
+    <text x="638" y="98" text-anchor="middle" font-size="12.5" font-weight="700" fill="#FFFFFF">Hardware — Network-Based Firewall</text>
+    <!-- Mini LAN -->
+    
+    <rect x="484" y="132" width="44" height="29" rx="4" fill="#FFFFFF" stroke="#002855" stroke-width="2"/>
+    <rect x="489" y="137" width="34" height="19" rx="2" fill="#EDF4FC"/>
+    <path d="M 500 161 L 512 161 L 514 168 L 498 168 Z" fill="#002855"/>
+    <line x1="492" y1="168" x2="520" y2="168" stroke="#002855" stroke-width="2.2" stroke-linecap="round"/>
+    
+    
+    
+    <rect x="484" y="184" width="44" height="29" rx="4" fill="#FFFFFF" stroke="#002855" stroke-width="2"/>
+    <rect x="489" y="189" width="34" height="19" rx="2" fill="#EDF4FC"/>
+    <path d="M 500 213 L 512 213 L 514 220 L 498 220 Z" fill="#002855"/>
+    <line x1="492" y1="220" x2="520" y2="220" stroke="#002855" stroke-width="2.2" stroke-linecap="round"/>
+    
+    
+    <text x="506" y="236" text-anchor="middle" font-size="10" font-weight="700" fill="#001233">Internal LAN</text>
+    <line x1="532" y1="148" x2="578" y2="172" stroke="#5C677D" stroke-width="1.8"/>
+    <line x1="532" y1="200" x2="578" y2="172" stroke="#5C677D" stroke-width="1.8"/>
+    <line x1="578" y1="172" x2="604" y2="172" stroke="#0466C8" stroke-width="2.2" marker-end="url(#arr-blue)"/>
+    
+    <rect x="609.0" y="145.0" width="46" height="54" rx="6" fill="#C2410C" stroke="#9A3412" stroke-width="1.6"/>
+    <line x1="609.0" y1="145.0" x2="655.0" y2="145.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="632" y1="145.0" x2="632" y2="158.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="609.0" y1="158.5" x2="655.0" y2="158.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="620.5" y1="158.5" x2="620.5" y2="172.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="643.5" y1="158.5" x2="643.5" y2="172.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="609.0" y1="172.0" x2="655.0" y2="172.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="632" y1="172.0" x2="632" y2="185.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="609.0" y1="185.5" x2="655.0" y2="185.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="620.5" y1="185.5" x2="620.5" y2="199.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="643.5" y1="185.5" x2="643.5" y2="199.0" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 632 157 L 645 163 L 645 175 C 645 183 638 187 632 190 C 626 187 619 183 619 175 L 619 163 Z" fill="#001233" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 627.5 173 L 631 176.5 L 637.5 169" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="632" y="216.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#001233">Hardware FW</text><text x="632" y="230.0" text-anchor="middle" font-size="9.5" font-weight="500" fill="#5C677D">Perimeter Appliance</text>
+    
+    <line x1="658" y1="172" x2="736" y2="172" stroke="#0466C8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+    
+    <circle cx="766" cy="172" r="24" fill="#EDF4FC" stroke="#0353A4" stroke-width="2"/>
+    <ellipse cx="766" cy="172" rx="11.52" ry="24" fill="none" stroke="#0353A4" stroke-width="1.4"/>
+    <line x1="742" y1="172" x2="790" y2="172" stroke="#0353A4" stroke-width="1.4"/>
+    <path d="M 745.36 160.96 Q 766 166.0 786.64 160.96" fill="none" stroke="#0353A4" stroke-width="1.2"/>
+    <path d="M 745.36 183.04 Q 766 178.0 786.64 183.04" fill="none" stroke="#0353A4" stroke-width="1.2"/>
+    <text x="766" y="212" text-anchor="middle" font-size="11" font-weight="700" fill="#001233">Internet</text>
+    
+    <text x="638" y="262" text-anchor="middle" font-size="10.5" font-weight="600" fill="#33415C">Dedicated device protecting the ENTIRE company LAN</text>
+    
+  </g>
+</svg>

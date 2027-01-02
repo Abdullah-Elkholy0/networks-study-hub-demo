@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 336" width="860" height="336" role="img" aria-label="Stateful Inspection Firewall with Conversation List">
+  <title>Stateful Inspection Firewall with Conversation List</title>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0466C8"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#002855"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5C677D"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="860" height="336" rx="12" fill="#FFFFFF"/>
+  <g font-family="Montserrat, 'Segoe UI', Tahoma, Arial, sans-serif">
+    
+    <rect x="20" y="20" width="5" height="32" rx="2.5" fill="#0466C8"/>
+    <text x="33" y="34" font-size="15" font-weight="700" fill="#001233">Stateful Inspection Firewall — Conversation List</text>
+    <text x="33" y="48" font-size="11.5" font-weight="500" fill="#5C677D">More secure · Tracks active sessions &amp; blocks unsolicited attacks — NetworkLec 1 · p. 41</text>
+    <line x1="20" y1="60" x2="840" y2="60" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <!-- Conversation List Table (Top Center) -->
+    <rect x="290" y="76" width="280" height="82" rx="10" fill="#EDF4FC" stroke="#0466C8" stroke-width="1.8"/>
+    <rect x="290" y="76" width="280" height="26" rx="10" fill="#002855"/>
+    <rect x="290" y="92" width="280" height="10" fill="#002855"/>
+    <text x="430" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#FFFFFF">Conversation List (State Table)</text>
+    <line x1="430" y1="102" x2="430" y2="158" stroke="#DCEBFB" stroke-width="1.5"/>
+    <text x="360" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0353A4">User X IP</text>
+    <text x="500" y="121" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0353A4">YouTube IP</text>
+    <line x1="306" y1="129" x2="554" y2="129" stroke="#DCEBFB" stroke-width="1"/>
+    <text x="360" y="147" text-anchor="middle" font-size="10" font-weight="600" fill="#15803D">✓ Active Session</text>
+    <text x="500" y="147" text-anchor="middle" font-size="10" font-weight="600" fill="#15803D">↔ Allowed Reply</text>
+
+    <!-- Link FW <-> State table -->
+    <line x1="430" y1="158" x2="430" y2="194" stroke="#0466C8" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+    <!-- User X -->
+    
+    <rect x="92" y="208" width="44" height="29" rx="4" fill="#FFFFFF" stroke="#0353A4" stroke-width="2"/>
+    <rect x="97" y="213" width="34" height="19" rx="2" fill="#EDF4FC"/>
+    <path d="M 108 237 L 120 237 L 122 244 L 106 244 Z" fill="#0353A4"/>
+    <line x1="100" y1="244" x2="128" y2="244" stroke="#0353A4" stroke-width="2.2" stroke-linecap="round"/>
+    <text x="114" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#001233">User X</text><text x="114" y="274" text-anchor="middle" font-size="9.5" font-weight="500" fill="#5C677D">Initiated YouTube</text>
+    
+    <!-- Firewall -->
+    
+    <rect x="403.0" y="193.0" width="54" height="62" rx="6" fill="#C2410C" stroke="#9A3412" stroke-width="1.6"/>
+    <line x1="403.0" y1="193.0" x2="457.0" y2="193.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="430" y1="193.0" x2="430" y2="208.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="403.0" y1="208.5" x2="457.0" y2="208.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="416.5" y1="208.5" x2="416.5" y2="224.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="443.5" y1="208.5" x2="443.5" y2="224.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="403.0" y1="224.0" x2="457.0" y2="224.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="430" y1="224.0" x2="430" y2="239.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="403.0" y1="239.5" x2="457.0" y2="239.5" stroke="#FFFFFF" stroke-width="1.8"/><line x1="416.5" y1="239.5" x2="416.5" y2="255.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="443.5" y1="239.5" x2="443.5" y2="255.0" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 430 209 L 443 215 L 443 227 C 443 235 436 239 430 242 C 424 239 417 235 417 227 L 417 215 Z" fill="#001233" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 425.5 225 L 429 228.5 L 435.5 221" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="430" y="272.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#001233">Stateful Firewall</text><text x="430" y="286.0" text-anchor="middle" font-size="9.5" font-weight="500" fill="#5C677D">Checks State Table</text>
+    
+    <!-- YouTube (Right Bottom) -->
+    <rect x="674" y="142" width="142" height="52" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.8"/>
+    <rect x="690" y="156" width="28" height="20" rx="5" fill="#B91C1C"/>
+    <polygon points="701,161 701,171 710,166" fill="#FFFFFF"/>
+    <text x="762" y="166" text-anchor="middle" font-size="12" font-weight="700" fill="#001233">YouTube</text>
+    <text x="762" y="182" text-anchor="middle" font-size="9.5" font-weight="600" fill="#15803D">In List → Allowed</text>
+
+    <!-- Hacker (Right Bottom) -->
+    
+    <circle cx="745" cy="250" r="22" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.8"/>
+    <path d="M 733 248 L 757 248" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 737 248 L 739 239 L 745 241 L 751 239 L 753 248" fill="#B91C1C"/>
+    <circle cx="740.5" cy="254" r="2.2" fill="#B91C1C"/>
+    <circle cx="749.5" cy="254" r="2.2" fill="#B91C1C"/>
+    <path d="M 734 264 C 736 258 754 258 756 264" fill="none" stroke="#B91C1C" stroke-width="2" stroke-linecap="round"/>
+    <text x="745" y="282" text-anchor="middle" font-size="11" font-weight="700" fill="#B91C1C">Hacker Attack</text>
+    <text x="745" y="294" text-anchor="middle" font-size="9.5" font-weight="500" fill="#B91C1C">NOT in Conversation List</text>
+    
+
+    <!-- Arrows -->
+    <line x1="156" y1="224" x2="394" y2="224" stroke="#15803D" stroke-width="2.6" marker-end="url(#arr-ok)"/>
+    <rect x="218" y="200" width="114" height="19" rx="5" fill="#F0FDF4"/><text x="275" y="213" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">Initiates Session</text>
+    <line x1="670" y1="168" x2="466" y2="212" stroke="#15803D" stroke-width="2.6" marker-end="url(#arr-ok)"/>
+    <circle cx="568" cy="190" r="11" fill="#15803D" stroke="#FFFFFF" stroke-width="2"/><path d="M 563.5 190.5 L 566.8 193.8 L 573 187" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="712" y1="250" x2="468" y2="232" stroke="#B91C1C" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arr-bad)"/>
+    <circle cx="568" cy="240" r="11" fill="#B91C1C" stroke="#FFFFFF" stroke-width="2"/><path d="M 564 236 L 572 244 M 572 236 L 564 244" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+
+    <rect x="28" y="302" width="804" height="24" rx="6" fill="#F0FDF4" stroke="#86EFAC" stroke-width="1"/>
+    <text x="430" y="318" text-anchor="middle" font-size="10.5" font-weight="700" fill="#15803D">Replies matching an open outbound session pass ✓   |   Unsolicited inbound packets from unknown attackers are BLOCKED ✕</text>
+    
+  </g>
+</svg>

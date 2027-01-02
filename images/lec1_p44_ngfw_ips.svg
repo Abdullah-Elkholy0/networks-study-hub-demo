@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 336" width="860" height="336" role="img" aria-label="Next-Generation Firewall (NGFW) with URL Filtering, DPI, and IPS">
+  <title>Next-Generation Firewall (NGFW) with URL Filtering, DPI, and IPS</title>
+  <defs>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0466C8"/>
+    </marker>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#002855"/>
+    </marker>
+    <marker id="arr-ok" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#15803D"/>
+    </marker>
+    <marker id="arr-bad" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-warn" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/></marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#5C677D"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="860" height="336" rx="12" fill="#FFFFFF"/>
+  <g font-family="Montserrat, 'Segoe UI', Tahoma, Arial, sans-serif">
+    
+    <rect x="20" y="20" width="5" height="32" rx="2.5" fill="#0466C8"/>
+    <text x="33" y="34" font-size="15" font-weight="700" fill="#001233">Next-Generation Firewall (NGFW)</text>
+    <text x="33" y="48" font-size="11.5" font-weight="500" fill="#5C677D">All-in-one defense: URL Filtering + Deep Packet Inspection (DPI) + IPS — NetworkLec 1 · p. 44</text>
+    <line x1="20" y1="60" x2="840" y2="60" stroke="#E2E8F0" stroke-width="1"/>
+    
+    <!-- Incoming Full Packet -->
+    <text x="114" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#001233">Full Packet Scanned</text>
+    <rect x="34" y="150" width="52" height="32" rx="5" fill="#EDF4FC" stroke="#0466C8" stroke-width="1.6"/>
+    <text x="60" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#002855">Header</text>
+    <rect x="88" y="150" width="56" height="32" rx="5" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+    <text x="116" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#15803D">Payload</text>
+    <rect x="146" y="150" width="48" height="32" rx="5" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+    <text x="170" y="170" text-anchor="middle" font-size="9.5" font-weight="700" fill="#33415C">Trailer</text>
+    <line x1="198" y1="166" x2="250" y2="166" stroke="#0466C8" stroke-width="2.6" marker-end="url(#arr-blue)"/>
+
+    <!-- NGFW Hub -->
+    <rect x="256" y="106" width="136" height="122" rx="14" fill="#001233" stroke="#0466C8" stroke-width="2.2"/>
+    
+    <rect x="297.0" y="126.0" width="54" height="56" rx="6" fill="#C2410C" stroke="#9A3412" stroke-width="1.6"/>
+    <line x1="297.0" y1="126.0" x2="351.0" y2="126.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="324" y1="126.0" x2="324" y2="140.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="297.0" y1="140.0" x2="351.0" y2="140.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="310.5" y1="140.0" x2="310.5" y2="154.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="337.5" y1="140.0" x2="337.5" y2="154.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="297.0" y1="154.0" x2="351.0" y2="154.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="324" y1="154.0" x2="324" y2="168.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="297.0" y1="168.0" x2="351.0" y2="168.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="310.5" y1="168.0" x2="310.5" y2="182.0" stroke="#FFFFFF" stroke-width="1.8"/><line x1="337.5" y1="168.0" x2="337.5" y2="182.0" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 324 139 L 337 145 L 337 157 C 337 165 330 169 324 172 C 318 169 311 165 311 157 L 311 145 Z" fill="#001233" stroke="#FFFFFF" stroke-width="1.8"/>
+    <path d="M 319.5 155 L 323 158.5 L 329.5 151" fill="none" stroke="#60A5FA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    
+    
+    <text x="324" y="206" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">NGFW</text>
+    <text x="324" y="220" text-anchor="middle" font-size="9.2" fill="#93C5FD">Next-Generation FW</text>
+
+    <!-- Branching curves -->
+    <path d="M 392 146 C 436 146 436 106 476 106" fill="none" stroke="#0466C8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+    <path d="M 392 167 L 476 167" fill="none" stroke="#0466C8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+    <path d="M 392 188 C 436 188 436 228 476 228" fill="none" stroke="#0466C8" stroke-width="2.4" marker-end="url(#arr-blue)"/>
+
+    <!-- Feature 1: URL Filtering -->
+    <rect x="484" y="76" width="348" height="58" rx="11" fill="#EDF4FC" stroke="#0466C8" stroke-width="1.6"/>
+    <circle cx="516" cy="105" r="17" fill="#0466C8"/>
+    <text x="516" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="546" y="100" font-size="13" font-weight="700" fill="#001233">URL Filtering &amp; Web Filtering</text>
+    <text x="546" y="118" font-size="10.5" fill="#5C677D">Blocks malicious, phishing, or unauthorized websites</text>
+
+    <!-- Feature 2: DPI -->
+    <rect x="484" y="142" width="348" height="58" rx="11" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6"/>
+    <circle cx="516" cy="171" r="17" fill="#15803D"/>
+    <text x="516" y="176" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="546" y="166" font-size="13" font-weight="700" fill="#001233">Deep Packet Inspection (DPI)</text>
+    <text x="546" y="184" font-size="10.5" fill="#5C677D">Deep-scans Header + Payload + Trailer for hidden threats</text>
+
+    <!-- Feature 3: IPS -->
+    <rect x="484" y="208" width="348" height="58" rx="11" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.6"/>
+    <circle cx="516" cy="237" r="17" fill="#B91C1C"/>
+    <text x="516" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="546" y="232" font-size="13" font-weight="700" fill="#001233">Intrusion Prevention System (IPS)</text>
+    <text x="546" y="250" font-size="10.5" fill="#5C677D">Actively detects and stops exploits &amp; attacks in real time</text>
+
+    <rect x="28" y="294" width="804" height="24" rx="6" fill="#001845"/>
+    <text x="430" y="310" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">Full-Stack Modern Defense: URL Filtering  +  DPI (Full Packet)  +  Active IPS Protection</text>
+    
+  </g>
+</svg>

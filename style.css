@@ -1132,6 +1132,10 @@ figure {
   border-radius: 4px;
 }
 
+.diagram-frame img[src$=".svg"] {
+  width: min(100%, 840px);
+}
+
 figcaption {
   margin-top: 8px;
   font-size: 0.81rem;
@@ -1359,6 +1363,11 @@ dialog.lightbox-dialog::backdrop {
   object-fit: contain;
   background: #FFFFFF;
   border-radius: 6px;
+}
+
+.lightbox-shell img[src$=".svg"] {
+  width: min(86vw, 1120px);
+  height: auto;
 }
 
 .lightbox-caption {
